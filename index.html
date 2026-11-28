@@ -2185,37 +2185,19 @@ $('backSentenceStages').onclick = () => {
 
 };
 function renderReview(){
-  let keys=Object.keys(data.mistakes);
-
-  $('reviewList').innerHTML=keys.length
-    ? `<div class="stage-list">
-        ${keys.map((k,i)=>{
-          let item=data.mistakes[k];
-          let required=(item.count||1)*2;
-          let correct=item.reviewCorrect||0;
-
-          return `
-            <button class="stage" data-review="${esc(k)}">
-<button class="stage" data-review="${esc(k)}">
-  🔁 تمرین ${fa(i+1)}
-</button>
-            </button>
-          `;
-        }).join('')}
-      </div>`
-    : '<p class="notice">فعلاً تمرینی برای مرور نداری. عالی پیش می‌ری!</p>';
-
-  document.querySelectorAll('[data-review]').forEach(b=>{
-    b.onclick=()=>{
-      let key=b.dataset.review;
-
-      if(key.startsWith('sentence_')){
-        startSentence(Number(key.slice('sentence_'.length)),true);
-      }else{
-        startStage(Number(key),true);
-      }
-    };
-  });
+ const keys=Object.keys(data.mistakes||{});
+ const labels={sentence_: 'جمله‌سازی', combination_: 'ترکیب‌ها', knowledge_: 'دانایی', spelling_: 'املا'};
+ function label(key){const prefix=Object.keys(labels).find(p=>key.startsWith(p));if(prefix)return labels[prefix]+' · مرحله '+fa(Number(key.slice(prefix.length))+1);return 'واژه‌سازی · مرحله '+fa(Number(key)+1);}
+ $('reviewList').innerHTML=keys.length?'<div class="stage-list">'+keys.map(k=>'<button class="stage" type="button" data-review="'+esc(k)+'">🔁 '+esc(label(k))+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
+ document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>startReviewItem(b.dataset.review));
+}
+function startReviewItem(key){
+ const i=Number(key.startsWith('sentence_')?key.slice(9):key.startsWith('combination_')?key.slice(11):key.startsWith('knowledge_')?key.slice(10):key.startsWith('spelling_')?key.slice(9):key);
+ if(key.startsWith('sentence_'))startSentence(i,true);
+ else if(key.startsWith('combination_'))startCombinationStage(i,true);
+ else if(key.startsWith('knowledge_'))startKnowledgeStage(i,true);
+ else if(key.startsWith('spelling_'))startSpelling(i,true);
+ else startStage(i,true);
 }
 
 /* جزیره دانایی: ۲۰ مرحله نشانه‌های بـ و ب، سپس مراحل قبلی */
