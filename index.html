@@ -2775,7 +2775,7 @@ function renderAchievements(){
   ...islands,
   {title:'تکمیل جزیره املا',icon:'✍️',earned:false,locked:true,detail:'پس از فعال‌شدن جزیره املا'}
  ];
- $('achievementsContent').innerHTML='<h2>🏅 نشان‌ها و دستاوردهای تو</h2><p class="notice">نشان‌های به‌دست‌آمده طلایی می‌شوند.</p><div class="achievement-grid">'+badges.map(x=>'<div class="achievement-card '+(x.earned?'earned':'')+'"><span class="badge-icon">'+(x.earned?x.icon:(x.locked?'🔒':'🔹'))+'</span><b>'+x.title+'</b><small>'+(x.earned?'به دست آمد!':x.detail)+'</small></div>').join('')+'</div>';
+ $('achievementsContent').innerHTML='<h2>🏅 نشان‌ها و دستاوردهای تو</h2><p class="notice">نشان‌های به‌دست‌آمده طلایی می‌شوند.</p><div class="achievement-grid">'+badges.map(x=>'<div class="achievement-card '+(x.earned?'earned':'')+'"><span class="badge-icon">'+(x.earned?x.icon:(x.locked?'🔒':'🔹'))+'</span><b>'+x.title+'</b></div>').join('')+'</div>';
  $('adventureContent').hidden=true;$('achievementsContent').hidden=false;$('reportTab').classList.remove('primary');$('achievementsTab').classList.add('primary');
 }
 $('reportTab').onclick=renderAdventure;$('achievementsTab').onclick=renderAchievements;
