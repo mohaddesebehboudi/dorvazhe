@@ -2389,8 +2389,25 @@ const knowledgeAlefPool=[
  {name:'آمبولانس',parts:['','مبولـ','نس'],answers:['آ','ا'],art:['f_ambulance']},
  {name:'آبمیوه',parts:['','بمیوه'],answers:['آ'],art:['f_juice']},
  {name:'آدم برفی',parts:['','دَم برفی'],answers:['آ'],art:['f_snowman']},
- {name:'آش',parts:['','ش'],answers:['آ'],art:['f_ash']}
+ {name:'آش',parts:['','ش'],answers:['آ'],art:['f_ash']},
+ {name:'گرما',parts:['گَرمـ',''],answers:['ا'],art:['f_hot']},
+ {name:'بابا',parts:['بـ','بـ',''],answers:['ا','ا'],art:['f_baba']},
+ {name:'پا',parts:['پـ',''],answers:['ا'],art:['f_foot']},
+ {name:'سرما',parts:['سَرمـ',''],answers:['ا'],art:['f_cold']},
+ {name:'پیتزا',parts:['پیتز',''],answers:['ا'],art:['f_pizza']},
+ {name:'هواپیما',parts:['هو','پیمـ',''],answers:['ا','ا'],art:['f_plane']},
+ {name:'حلوا',parts:['حلو',''],answers:['ا'],art:['f_halva']},
+ {name:'عصا',parts:['عَصـ',''],answers:['ا'],art:['f_cane']},
+ {name:'خرما',parts:['خُرمـ',''],answers:['ا'],art:['f_dates']},
+ {name:'آپارتمان',parts:['','پـ','رتمـ','ن'],answers:['آ','ا','ا'],art:['f_apartment']}
 ];
+const knowledgeAlefRound=20;
+if(!Array.isArray(data.knowledgeAlefQuestionOrder)||data.knowledgeAlefQuestionOrder.length!==knowledgeAlefRound||new Set(data.knowledgeAlefQuestionOrder).size!==knowledgeAlefRound||!data.knowledgeAlefQuestionOrder.every(i=>Number.isInteger(i)&&i>=0&&i<knowledgeAlefPool.length)){
+ const order=knowledgeAlefPool.map((_,i)=>i);
+ for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+ data.knowledgeAlefQuestionOrder=order.slice(0,knowledgeAlefRound);
+ save();
+}
 const knowledgeAlefInsertedPositions=Array.from({length:20},(_,i)=>3+i*2);
 function knowledgeAlefInsertedOrdinal(i){return knowledgeAlefInsertedPositions.indexOf(i);}
 function knowledgeAlefOriginalIndex(i){
@@ -2399,7 +2416,7 @@ function knowledgeAlefOriginalIndex(i){
 }
 let knowledgeAlefQuestion=null,knowledgeAlefPlaced=[],knowledgeAlefSelected=null,knowledgeAlefMistakes=0,knowledgeAlefLocked=false;
 function startKnowledgeAlefLetterStage(questionIndex){
- const q=knowledgeAlefPool[questionIndex];
+ const q=knowledgeAlefPool[data.knowledgeAlefQuestionOrder?.[questionIndex]??questionIndex];
  if(!q){toast('محتوای این مرحله پیدا نشد.');return;}
  knowledgeAlefQuestion=q;knowledgeAlefPlaced=Array(q.answers.length).fill('');knowledgeAlefSelected=null;knowledgeAlefMistakes=0;knowledgeAlefLocked=false;
  $('knowledgePrompt').textContent='به تصویر نگاه کن و نشانه‌های جاافتاده را انتخاب کن.';
