@@ -828,7 +828,7 @@ const fresh=()=>({
   lastStage:0,
   session:null
 });
-      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
+      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=data.avatar?'<img src="'+esc(data.avatar)+'" alt="تصویر پروفایل">':'👤';$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;}
