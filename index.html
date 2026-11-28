@@ -565,9 +565,39 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 #knowledgeGame .alef-quiz-result strong{font-size:42px;color:#70d5ff}
 @keyframes alefMiss{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(max-width:600px){#knowledgeGame .alef-hunt-grid{gap:7px}#knowledgeGame .alef-hunt-cell{border-radius:13px}#knowledgeGame .alef-quiz-option{min-height:112px}}
+
+/* نوار بالایی خلوت و منوی پروفایل */
+.topbar{min-height:64px;justify-content:center;padding:10px 76px}
+.topbar .brand{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.topbar .stats{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.profile-avatar{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fff,#d5f7f5);border:3px solid #fff;box-shadow:0 3px 10px #003d5a55;color:#075b91;font-size:25px;z-index:7}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-menu{position:absolute;left:12px;top:calc(100% + 9px);width:min(270px,calc(100vw - 24px));padding:9px;background:#fffdf1;border:2px solid #fff;border-radius:20px;box-shadow:0 12px 32px #00334f55;display:none;z-index:30;color:#174b65}
+.profile-menu.open{display:block;animation:profileMenuIn .16s ease-out}
+@keyframes profileMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.profile-menu-heading{padding:9px 12px 12px;border-bottom:1px solid #d9eeee;margin-bottom:6px;text-align:right}
+.profile-menu-heading span{display:block;font-weight:900;color:#075b91;font-size:17px}
+.profile-menu-heading small{color:#648797;font-size:12px}
+.profile-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border-radius:12px;background:transparent;color:#174b65;font-weight:800;font-size:15px}
+.profile-menu button:hover,.profile-menu button:focus-visible{background:#e8f8f6}
+.profile-menu button.danger{color:#b34c43;border-top:1px solid #f1dfd9;margin-top:5px;padding-top:13px}
+@media(max-width:600px){.topbar{min-height:58px;padding:8px 62px}.topbar .brand{font-size:18px}.topbar .stats{right:7px;gap:4px}.topbar .pill{padding:6px 7px;font-size:11px}.profile-avatar{left:8px;width:40px;height:40px;font-size:22px}}
 </style></head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body><div class="app">
-<header class="topbar"><div class="brand">🌊 دریای پارسی</div><div class="stats"><div class="pill" id="namePill">👤 مهمان</div><div class="pill">🦪 <b id="pearls">۰</b></div><div class="pill gold">🌟 <b id="goldPearls">۰</b></div><button class="iconbtn" id="editName">ویرایش نام</button></div></header>
+<header class="topbar">
+  <button class="profile-avatar" id="profileToggle" type="button" aria-label="باز کردن منوی کاربری" aria-expanded="false"><span id="profileAvatarFace">👤</span></button>
+  <div class="brand">🌊 دریای پارسی</div>
+  <div class="stats"><div class="pill">🦪 <b id="pearls">۰</b></div><div class="pill gold">🌟 <b id="goldPearls">۰</b></div></div>
+  <nav class="profile-menu" id="profileMenu" aria-label="منوی کاربری">
+    <div class="profile-menu-heading"><span id="profileMenuName">مهمان</span><small>ماجراجوی دریای پارسی</small></div>
+    <button type="button" id="profileInfoBtn">👤 اطلاعات کاربری</button>
+    <button type="button" id="adventureBtn">📖 دفترچه ماجراجویی</button>
+    <button type="button" id="reviewBtn">🧠 مرور آموخته‌ها</button>
+    <button type="button" id="backupBtn">💾 پشتیبان‌گیری</button>
+    <button type="button" id="restoreBtn">📂 بازیابی پشتیبان</button>
+    <button type="button" class="danger" id="resetProgressBtn">↺ بازنشانی پیشرفت</button>
+  </nav>
+</header>
 <main class="main">
 <section id="home" class="screen active"><div class="map-shell" id="mapView"><div class="map-world" id="mapWorld"><img src="map.png" alt="نقشه‌ی جزیره‌های بازی"><button class="island br" data-island="combinations" aria-label="جزیره ترکیب‌ها"><span>🌋</span></button>
 
@@ -577,7 +607,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 
 <button class="island bl" data-island="sentences" aria-label="جزیره جمله‌سازی"><span>🏡</span></button>
 
-<button class="island tl" data-island="soon" aria-label="جزیره املا"><span>🏰</span></button></div></div><div class="home-actions"><button class="action" id="adventureBtn">📖 دفترچه ماجراجویی</button><button class="action" id="reviewBtn">🔁 مرور آموخته‌ها</button><button class="action" id="backupBtn">⬇️ پشتیبان‌گیری</button><button class="action" id="restoreBtn">⬆️ بازیابی پشتیبان</button><button class="action" id="resetProgressBtn">↺ بازنشانی پیشرفت</button><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></div></section>
+<button class="island tl" data-island="soon" aria-label="جزیره املا"><span>🏰</span></button></div></div><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></section>
 <section id="stages" class="screen"><div class="subhead"><div><div class="title">🧩 جزیره واژه‌سازی</div></div><button class="action" data-home>نقشه اصلی</button></div><div class="card"><div class="world-banner factory-banner"><div><div class="world-banner-title">⚙️ کارخانه‌ی جادویی واژه‌ها</div><p>حروف در لوله‌های نورانی منتظرند تا کنار هم واژه بسازند.</p></div><div class="world-banner-icon">🏭</div></div><div class="stage-list" id="stageList"></div></div></section>
 <section id="game" class="screen"><div class="subhead"><div class="title">🧩 واژه‌سازی</div><button class="action" data-stages>فهرست مرحله‌ها</button></div><div class="card game-card"><div class="world-banner factory-banner"><div><div class="world-banner-title">✨ کارگاه ساخت واژه</div><p>حروف را پیدا کن و در جای درست قرار بده.</p></div><div class="world-banner-icon">🪄</div></div><div class="subhead"><b id="stageLabel">مرحله ۱ </b><span>🦪 <b id="gamePearls">۰</b></span></div><div class="progressline"><i id="progressBar" style="width:0%"></i></div><p class="prompt">حروف را به ترتیب درست بچین تا کلمه ساخته شود.</p><div class="target" id="target"></div><div class="tiles" id="tiles"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="game-actions"><button class="action" id="hintBtn">💡 راهنمایی</button><button class="action" id="undoBtn">↩️ یکی برگرد</button><button class="action" id="clearBtn">پاک کردن</button><button class="action primary" id="checkBtn">بررسی پاسخ</button></div><div class="game-actions hidden" id="successActions"><button class="action primary" id="nextBtn">مرحله بعد ←</button><button class="action" id="backStages">فهرست مرحله‌ها</button></div></div></section>
 <section id="sentenceStages" class="screen">
@@ -779,6 +809,7 @@ const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d
 const fresh=()=>({
   version:1,
   name:'',
+  avatar:'',
   pearls:0,
   gold:0,
   completed:{},
@@ -799,13 +830,47 @@ const fresh=()=>({
 });
       let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
-function updateHeader(){$('namePill').textContent='👤 '+(data.name||'مهمان');$('pearls').textContent=fa(data.pearls);$('goldPearls').textContent=fa(data.gold);$('gamePearls').textContent=fa(data.pearls)}
+function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=data.avatar?'<img src="'+esc(data.avatar)+'" alt="تصویر پروفایل">':'👤';$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('goldPearls').textContent=fa(data.gold);$('gamePearls').textContent=fa(data.pearls)}
+
+function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
+$('profileToggle').onclick=e=>{e.stopPropagation();const open=$('profileMenu').classList.toggle('open');$('profileToggle').setAttribute('aria-expanded',String(open))};
+document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.target.closest('#profileToggle'))closeProfileMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()});
+['adventureBtn','reviewBtn','backupBtn','restoreBtn','resetProgressBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
+
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');const world=id.startsWith('knowledge')?'cosmic-knowledge':id==='stages'||id==='game'?'word-factory-world':id.startsWith('sentence')?'storybook-world':id.startsWith('combination')?'alchemy-world':'';document.body.classList.remove('cosmic-knowledge','word-factory-world','storybook-world','alchemy-world');if(world)document.body.classList.add(world);window.scrollTo(0,0)}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 function modal(html){$('modal').innerHTML=html;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show')}
 if(!data.name){modal(`<h2>به دریای پارسی خوش آمدی! 🌊</h2><p>برای شروع، یک نام کاربری انتخاب کن.</p><input class="field" id="firstName" maxlength="24" placeholder="نام کاربری..."/><p><button class="action primary" id="saveFirst">شروع ماجراجویی</button></p>`);$('saveFirst').onclick=async()=>{let n=$('firstName').value.trim();if(!n)return toast('اول نام کاربری را بنویس.');if(PLAYER_LOG_API){const previous=data.name;data.name=n;const result=await sendPlayerLog('register');if(!result.ok){data.name=previous;return toast(result.error||'ثبت نام کاربری انجام نشد.')}}data.name=n;save();closeModal()}}else if(PLAYER_LOG_API){(async()=>{let result=await sendPlayerLog('login');if(result.status===404){result=await sendPlayerLog('register')}if(!result.ok)console.warn('Player login log failed:',result.error||result.status)})()}
 $('resetProgressBtn').onclick=()=>{modal(`<h2>بازنشانی پیشرفت</h2><p>مطمئنی می‌خواهی پیشرفت بازی را صفر کنی؟ تمام امتیازها، مرواریدها، مراحل تکمیل‌شده و فهرست مرور پاک می‌شوند و بازی از ابتدا شروع خواهد شد.</p><p><button class="action primary" id="confirmResetProgress">بله، بازنشانی کن</button> <button class="action" id="cancelResetProgress">انصراف</button></p>`);$('cancelResetProgress').onclick=closeModal;$('confirmResetProgress').onclick=()=>{const playerName=data.name;data=fresh();data.name=playerName;save();closeModal();location.reload();};};
-$('editName').onclick=()=>{modal(`<h2>تغییر نام</h2><input class="field" id="newName" maxlength="24" value="${esc(data.name)}"/><p><button class="action primary" id="saveName">ذخیره</button> <button class="action" id="cancelName">انصراف</button></p>`);$('saveName').onclick=()=>{let n=$('newName').value.trim();if(n){data.name=n;save();closeModal()}};$('cancelName').onclick=closeModal};
+function openProfileInfo(){
+ modal(`<h2>اطلاعات کاربری</h2>
+ <div class="profile-edit-preview" style="width:92px;height:92px;border-radius:50%;overflow:hidden;margin:12px auto;border:3px solid #b8e4df;background:#e8f8f6;display:grid;place-items:center;font-size:42px">${data.avatar?'<img id="profilePreview" src="'+esc(data.avatar)+'" style="width:100%;height:100%;object-fit:cover">':'<span id="profilePreview">👤</span>'}</div>
+ <input class="field" id="newName" maxlength="24" value="${esc(data.name)}" placeholder="نام کاربری">
+ <p><label class="action" for="profileImageFile">انتخاب تصویر پروفایل</label><input id="profileImageFile" type="file" accept="image/*" class="hidden"></p>
+ <p class="notice">تصویر انتخابی در همین مرورگر ذخیره می‌شود.</p>
+ <p><button class="action primary" id="saveProfile">ذخیره تغییرات</button> <button class="action" id="cancelProfile">انصراف</button></p>`);
+ let newAvatar=data.avatar||'';
+ $('profileImageFile').onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  if(!file.type.startsWith('image/'))return toast('لطفاً یک فایل تصویری انتخاب کن.');
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const canvas=document.createElement('canvas'),size=256;canvas.width=size;canvas.height=size;
+    const ctx=canvas.getContext('2d'),side=Math.min(img.width,img.height),sx=(img.width-side)/2,sy=(img.height-side)/2;
+    ctx.drawImage(img,sx,sy,side,side,0,0,size,size);
+    newAvatar=canvas.toDataURL('image/jpeg',.82);
+    $('profilePreview').outerHTML='<img id="profilePreview" src="'+newAvatar+'" style="width:100%;height:100%;object-fit:cover">';
+   };
+   img.src=reader.result;
+  };reader.readAsDataURL(file);
+ };
+ $('saveProfile').onclick=()=>{const n=$('newName').value.trim();if(!n)return toast('نام کاربری را وارد کن.');data.name=n;data.avatar=newAvatar;save();closeModal();};
+ $('cancelProfile').onclick=closeModal;
+}
+$('profileInfoBtn').onclick=()=>{closeProfileMenu();openProfileInfo()};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-stages]').forEach(b=>b.onclick=()=>show('stages'));
 document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
