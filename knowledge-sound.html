@@ -674,13 +674,17 @@ let isAnimating = false;
 // === AUDIO ===
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 let audioCtx;
+let soundEnabled = true;
+window.addEventListener('message', event => {
+  if (event.data?.type === 'knowledge-sound-toggle') soundEnabled = event.data.enabled !== false;
+});
 
 function initAudio() {
   if (!audioCtx) audioCtx = new AudioCtx();
 }
 
 function playTone(freq, duration, type = 'sine', volume = 0.3) {
-  if (!audioCtx) return;
+  if (!soundEnabled || !audioCtx) return;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = type;
