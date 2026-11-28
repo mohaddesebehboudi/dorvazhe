@@ -893,6 +893,7 @@ function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wron
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
+$('profileInfoBtn').onclick=()=>{closeProfileMenu();openProfileInfo();};
 $('profileToggle').onclick=e=>{e.stopPropagation();const open=$('profileMenu').classList.toggle('open');$('profileToggle').setAttribute('aria-expanded',String(open))};
 document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.target.closest('#profileToggle'))closeProfileMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()});
