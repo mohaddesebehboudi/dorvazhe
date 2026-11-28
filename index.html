@@ -2559,13 +2559,25 @@ if((data.knowledgeStageVersion||0)<11){
  data.knowledgeStageVersion=11;
  save();
 }
-// نسخهٔ ۱۲: بیست مرحلهٔ بازی نشانه‌های آ و ا در جایگاه‌های ۴، ۶، ...، ۴۲ قرار می‌گیرند.
-if((data.knowledgeStageVersion||0)<12){
+// نسخهٔ ۱۳: جای‌گذاری دقیق ۲۰ مرحلهٔ تازه در جایگاه‌های زوج ۴ تا ۴۲ و حفظ پیشرفت قبلی.
+if((data.knowledgeStageVersion||0)<13){
+ const previousVersion=data.knowledgeStageVersion||0;
+ const correctRemap=i=>{let n=i;for(const p of knowledgeAlefInsertedPositions){if(p<=n)n++;}return n;};
  const shiftedCompleted={},shiftedAwarded={};
- const remap=i=>i+knowledgeAlefInsertedPositions.filter(p=>p<=i+1).length;
- Object.entries(data.knowledgeCompleted||{}).forEach(([k,v])=>{if(v)shiftedCompleted[remap(Number(k))]=true;});
- Object.entries(data.knowledgeAwarded||{}).forEach(([k,v])=>{if(v)shiftedAwarded[remap(Number(k))]=true;});
- data.knowledgeCompleted=shiftedCompleted;data.knowledgeAwarded=shiftedAwarded;data.knowledgeStageVersion=12;save();
+ const convert=i=>{
+  if(previousVersion===12){
+   // نسخهٔ ۱۲ در بعضی اجراها یک جابه‌جایی ناقص انجام داده بود؛ شمارهٔ قبلی را بازیابی می‌کنیم.
+   for(let old=0;old<91;old++){
+    const wrong=old+knowledgeAlefInsertedPositions.filter(p=>p<=old).length;
+    if(wrong===i)return correctRemap(old);
+   }
+   return i; // جایگاه مرحلهٔ تازه
+  }
+  return correctRemap(i);
+ };
+ Object.entries(data.knowledgeCompleted||{}).forEach(([k,v])=>{if(v)shiftedCompleted[convert(Number(k))]=true;});
+ Object.entries(data.knowledgeAwarded||{}).forEach(([k,v])=>{if(v)shiftedAwarded[convert(Number(k))]=true;});
+ data.knowledgeCompleted=shiftedCompleted;data.knowledgeAwarded=shiftedAwarded;data.knowledgeStageVersion=13;save();
 }
 function renderKnowledgeStages(){
  $('knowledgeStageList').innerHTML=Array.from({length:knowledgeTotalStages},(_,i)=>{
