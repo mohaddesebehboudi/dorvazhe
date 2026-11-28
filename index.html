@@ -2820,7 +2820,7 @@ function startKnowledgeAlefQuizStage(){
  render();
 }
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
-function updateKnowledgeIslandProgress(){const completed=Array.from({length:knowledgeTotalStages},(_,i)=>!!(data.knowledgeCompleted||{})[i]).filter(Boolean).length;const percent=Math.round(completed/knowledgeTotalStages*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
+function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeIndex+1)/knowledgeTotalStages)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
 function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;save();}
