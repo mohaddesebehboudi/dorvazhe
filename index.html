@@ -944,7 +944,7 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
   const island=b.dataset.island;
   const rule=islandUnlockRules[island];
   if(!islandIsUnlocked(island)){
-    toast('برای باز شدن این جزیره، اول ۱۰ مرحله از '+rule.label+' را کامل کن.');
+    toast('اول باید ۱۰ مرحله از «'+rule.label+'» رو کامل کنی تا این جزیره باز بشه!');
     return;
   }
   if(islandSoundThemes[island])startIslandAudio(island);
