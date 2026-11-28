@@ -1655,20 +1655,19 @@ function checkCombination(){
 
     document.querySelectorAll('[data-combination-option]').forEach(button=>{
 
-      let id=Number(button.dataset.combinationOption);
-      let item=combinationItems.find(x=>x.id===id);
+      const id=Number(button.dataset.combinationOption);
 
-      if(item.correct){
-        button.classList.add('correct');
-      }
-      else if(combinationChosen.has(id)){
-        button.classList.add('wrong');
+      // فقط انتخاب‌های اشتباه خود دانش‌آموز مشخص می‌شوند؛ پاسخ درست افشا نمی‌شود.
+      if(combinationChosen.has(id)){
+        const item=combinationItems.find(x=>x.id===id);
+        if(item && !item.correct)button.classList.add('wrong');
       }
 
     });
 
-    $('combinationFeedback').textContent=
-      'هنوز درست نشده! دوباره به ترکیب نگاه کن.';
+    $('combinationFeedback').textContent=combinationChosen.size===0
+      ?'هنوز گزینه‌ای انتخاب نکردی. دوباره تلاش کن.'
+      :'هنوز درست نشده! دوباره به ترکیب نگاه کن.';
 
     $('combinationFeedback').className='feedback soft';
 
