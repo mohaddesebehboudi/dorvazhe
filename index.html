@@ -1116,7 +1116,7 @@ $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
 $('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();renderSpellingStages();show('spellingStages');};
-$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();renderSpellingStages();show('spellingStages');};
+$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
 function renderStages(){
@@ -1355,11 +1355,7 @@ $('nextBtn').onclick = () => {
 
     let nextKey = options[Math.floor(Math.random() * options.length)];
 
-    if (nextKey.startsWith('sentence_')) {
-      startSentence(Number(nextKey.slice(9)), true);
-    } else {
-      startStage(Number(nextKey), true);
-    }
+    startReviewItem(nextKey);
 
     return;
   }
@@ -1718,7 +1714,7 @@ function checkCombination(){
 
 // آزمایش بعدی
 function nextCombinationStage(){
-
+  if(combinationReviewMode){renderReview();show('review');return;}
   if(combinationIndex<combinationRounds.length-1){
 
     startCombinationStage(combinationIndex+1);
@@ -2826,8 +2822,8 @@ function startKnowledgeDiceWord(wordIndex){
  }
  $('knowledgeYes').onclick=()=>answer(true);$('knowledgeNo').onclick=()=>answer(false);
 }
-$('knowledgeNext').onclick=()=>{if(knowledgeIndex<knowledgeTotalStages-1){renderKnowledgeStages();startKnowledgeStage(knowledgeIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
-$('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeIndex);
+$('knowledgeNext').onclick=()=>{if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeIndex<knowledgeTotalStages-1){renderKnowledgeStages();startKnowledgeStage(knowledgeIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
+$('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeIndex,knowledgeReviewMode);
 $('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);renderKnowledgeStages();show('knowledgeStages');};
 
 function renderAdventure(){
