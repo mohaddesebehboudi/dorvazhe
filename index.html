@@ -2188,7 +2188,7 @@ function renderReview(){
  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>startReviewItem(b.dataset.review));
 }
 function startReviewItem(key){
- const i=Number(key.startsWith('sentence_')?key.slice(9):key.startsWith('combination_')?key.slice(11):key.startsWith('knowledge_')?key.slice(10):key.startsWith('spelling_')?key.slice(9):key);
+ const i=Number(key.startsWith('sentence_')?key.slice(9):key.startsWith('combination_')?key.slice(12):key.startsWith('knowledge_')?key.slice(10):key.startsWith('spelling_')?key.slice(9):key);
  if(key.startsWith('sentence_'))startSentence(i,true);
  else if(key.startsWith('combination_'))startCombinationStage(i,true);
  else if(key.startsWith('knowledge_'))startKnowledgeStage(i,true);
