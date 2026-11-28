@@ -679,7 +679,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 
 <button class="island tl" data-island="soon" aria-label="جزیره املا"><span>🏰</span></button></div></div><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></section>
 <section id="stages" class="screen"><div class="subhead"><div><div class="title">🧩 جزیره واژه‌سازی</div></div><button class="action" data-home>نقشه اصلی</button></div><div class="card"><div class="world-banner factory-banner"><div><div class="world-banner-title">⚙️ کارخانه‌ی جادویی واژه‌ها</div><p>حروف در لوله‌های نورانی منتظرند تا کنار هم واژه بسازند.</p></div><div class="world-banner-icon">🏭</div></div><div class="stage-list" id="stageList"></div></div></section>
-<section id="game" class="screen"><div class="subhead"><div class="title">🧩 واژه‌سازی</div><button class="action" data-stages>فهرست مرحله‌ها</button></div><div class="card game-card"><div class="world-banner factory-banner"><div><div class="world-banner-title">✨ کارگاه ساخت واژه</div><p>حروف را پیدا کن و در جای درست قرار بده.</p></div><div class="world-banner-icon">🪄</div></div><div class="subhead"><b id="stageLabel">مرحله ۱ </b><span>🦪 <b id="gamePearls">۰</b></span></div><div class="progressline"><i id="progressBar" style="width:0%"></i></div><p class="prompt">حروف را به ترتیب درست بچین تا کلمه ساخته شود.</p><div class="target" id="target"></div><div class="tiles" id="tiles"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="game-actions"><button class="action" id="hintBtn">💡 راهنمایی</button><button class="action" id="undoBtn">↩️ یکی برگرد</button><button class="action" id="clearBtn">پاک کردن</button><button class="action primary" id="checkBtn">بررسی پاسخ</button></div><div class="game-actions hidden" id="successActions"><button class="action primary" id="nextBtn">مرحله بعد ←</button><button class="action" id="backStages">فهرست مرحله‌ها</button></div></div></section>
+<section id="game" class="screen"><div class="subhead"><div class="title">🧩 واژه‌سازی</div><button class="action" data-stages>فهرست مرحله‌ها</button></div><div class="card game-card"><div class="world-banner factory-banner"><div><div class="world-banner-title">✨ کارگاه ساخت واژه</div><p>حروف را پیدا کن و در جای درست قرار بده.</p></div><div class="world-banner-icon">🪄</div></div><div class="subhead"><b id="stageLabel">مرحله ۱ </b><span>🦪 <b id="gamePearls">۰</b></span></div><div class="progressline"><i id="progressBar" style="width:0%"></i></div><p class="prompt">حروف را به ترتیب درست بچین تا کلمه ساخته شود.</p><div class="target" id="target"></div><div class="tiles" id="tiles"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="game-actions"><button class="action" id="undoBtn">↩️ یکی برگرد</button><button class="action" id="clearBtn">پاک کردن</button><button class="action primary" id="checkBtn">بررسی پاسخ</button></div><div class="game-actions hidden" id="successActions"><button class="action primary" id="nextBtn">مرحله بعد ←</button><button class="action" id="backStages">فهرست مرحله‌ها</button></div></div></section>
 <section id="sentenceStages" class="screen">
   <div class="subhead">
     <div>
@@ -718,7 +718,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
     <div class="feedback" id="sentenceFeedback" aria-live="polite"></div>
 
     <div class="game-actions">
-      <button class="action" id="sentenceHint">💡 راهنمایی</button>
+      
       <button class="action" id="sentenceUndo">↩️ یکی برگرد</button>
       <button class="action" id="sentenceClear">پاک کردن</button>
       <button class="action primary" id="sentenceCheck">بررسی جمله</button>
@@ -958,7 +958,7 @@ const fresh=()=>({
   session:null,
   maxStreak:0
 });
-      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
+      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};data.session=null;if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
 function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
@@ -1044,10 +1044,10 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
 // جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
 const spellingWords=['آب'];
-let spellingIndex=0,spellingSolved=false,spellingAttempts=0;
+let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
 function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}">${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}</button>`).join('');
-  document.querySelectorAll('[data-spelling-stage]').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
+  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}" ${i===0||spellingWords.slice(0,i).every((_,j)=>!!data.spellingCompleted?.[j])?'':'disabled'}>${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}</button>`).join('');
+  document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
 }
 const spellingAudio=new Audio('audio/ab.mp3');
 spellingAudio.preload='auto';
@@ -1069,8 +1069,10 @@ function updateSpellingIslandProgress(){
   $('spellingProgressBar').setAttribute('aria-valuemin','0');
   $('spellingProgressBar').setAttribute('aria-valuemax','100');
 }
-function startSpelling(i){
-  spellingIndex=i;spellingSolved=!!data.spellingCompleted?.[i];spellingAttempts=0;
+function startSpelling(i,review=false){
+  const unlocked=i===0||spellingWords.slice(0,i).every((_,j)=>!!data.spellingCompleted?.[j]);
+  if(!unlocked&&!review){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
+  spellingIndex=i;spellingReviewMode=review;spellingSolved=review?false:!!data.spellingCompleted?.[i];spellingAttempts=0;
   $('spellingStageLabel').textContent='مرحله '+fa(i+1);
   $('spellingPearls').textContent=fa(data.pearls);
   updateSpellingIslandProgress();
@@ -1090,7 +1092,8 @@ function checkSpelling(){
   data.stats.attempts++;
   if(typed===normalizeWord(spellingWords[spellingIndex])){
     spellingSolved=true;data.stats.correct++;data.streak++;
-    if(!data.spellingCompleted[spellingIndex]){
+    if(spellingReviewMode){resolveReviewMistake('spelling_'+spellingIndex);}
+    else if(!data.spellingCompleted[spellingIndex]){
       data.spellingCompleted[spellingIndex]=true;
       if(!data.spellingAwarded[spellingIndex]){data.spellingAwarded[spellingIndex]=true;data.pearls++;}
     }
@@ -1101,7 +1104,7 @@ function checkSpelling(){
     $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
     rainReward();renderSpellingStages();
   }else{
-    spellingAttempts++;data.stats.wrong++;data.streak=0;save();
+    spellingAttempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('spelling_'+spellingIndex);save();
     $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
     $('spellingFeedback').className='feedback soft';
   }
@@ -1167,7 +1170,7 @@ function startStage(i,review=false){
         return;
     }
 
-    current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=shuffle(stages[i].tiles.map((v,id)=>({id,v})));data.session={stage:i,review,answer,answerUnits,tiles:tiles.map(t=>t.id),placed:[],attempts:0,hinted:false};save();renderGame();show('game')}
+    current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=shuffle(stages[i].tiles.map((v,id)=>({id,v})));data.session=null;save();renderGame();show('game')}
 function renderGame(){
     $('stageLabel').textContent=`مرحله ${fa(current+1)}`;
     $('progressBar').style.width=(stages.length?((current+1)/stages.length*100):0)+'%';
@@ -1183,7 +1186,7 @@ function renderGame(){
     $('feedback').textContent='';
     $('feedback').className='feedback';
     $('successActions').classList.toggle('hidden',!success);
-    $('hintBtn').disabled=success;
+
 
     document.querySelectorAll('[data-tile]').forEach(el=>{
         let moved=false,origin=null;
@@ -1243,9 +1246,8 @@ function renderGame(){
         put(id,slot);
     });
                 }
-function persistSession(){data.session={stage:current,review:reviewMode,answer,answerUnits,tiles:tiles.map(t=>t.id),placed:[...placed],attempts,hinted};save()}
 function pick(id){if(success||placed.includes(id))return;let pos=placed.findIndex(v=>v===undefined);if(pos<0)pos=placed.length;put(id,pos)}
-function put(id,pos){if(success||!tiles.some(t=>t.id===id)||placed.includes(id))return;playIslandEffect('tap');let next=[...placed];while(next.length<=pos)next.push(undefined);if(next[pos]!==undefined){let empty=next.findIndex(v=>v===undefined);if(empty<0)empty=next.length;pos=empty;while(next.length<=pos)next.push(undefined)}next[pos]=id;placed=next;renderGame();persistSession()}
+function put(id,pos){if(success||!tiles.some(t=>t.id===id)||placed.includes(id))return;playIslandEffect('tap');let next=[...placed];while(next.length<=pos)next.push(undefined);if(next[pos]!==undefined){let empty=next.findIndex(v=>v===undefined);if(empty<0)empty=next.length;pos=empty;while(next.length<=pos)next.push(undefined)}next[pos]=id;placed=next;renderGame();}
 function wordNow(){let values=placed.filter(v=>v!==undefined).map(tileValue);return current===34?values.slice(0,2).join('')+' '+values.slice(2).join(''):values.join('')}
       function normalizeWord(s) {
     return String(s)
@@ -1257,8 +1259,8 @@ function wordNow(){let values=placed.filter(v=>v!==undefined).map(tileValue);ret
         .replace(/[يى]/g, 'ی')
         .replace(/ك/g, 'ک');
       }
-$('undoBtn').onclick=()=>{if(success)return;let p=[...placed];for(let i=p.length-1;i>=0;i--)if(p[i]!==undefined){p[i]=undefined;break}placed=p;renderGame();persistSession()};$('clearBtn').onclick=()=>{if(success)return;placed=[];renderGame();persistSession()};
-$('hintBtn').onclick=()=>{if(success||hinted)return;hinted=true;let target=answerUnits;let idx=0;while(idx<target.length&&placed[idx]!==undefined&&tileValue(placed[idx])===target[idx])idx++;let needed=target[idx];let candidates=tiles.filter(t=>t.v===needed&&!placed.includes(t.id));if(!candidates.length){toast('راهنمایی آماده نیست؛ یک بار پاک کن و دوباره امتحان کن.');hinted=false;return}let id=candidates[0].id;let next=Array.from({length:answerUnits.length},(_,i)=>placed[i]);next[idx]=id;placed=next;$('feedback').textContent='یک حرف رو برات سر جاش گذاشتم!';$('feedback').className='feedback soft';renderGame();$('feedback').textContent='یک حرف رو برات سر جاش گذاشتم!';$('feedback').className='feedback soft';persistSession()};
+$('undoBtn').onclick=()=>{if(success)return;let p=[...placed];for(let i=p.length-1;i>=0;i--)if(p[i]!==undefined){p[i]=undefined;break}placed=p;renderGame();};$('clearBtn').onclick=()=>{if(success)return;placed=[];renderGame();};
+
 $('checkBtn').onclick=()=>{
   if(success)return;
 
@@ -1304,7 +1306,7 @@ $('feedback').textContent = '';
 $('feedback').className = 'feedback';
 rainReward();
     $('successActions').classList.remove('hidden');
-    $('hintBtn').disabled=true;
+
     $('tiles').innerHTML='';
     $('target').innerHTML=`<div style="font-size:36px;font-weight:900;color:#ffe36e;text-shadow:0 0 14px #ffc94a88;padding:5px">${esc(w)} ✨</div>`;
 
@@ -1335,7 +1337,7 @@ rainReward();
   $('feedback').textContent='اشکالی نداره! دوباره حروف رو مرتب کن.';
   $('feedback').className='feedback soft';
 
-  persistSession();
+  
 };
 function showIslandCelebration(){modal(`<div class="chest">🎁</div><h2>جزیره واژه‌سازی رو به پایان رسوندی!</h2><p>آفرین ${esc(data.name)}! همه‌ی مراحل این جزیره رو انجام دادی.</p><p>🦪 مرواریدهای این جزیره: ${fa(Object.keys(data.awarded).length)}</p><p><button class="action primary" id="celebrateClose">ادامه ماجراجویی</button></p>`);$('celebrateClose').onclick=closeModal}
 $('nextBtn').onclick = () => {
@@ -1939,7 +1941,6 @@ function renderSentenceGame() {
 
   $('sentenceSuccessActions').classList.toggle('hidden', !sentenceDone);
 
-  $('sentenceHint').disabled = sentenceDone;
 
 
   // لمس و کشیدن کلمه‌ها
@@ -2083,7 +2084,7 @@ $('sentenceFeedback').className = 'feedback';
 rainReward();
 
     $('sentenceSuccessActions').classList.remove('hidden');
-    $('sentenceHint').disabled=true;
+
     $('sentenceTiles').innerHTML='';
 
     $('sentenceTarget').innerHTML=`
@@ -2116,52 +2117,6 @@ data.streak=0;
 
 };
 
-
-// راهنمایی
-$('sentenceHint').onclick = () => {
-
-  if (sentenceDone) return;
-
-  let parts = sentenceParts(sentenceIndex);
-
-  let next = parts.findIndex((word, i) => {
-
-    if (sentencePlaced[i] === undefined) return true;
-
-    let current = sentenceTokens.find(
-      t => t.id === sentencePlaced[i]
-    );
-
-    return !current || current.v !== word;
-
-  });
-
-  if (next < 0) return;
-
-  let token = sentenceTokens.find(
-    t => t.v === parts[next]
-  );
-
-  if (!token) return;
-
-  let oldPosition = sentencePlaced.indexOf(token.id);
-
-  let displacedToken = sentencePlaced[next];
-
-  if (oldPosition !== -1) {
-    sentencePlaced[oldPosition] = displacedToken;
-  }
-
-  sentencePlaced[next] = token.id;
-
-  renderSentenceGame();
-
-  $('sentenceFeedback').textContent =
-    'یک کلمه را در جای درست گذاشتم؛ بقیه را خودت کامل کن.';
-
-  $('sentenceFeedback').className = 'feedback soft';
-
-};
 
 
 // برگرداندن آخرین کلمه
