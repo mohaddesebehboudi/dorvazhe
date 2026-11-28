@@ -832,7 +832,7 @@ const fresh=()=>({
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=data.avatar?'<img src="'+esc(data.avatar)+'" alt="تصویر پروفایل">':'👤';$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;}
-function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return;awards[index]=true;data.pearls++;}
+function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
 $('profileToggle').onclick=e=>{e.stopPropagation();const open=$('profileMenu').classList.toggle('open');$('profileToggle').setAttribute('aria-expanded',String(open))};
@@ -1058,11 +1058,12 @@ $('checkBtn').onclick=()=>{
   if(stages[current].answers.some(a=>normalizeWord(a)===normalizeWord(w))){
 
     success=true;
+    let earnedPearl=false;
     data.stats.correct++;
     data.streak++;
 
     if(!reviewMode){
-      awardStagePearl('word_'+current,data.awarded,current);
+      earnedPearl=awardStagePearl('word_'+current,data.awarded,current);
       data.completed[current]=true;
     }
 
@@ -1083,7 +1084,7 @@ $('checkBtn').onclick=()=>{
 
 $('feedback').textContent = '';
 $('feedback').className = 'feedback';
-rainReward();
+if(earnedPearl)rainReward();
     $('successActions').classList.remove('hidden');
     $('hintBtn').disabled=true;
     $('tiles').innerHTML='';
@@ -1335,8 +1336,8 @@ function startCombinationDaaStage(stageIndex){
      completing=true;resizeObserver.disconnect();combinationSolved=true;
      const wasCompleted=!!data.combinationCompleted[combinationIndex];
      if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;
-     awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
-     data.combinationCompleted[combinationIndex]=true;save();rainReward();
+     const earnedPearl=awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
+     data.combinationCompleted[combinationIndex]=true;save();if(earnedPearl)rainReward();
      $('combinationFeedback').textContent='آفرین دانشمند کوچولو! همه کلمه‌ها را درست وصل کردی! 🧪✨';
      $('combinationNext').classList.remove('hidden');
     }
@@ -1476,7 +1477,7 @@ function checkCombination(){
     data.combinationScore++;
   }
 
-  awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
+  const earnedPearl=awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
 
   data.combinationCompleted[combinationIndex]=true;
 
@@ -1501,7 +1502,7 @@ function checkCombination(){
     button.disabled=true;
   });
 
-  rainReward();
+  if(earnedPearl)rainReward();
 
   $('combinationCheck').classList.add('hidden');
   $('combinationNext').classList.remove('hidden');
@@ -1833,6 +1834,7 @@ data.stats.attempts++;
 
 if([sentences[sentenceIndex],...(acceptedSentenceAnswers[sentenceIndex]||[])].includes(answer)){
 
+    let earnedPearl=false;
     sentenceDone=true;data.stats.correct++;
 data.streak++;
 
@@ -1849,7 +1851,7 @@ data.streak++;
       }
 
     }else{
-      awardStagePearl(reviewKey,data.sentenceAwarded,sentenceIndex);
+      earnedPearl=awardStagePearl(reviewKey,data.sentenceAwarded,sentenceIndex);
       data.sentenceCompleted[sentenceIndex]=true;
     }
 
@@ -1857,7 +1859,7 @@ data.streak++;
 
     $('sentenceFeedback').textContent = '';
 $('sentenceFeedback').className = 'feedback';
-rainReward();
+if(earnedPearl)rainReward();
 
     $('sentenceSuccessActions').classList.remove('hidden');
     $('sentenceHint').disabled=true;
@@ -2444,8 +2446,8 @@ function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.sta
 function knowledgeFinishStage(){
  if(knowledgeLocked)return;knowledgeLocked=true;clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);
  data.knowledgeCompleted[knowledgeIndex]=true;
- awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);
- save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
+ const earnedPearl=awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);
+ save();if(earnedPearl)rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
  $('knowledgeNext').textContent=knowledgeIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
 }
