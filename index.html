@@ -2562,7 +2562,7 @@ if((data.knowledgeStageVersion||0)<11){
 // نسخهٔ ۱۲: بیست مرحلهٔ بازی نشانه‌های آ و ا در جایگاه‌های ۴، ۶، ...، ۴۲ قرار می‌گیرند.
 if((data.knowledgeStageVersion||0)<12){
  const shiftedCompleted={},shiftedAwarded={};
- const remap=i=>i+knowledgeAlefInsertedPositions.filter(p=>p<=i).length;
+ const remap=i=>i+knowledgeAlefInsertedPositions.filter(p=>p<=i+1).length;
  Object.entries(data.knowledgeCompleted||{}).forEach(([k,v])=>{if(v)shiftedCompleted[remap(Number(k))]=true;});
  Object.entries(data.knowledgeAwarded||{}).forEach(([k,v])=>{if(v)shiftedAwarded[remap(Number(k))]=true;});
  data.knowledgeCompleted=shiftedCompleted;data.knowledgeAwarded=shiftedAwarded;data.knowledgeStageVersion=12;save();
