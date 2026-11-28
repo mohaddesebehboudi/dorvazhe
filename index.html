@@ -1029,18 +1029,33 @@ $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn
 const spellingWords=['آب'];
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0;
 function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}">${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}<small>آزمون شنیداری</small></button>`).join('');
+  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}">${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}</button>`).join('');
   document.querySelectorAll('[data-spelling-stage]').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
 }
 function speakSpellingWord(){
-  if(!('speechSynthesis' in window)){toast('پخش صدای گفتار در این مرورگر پشتیبانی نمی‌شود.');return;}
-  window.speechSynthesis.cancel();
+  const synth=window.speechSynthesis;
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){
+    $('spellingFeedback').textContent='صدای گفتار روی این مرورگر فعال نیست. لطفاً مرورگر دیگری را امتحان کن.';
+    $('spellingFeedback').className='feedback soft';return;
+  }
+  synth.cancel();
   const utterance=new SpeechSynthesisUtterance(spellingWords[spellingIndex]);
-  utterance.lang='fa-IR';utterance.rate=.78;utterance.pitch=1;utterance.volume=1;
-  const voices=window.speechSynthesis.getVoices();
-  const persian=voices.find(v=>/^fa(-|_)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name));
-  if(persian)utterance.voice=persian;
-  window.speechSynthesis.speak(utterance);
+  utterance.lang='fa-IR';utterance.rate=.82;utterance.pitch=1;utterance.volume=1;
+  const chooseVoice=()=>{
+    const voices=synth.getVoices();
+    const persian=voices.find(v=>/^fa([-_]|$)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name));
+    if(persian)utterance.voice=persian;
+    utterance.onstart=()=>{$('spellingFeedback').textContent='';$('spellingFeedback').className='feedback';};
+    utterance.onerror=()=>{$('spellingFeedback').textContent='پخش صدا انجام نشد. تنظیمات صدای فارسی دستگاه یا مرورگر را بررسی کن.';$('spellingFeedback').className='feedback soft';};
+    synth.speak(utterance);
+  };
+  if(synth.getVoices().length){chooseVoice();}
+  else{
+    let finished=false;
+    const run=()=>{if(finished)return;finished=true;synth.removeEventListener?.('voiceschanged',run);chooseVoice();};
+    synth.addEventListener?.('voiceschanged',run);
+    setTimeout(run,900);
+  }
 }
 function startSpelling(i){
   spellingIndex=i;spellingSolved=!!data.spellingCompleted?.[i];spellingAttempts=0;
@@ -1054,7 +1069,7 @@ function startSpelling(i){
   $('spellingActions').classList.toggle('hidden',spellingSolved);
   $('spellingSuccessActions').classList.toggle('hidden',!spellingSolved);
   show('spellingGame');
-  setTimeout(speakSpellingWord,350);
+  $('spellingFeedback').textContent=spellingSolved?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
 }
 function checkSpelling(){
   if(spellingSolved)return;
