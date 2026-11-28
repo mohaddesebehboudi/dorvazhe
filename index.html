@@ -783,7 +783,7 @@ const stages = [
 ];
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 // سامانه صدای ملایم جزیره‌ها؛ صداها با Web Audio ساخته می‌شوند و فایل جداگانه نمی‌خواهند.
-let islandAudioContext=null,islandMasterGain=null,islandMusicTimer=null,islandMusicStep=0,currentSoundIsland=null;
+let islandAudioContext=null,islandMasterGain=null,islandMusicTimer=null,islandFirstAmbientTimeout=null,islandMusicStep=0,currentSoundIsland=null;
 let islandSoundEnabled=localStorage.getItem('daryayeParsiSound')!=='off';
 const islandSoundThemes={
  active:{entry:[523.25,659.25,783.99],notes:[523.25,659.25,783.99,659.25],wave:'triangle'},
@@ -815,6 +815,7 @@ function gentleTone(frequency,duration=1.1,volume=.25,wave='sine',delay=0){
 }
 function stopIslandMusic(){
  if(islandMusicTimer){clearInterval(islandMusicTimer);islandMusicTimer=null;}
+ if(islandFirstAmbientTimeout){clearTimeout(islandFirstAmbientTimeout);islandFirstAmbientTimeout=null;}
 }
 function startIslandAudio(island){
  if(!islandSoundEnabled||!islandSoundThemes[island]||!prepareIslandAudio())return;
@@ -828,7 +829,7 @@ function startIslandAudio(island){
   if(islandMusicStep%4===0)gentleTone(note/2,1.9,.09,'sine',.04);
   islandMusicStep++;
  };
- setTimeout(playAmbient,850);
+ islandFirstAmbientTimeout=setTimeout(()=>{islandFirstAmbientTimeout=null;playAmbient();},850);
  islandMusicTimer=setInterval(playAmbient,1900);
 }
 function stopIslandAudio(){
@@ -844,7 +845,7 @@ function refreshSoundButton(){
 $('soundToggle').onclick=()=>{
  islandSoundEnabled=!islandSoundEnabled;
  localStorage.setItem('daryayeParsiSound',islandSoundEnabled?'on':'off');
- if(!islandSoundEnabled)stopIslandAudio();
+ if(!islandSoundEnabled)stopIslandMusic();
  else if(currentSoundIsland)startIslandAudio(currentSoundIsland);
  else prepareIslandAudio();
  refreshSoundButton();
