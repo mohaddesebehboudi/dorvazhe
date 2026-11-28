@@ -2740,14 +2740,21 @@ $('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeIndex);
 $('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);renderKnowledgeStages();show('knowledgeStages');};
 
 function renderAdventure(){
- const done=Object.values(data.completed).filter(Boolean).length+Object.values(data.sentenceCompleted).filter(Boolean).length+Object.values(data.combinationCompleted).filter(Boolean).length+Object.values(data.knowledgeCompleted).filter(Boolean).length;
+ const islandCounts={
+  word:Object.values(data.completed).filter(Boolean).length,
+  sentence:Object.values(data.sentenceCompleted).filter(Boolean).length,
+  combination:Object.values(data.combinationCompleted).filter(Boolean).length,
+  knowledge:Object.values(data.knowledgeCompleted).filter(Boolean).length,
+  spelling:Object.values(data.spellingCompleted||{}).filter(Boolean).length
+ };
+ const done=Object.values(islandCounts).reduce((sum,n)=>sum+n,0);
  const islands=[
-  {label:'جزیره واژه‌سازی',completed:Object.values(data.completed).filter(Boolean).length,total:stages.length},
-  {label:'جزیره جمله‌سازی',completed:Object.values(data.sentenceCompleted).filter(Boolean).length,total:sentences.length},
-  {label:'جزیره ترکیب‌ها',completed:Object.values(data.combinationCompleted).filter(Boolean).length,total:combinationRounds.length},
-  {label:'جزیره دانایی',completed:Object.values(data.knowledgeCompleted).filter(Boolean).length,total:knowledgeTotalStages},
-  {label:'جزیره املا',completed:0,total:0,coming:true}
- ].map(x=>{const p=x.total?Math.round(Math.min(x.completed,x.total)/x.total*100):0;return '<h3>'+x.label+'</h3><div class="progressline"><i style="width:'+p+'%"></i></div><p class="notice">'+(x.coming?'به‌زودی فعال می‌شود':fa(p)+'٪ پیشرفت · '+fa(x.completed)+' از '+fa(x.total)+' مرحله')+'</p>';}).join('');
+  {label:'جزیره واژه‌سازی',icon:'🏭',completed:islandCounts.word,total:stages.length},
+  {label:'جزیره جمله‌سازی',icon:'📚',completed:islandCounts.sentence,total:sentences.length},
+  {label:'جزیره ترکیب‌ها',icon:'⚗️',completed:islandCounts.combination,total:combinationRounds.length},
+  {label:'جزیره دانایی',icon:'🔭',completed:islandCounts.knowledge,total:knowledgeTotalStages},
+  {label:'جزیره املا',icon:'📜',completed:islandCounts.spelling,total:spellingWords.length}
+ ].map(x=>{const p=x.total?Math.round(Math.min(x.completed,x.total)/x.total*100):0;return '<h3>'+x.icon+' '+x.label+'</h3><div class="progressline"><i style="width:'+p+'%"></i></div><p class="notice">'+fa(p)+'٪ پیشرفت · '+fa(x.completed)+' از '+fa(x.total)+' مرحله</p>';}).join('');
  $('adventureContent').innerHTML='<h2>'+esc(data.name||'دانش‌آموز')+'، گزارش ماجراجویی تو</h2><div class="bookgrid">'+
  '<div class="bookitem">تمرین‌های انجام‌شده<br><b>'+fa(data.stats.attempts)+'</b></div>'+
  '<div class="bookitem">پاسخ‌های صحیح<br><b>'+fa(data.stats.correct)+'</b></div>'+
@@ -2760,12 +2767,13 @@ function renderAdventure(){
  $('adventureContent').hidden=false;$('achievementsContent').hidden=true;$('reportTab').classList.add('primary');$('achievementsTab').classList.remove('primary');
 }
 function renderAchievements(){
- const completed=Object.values(data.completed).filter(Boolean).length+Object.values(data.sentenceCompleted).filter(Boolean).length+Object.values(data.combinationCompleted).filter(Boolean).length+Object.values(data.knowledgeCompleted).filter(Boolean).length;
+ const completed=Object.values(data.completed).filter(Boolean).length+Object.values(data.sentenceCompleted).filter(Boolean).length+Object.values(data.combinationCompleted).filter(Boolean).length+Object.values(data.knowledgeCompleted).filter(Boolean).length+Object.values(data.spellingCompleted||{}).filter(Boolean).length;
  const islands=[
-  {title:'تکمیل جزیره واژه‌سازی',icon:'🧩',earned:stages.length>0&&stages.every((_,i)=>!!data.completed[i])},
-  {title:'تکمیل جزیره جمله‌سازی',icon:'🏡',earned:sentences.length>0&&sentences.every((_,i)=>!!data.sentenceCompleted[i])},
-  {title:'تکمیل جزیره ترکیب‌ها',icon:'🧪',earned:combinationRounds.length>0&&combinationRounds.every((_,i)=>!!data.combinationCompleted[i])},
-  {title:'تکمیل جزیره دانایی',icon:'🏛️',earned:knowledgeTotalStages>0&&Array.from({length:knowledgeTotalStages},(_,i)=>!!data.knowledgeCompleted[i]).every(Boolean)}
+  {title:'تکمیل جزیره واژه‌سازی',icon:'🏭',earned:stages.length>0&&stages.every((_,i)=>!!data.completed[i])},
+  {title:'تکمیل جزیره جمله‌سازی',icon:'📚',earned:sentences.length>0&&sentences.every((_,i)=>!!data.sentenceCompleted[i])},
+  {title:'تکمیل جزیره ترکیب‌ها',icon:'⚗️',earned:combinationRounds.length>0&&combinationRounds.every((_,i)=>!!data.combinationCompleted[i])},
+  {title:'تکمیل جزیره دانایی',icon:'🔭',earned:knowledgeTotalStages>0&&Array.from({length:knowledgeTotalStages},(_,i)=>!!data.knowledgeCompleted[i]).every(Boolean)},
+  {title:'تکمیل جزیره املا',icon:'📜',earned:spellingWords.length>0&&spellingWords.every((_,i)=>!!data.spellingCompleted?.[i])}
  ];
  const badges=[
   {title:'اولین مروارید',icon:'🦪',earned:data.pearls>0,detail:'گرفتن نخستین مروارید'},
@@ -2773,7 +2781,7 @@ function renderAchievements(){
   {title:'پنج پاسخ صحیح متوالی',icon:'🔥',earned:(data.maxStreak||0)>=5,detail:'۵ پاسخ صحیح پشت سر هم'},
   {title:'ده پاسخ صحیح متوالی',icon:'⚡',earned:(data.maxStreak||0)>=10,detail:'۱۰ پاسخ صحیح پشت سر هم'},
   ...islands,
-  {title:'تکمیل جزیره املا',icon:'✍️',earned:false,locked:true,detail:'پس از فعال‌شدن جزیره املا'}
+
  ];
  $('achievementsContent').innerHTML='<h2>🏅 نشان‌ها و دستاوردهای تو</h2><p class="notice">نشان‌های به‌دست‌آمده طلایی می‌شوند.</p><div class="achievement-grid">'+badges.map(x=>'<div class="achievement-card '+(x.earned?'earned':'')+'"><span class="badge-icon">'+(x.earned?x.icon:(x.locked?'🔒':'🔹'))+'</span><b>'+x.title+'</b></div>').join('')+'</div>';
  $('adventureContent').hidden=true;$('achievementsContent').hidden=false;$('reportTab').classList.remove('primary');$('achievementsTab').classList.add('primary');
