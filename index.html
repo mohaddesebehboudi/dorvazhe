@@ -964,6 +964,8 @@ function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.st
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
+function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=(item.count||0)+1;item.last=Date.now();}
+function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=(item.reviewCorrect||0)+1;if(item.reviewCorrect>=(item.count||1)*2)delete data.mistakes[key];}
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
@@ -1322,15 +1324,7 @@ rainReward();
   data.stats.wrong++;
   data.streak=0;
 
-  if(reviewMode||attempts===1){
-    let item=data.mistakes[current]||(data.mistakes[current]={
-      count:0,
-      reviewCorrect:0
-    });
-
-    item.count=(item.count||0)+1;
-    item.last=Date.now();
-  }
+  if(reviewMode||attempts===1)recordReviewMistake(String(current));
 
   save();
 
@@ -1420,7 +1414,7 @@ if((data.combinationStageVersion||0)<2){
  data.combinationCompleted=movedCompleted;data.combinationAwarded=movedAwarded;data.combinationStageVersion=2;save();
 }
 
-let combinationIndex=0;
+let combinationIndex=0,combinationReviewMode=false;
 let combinationChosen=new Set();
 let combinationItems=[];
 let combinationAttempts=0;
@@ -1467,17 +1461,17 @@ function renderCombinationStages(){
 
 
 // شروع آزمایش
-function startCombinationStage(i){
+function startCombinationStage(i,review=false){
 
   let unlocked=i===0||
     combinationRounds.slice(0,i).every((_,j)=>!!data.combinationCompleted[j]);
 
-  if(!unlocked){
+  if(!unlocked&&!review){
     toast('برای باز شدن این آزمایش، اول آزمایش‌های قبلی را کامل کن.');
     return;
   }
 
-  combinationIndex=i;
+  combinationIndex=i;combinationReviewMode=review;
   combinationChosen=new Set();
   combinationAttempts=0;
   combinationSolved=false;
@@ -1554,15 +1548,14 @@ function startCombinationDaaStage(stageIndex){
     $('combinationFeedback').textContent='آفرین! درست وصل کردی.';$('combinationFeedback').className='feedback good';
     if(selected===total){
      completing=true;resizeObserver.disconnect();combinationSolved=true;
-     const wasCompleted=!!data.combinationCompleted[combinationIndex];
-     if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;
-     const earnedPearl=awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
-     data.combinationCompleted[combinationIndex]=true;save();rainReward();
+     if(combinationReviewMode){resolveReviewMistake('combination_'+combinationIndex);}
+     else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
+     save();rainReward();
      $('combinationFeedback').textContent='آفرین دانشمند کوچولو! همه کلمه‌ها را درست وصل کردی! 🧪✨';
      $('combinationNext').classList.remove('hidden');
     }
    }else{
-    markPearlFailure('combination_'+combinationIndex);combinationAttempts++;data.stats.attempts++;data.stats.wrong++;data.streak=0;save();
+    markPearlFailure('combination_'+combinationIndex);combinationAttempts++;data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('combination_'+combinationIndex);save();
     const failedLine=currentLine;failedLine.style.transition='opacity .35s';failedLine.style.opacity='0';setTimeout(()=>failedLine.remove(),380);
     $('combinationFeedback').textContent='این کلمه ترکیبِ وسط را ندارد؛ دوباره با دقت امتحان کن.';$('combinationFeedback').className='feedback soft';
    }
@@ -1657,6 +1650,7 @@ function checkCombination(){
   if(!isCorrect){
 
     markPearlFailure('combination_'+combinationIndex);
+    recordReviewMistake('combination_'+combinationIndex);
     combinationAttempts++;
     data.stats.wrong++;
     data.streak=0;
@@ -1691,15 +1685,8 @@ function checkCombination(){
   data.stats.correct++;
   data.streak++;
 
-  let wasCompleted=!!data.combinationCompleted[combinationIndex];
-
-  if(!wasCompleted&&combinationAttempts===0){
-    data.combinationScore++;
-  }
-
-  const earnedPearl=awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
-
-  data.combinationCompleted[combinationIndex]=true;
+  if(combinationReviewMode){resolveReviewMistake('combination_'+combinationIndex);}
+  else{let wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
 
   save();
 
@@ -2060,18 +2047,7 @@ if([sentences[sentenceIndex],...(acceptedSentenceAnswers[sentenceIndex]||[])].in
     sentenceDone=true;data.stats.correct++;
 data.streak++;
 
-    if(sentenceReviewMode){
-
-      let item=data.mistakes[reviewKey];
-
-      if(item){
-        item.reviewCorrect=(item.reviewCorrect||0)+1;
-
-        if(item.reviewCorrect >= (item.count||1)*2){
-          delete data.mistakes[reviewKey];
-        }
-      }
-
+    if(sentenceReviewMode){resolveReviewMistake(reviewKey);
     }else{
       earnedPearl=awardStagePearl(reviewKey,data.sentenceAwarded,sentenceIndex);
       data.sentenceCompleted[sentenceIndex]=true;
@@ -2097,16 +2073,7 @@ rainReward();
   }else{markPearlFailure(reviewKey);data.stats.wrong++;
 data.streak=0;
 
-    if(sentenceReviewMode||sentenceAttempts===0){
-
-      let item=data.mistakes[reviewKey]||(data.mistakes[reviewKey]={
-        count:0,
-        reviewCorrect:0
-      });
-
-      item.count=(item.count||0)+1;
-      item.last=Date.now();
-    }
+    if(sentenceReviewMode||sentenceAttempts===0)recordReviewMistake(reviewKey);
 
     sentenceAttempts++;
     save();
@@ -2500,7 +2467,7 @@ function knowledgeLetterIndex(i){
  for(let old=0;old<20;old++)if(old+Math.floor(old/2)===i)return old;
  return -1;
 }
-let knowledgeIndex=0,knowledgeProgress=0,knowledgeLocked=false,knowledgeSpinTimer=null,knowledgeRevealTimer=null;
+let knowledgeIndex=0,knowledgeProgress=0,knowledgeLocked=false,knowledgeSpinTimer=null,knowledgeRevealTimer=null,knowledgeReviewMode=false;
 
 // انتقال پیشرفت نسخهٔ قبلی: مرحلهٔ ترکیبی تاج و توپ به سه مرحلهٔ مستقل تبدیل شده است.
 if(!data.knowledgeStageVersion){
@@ -2624,11 +2591,11 @@ function renderKnowledgeStages(){
  }).join('');
  document.querySelectorAll('[data-knowledge-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startKnowledgeStage(+b.dataset.knowledgeStage));
 }
-function startKnowledgeStage(i){
+function startKnowledgeStage(i,review=false){
    stopKnowledgeSoundGame();
   const unlocked=i===0||Array.from({length:i},(_,j)=>j).every(j=>!!data.knowledgeCompleted[j]);
-  if(!unlocked){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(i);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
+  if(!unlocked&&!review){toast('اول مرحله‌های قبلی را کامل کن.');return;}
+  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(i);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
   if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
@@ -2785,11 +2752,11 @@ function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
 function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeIndex+1)/knowledgeTotalStages)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
-function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;save();}
+function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('knowledge_'+knowledgeIndex);save();}
 function knowledgeFinishStage(){
  if(knowledgeLocked)return;knowledgeLocked=true;clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);
- data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();
- const earnedPearl=awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);
+ if(knowledgeReviewMode){resolveReviewMistake('knowledge_'+knowledgeIndex);}
+ else{data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);}
  save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
  $('knowledgeNext').textContent=knowledgeIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
