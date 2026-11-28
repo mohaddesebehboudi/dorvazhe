@@ -958,7 +958,7 @@ const fresh=()=>({
   session:null,
   maxStreak:0
 });
-      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};data.session=null;if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
+      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};data.session=null;if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{const known=['sentence_','combination_','knowledge_','spelling_'].some(p=>k.startsWith(p));data.pearlFailed[known?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
 function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
@@ -1643,7 +1643,7 @@ function checkCombination(){
   if(!isCorrect){
 
     markPearlFailure('combination_'+combinationIndex);
-    recordReviewMistake('combination_'+combinationIndex);
+    if(combinationChosen.size)recordReviewMistake('combination_'+combinationIndex);
     combinationAttempts++;
     data.stats.wrong++;
     data.streak=0;
