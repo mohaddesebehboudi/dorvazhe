@@ -1115,7 +1115,7 @@ $('spellingListen').onclick=speakSpellingWord;
 $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
-$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();renderSpellingStages();show('spellingStages');};
+$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
@@ -1369,10 +1369,7 @@ $('nextBtn').onclick = () => {
 
 };
 
-$('backStages').onclick = () => {
-  renderStages();
-  show('stages');
-};
+$('backStages').onclick = () => {if(reviewMode){renderReview();show('review');}else{renderStages();show('stages');}};
       // ===============================
 // Combination Island
 // ===============================
@@ -1734,10 +1731,7 @@ $('combinationCheck').onclick=checkCombination;
 
 $('combinationNext').onclick=nextCombinationStage;
 
-$('backCombinationStages').onclick=()=>{
-  renderCombinationStages();
-  show('combinationStages');
-};
+$('backCombinationStages').onclick=()=>{if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
       // ===============================
 // Sentence Building Island
 // ===============================
@@ -2142,15 +2136,7 @@ $('sentenceNext').onclick = () => {
     // انتخاب تصادفی تمرین بعدی
     let nextKey = options[Math.floor(Math.random() * options.length)];
 
-    // اگر تمرین بعدی جمله‌سازی است
-    if (nextKey.startsWith('sentence_')) {
-      startSentence(Number(nextKey.slice(9)), true);
-    }
-
-    // اگر تمرین بعدی واژه‌سازی است
-    else {
-      startStage(Number(nextKey), true);
-    }
+    startReviewItem(nextKey);
 
     return;
   }
@@ -2173,13 +2159,7 @@ $('sentenceRepeat').onclick = () => {
 
 
 // بازگشت به فهرست
-$('backSentenceStages').onclick = () => {
-
-  renderSentenceStages();
-
-  show('sentenceStages');
-
-};
+$('backSentenceStages').onclick = () => {if(sentenceReviewMode){renderReview();show('review');}else{renderSentenceStages();show('sentenceStages');}};
 function renderReview(){
  const keys=Object.keys(data.mistakes||{});
  const labels={sentence_: 'جمله‌سازی', combination_: 'ترکیب‌ها', knowledge_: 'دانایی', spelling_: 'املا'};
@@ -2824,7 +2804,7 @@ function startKnowledgeDiceWord(wordIndex){
 }
 $('knowledgeNext').onclick=()=>{if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeIndex<knowledgeTotalStages-1){renderKnowledgeStages();startKnowledgeStage(knowledgeIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
 $('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeIndex,knowledgeReviewMode);
-$('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);renderKnowledgeStages();show('knowledgeStages');};
+$('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);if(knowledgeReviewMode){renderReview();show('review');}else{renderKnowledgeStages();show('knowledgeStages');}};
 
 function renderAdventure(){
  const islandCounts={
