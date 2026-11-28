@@ -812,7 +812,9 @@ refreshSoundButton();
     item.textContent = emoji;
     item.style.left = Math.random() * 100 + '%';
     item.style.setProperty('--size', (20 + Math.random() * 20) + 'px');
-    const bubbleDelay=Math.random()*700;\n     item.style.setProperty('--delay', bubbleDelay + 'ms');\n     playIslandEffect('bubble',bubbleDelay/1000);
+    const bubbleDelay=Math.random()*700;
+     item.style.setProperty('--delay', bubbleDelay + 'ms');
+     playIslandEffect('bubble',bubbleDelay/1000);
     item.style.setProperty('--drift', (Math.random() * 40 - 20) + 'px');
 
     rain.appendChild(item);
