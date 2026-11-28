@@ -413,6 +413,39 @@ body.cosmic-knowledge .footer{color:#9bbddd}
   #knowledgeGame:not(.sound-game-mode) .knowledge-field{min-height:290px}
 }
 
+/* کتابخانه‌ی جادویی جزیره املا */
+body.spelling-library-world{color:#f5edff;background:radial-gradient(ellipse at 18% 12%,#563a80 0,transparent 34%),radial-gradient(ellipse at 86% 78%,#174d68 0,transparent 40%),linear-gradient(145deg,#090f2c,#172044 52%,#10182f);background-attachment:fixed}
+body.spelling-library-world::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65;background-image:radial-gradient(2px 2px at 12% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 16%,#9df7ff 98%,transparent),radial-gradient(2px 2px at 88% 73%,#ffe48a 98%,transparent);background-size:190px 170px;animation:cosmicTwinkle 7s ease-in-out infinite alternate}
+body.spelling-library-world .app{position:relative;z-index:1}
+body.spelling-library-world .topbar{background:linear-gradient(100deg,#20163fef,#102d4ced);border-bottom:1px solid #d5b66b77}
+body.spelling-library-world .brand,body.spelling-library-world .title{color:#fff0c1;text-shadow:0 0 15px #e6bd6d88}
+body.spelling-library-world .pill{color:#fff3d4;background:#ffffff16;border:1px solid #e8ce8b55}
+body.spelling-library-world .card{color:#f7efff;background:linear-gradient(145deg,#211b43f2,#101b36f2);border:1px solid #d2b56c88;box-shadow:0 18px 45px #05051f99,inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
+body.spelling-library-world .action{color:#f7efff;background:linear-gradient(135deg,#49376c,#1c3c59);border:1px solid #c5a36d88;box-shadow:0 4px 0 #11132f}
+body.spelling-library-world .action.primary{color:#382744;background:linear-gradient(135deg,#fff0b0,#dca957);border-color:#fff0c4;box-shadow:0 4px 0 #80552d,0 0 20px #ffc45b55}
+body.spelling-library-world .library-banner{background:linear-gradient(110deg,#3b285ddd,#163c56dd 75%,#3b2b51dd);border-color:#e4c47d99;box-shadow:inset 0 0 28px #e6c16b22,0 8px 25px #07091f77}
+body.spelling-library-world .world-banner-title{color:#ffe8a6;text-shadow:0 0 13px #ffc65b88}
+body.spelling-library-world .world-banner p{color:#e0d9ed}
+body.spelling-library-world .world-banner-icon{color:#ffe4a0}
+body.spelling-library-world .stage{color:#fff0c9;background:linear-gradient(145deg,#49366c,#1a3e59);border:1px solid #d9b97999;box-shadow:inset 0 1px #ffffff33,0 5px 0 #11132f,0 0 18px #b58aff22}
+body.spelling-library-world .stage.done{background:linear-gradient(145deg,#176c68,#164b55);border-color:#8be8c7}
+body.spelling-library-world .prompt,body.spelling-library-world .spell-label{color:#f1e7ff}
+body.spelling-library-world .progressline{background:#ffffff1c}
+body.spelling-library-world .progressline>i{background:linear-gradient(90deg,#78e1d1,#f5d276)}
+body.spelling-library-world .feedback{color:#e9ddff}
+body.spelling-library-world .feedback.good{color:#91f0c9}
+body.spelling-library-world .feedback.soft{color:#ffdc9b}
+.library-arch{position:relative;min-height:178px;margin:0 auto 15px;max-width:520px;display:grid;place-items:center;overflow:hidden;border:1px solid #d8bd7d99;border-radius:22px;background:radial-gradient(ellipse at 50% 80%,#b77a3b55,transparent 45%),linear-gradient(180deg,#151b3d,#33234f 65%,#111b36);box-shadow:inset 0 0 35px #d4a75d22,0 8px 25px #03081788}
+.library-arch:before{content:"";position:absolute;inset:12px 18% -45px;border:9px solid #b98a4f;border-bottom:0;border-radius:150px 150px 0 0;box-shadow:inset 0 0 0 3px #f2d69a55,0 0 25px #f3cf7a33}
+.library-orb{position:absolute;top:17px;font-size:30px;color:#ffe7a0;text-shadow:0 0 20px #ffe7a0;animation:worldFloat 3s ease-in-out infinite}
+.library-book{font-size:76px;filter:drop-shadow(0 0 18px #e5bd69aa);z-index:1;margin-top:12px}
+.library-caption{position:absolute;bottom:12px;color:#ffe6ad;font-size:14px;text-shadow:0 0 12px #f5ca72;z-index:2}
+.spell-listen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(250px,90%);min-height:112px;margin:14px auto 20px;border-radius:22px;color:#fff0bf;background:radial-gradient(circle at 50% 20%,#8262a6,#352858 60%,#192e4a);border:2px solid #e4c57e;box-shadow:0 6px 0 #17152d,0 0 25px #d6b36a44}
+.spell-listen span{font-size:32px}.spell-listen b{font-size:19px}.spell-listen small{font-size:12px;color:#e3d6f1}
+.spell-label{display:block;margin:10px 0 8px;font-weight:bold}
+body.spelling-library-world .spelling-input{max-width:420px;color:#fff0c1;background:#111b38;border-color:#c5a36d;font-size:26px}
+body.spelling-library-world .footer{color:#b9b3d5}
+@media(max-width:600px){.library-arch{min-height:150px}.library-book{font-size:65px}.spell-listen{min-height:100px}}
 /* چهار دنیای تازه برای جزیره‌ها */
 .world-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:108px;padding:17px 20px;margin:0 0 18px;border-radius:22px;position:relative;overflow:hidden;border:1px solid #ffffff66}
 .world-banner-title{font-size:clamp(20px,3.8vw,27px);font-weight:900}.world-banner p{margin:5px 0 0;font-size:14px;line-height:1.8}
@@ -743,6 +776,28 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 
 <section id="knowledgeStages" class="screen"><div class="subhead"><div class="title">🏛️ جزیره دانایی</div><button class="action" data-home>نقشه اصلی</button></div><div class="card"><div class="lab-banner"><div><div class="lab-title">🔭 رصدخانه‌ی دانایی</div><div class="notice">برای کشف رازها، چشم‌هایت را تیز کن و ستاره‌ها را دنبال کن.</div></div><div class="lab-scientist">🪐</div></div><div class="stage-list" id="knowledgeStageList"></div></div></section>
 <section id="knowledgeGame" class="screen"><div class="subhead"><div class="title">🧠 جزیره دانایی</div><button class="action" id="backKnowledgeStages">فهرست مرحله‌ها</button></div><div class="card game-card"><div class="subhead"><b id="knowledgeStageLabel">مرحله ۱</b><span>⭐ <b id="knowledgeScoreLabel">۰</b></span></div><div class="progressline"><i id="knowledgeProgressBar" style="width:0%"></i></div><p class="prompt" id="knowledgePrompt"></p><div id="knowledgePlayArea"></div><div class="feedback" id="knowledgeFeedback" aria-live="polite"></div><div class="game-actions"><button class="action primary hidden" id="knowledgeNext">مرحله بعد ←</button><button class="action hidden" id="knowledgeRetry">تکرار مرحله</button></div></div></section>
+<section id="spellingStages" class="screen">
+  <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" data-home>نقشه اصلی</button></div>
+  <div class="card">
+    <div class="world-banner library-banner"><div><div class="world-banner-title">📚 کتابخانه‌ی جادویی واژه‌ها</div><p>در سکوت تالار، به صدای واژه‌ها گوش کن و آن‌ها را در دفتر جادویی بنویس.</p></div><div class="world-banner-icon">🔮</div></div>
+    <div class="stage-list" id="spellingStageList"></div>
+  </div>
+</section>
+<section id="spellingGame" class="screen">
+  <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" id="backSpellingStages">فهرست مرحله‌ها</button></div>
+  <div class="card game-card spelling-card">
+    <div class="library-arch"><div class="library-orb">✦</div><div class="library-book">📖</div><div class="library-caption">تالار واژه‌های پنهان</div></div>
+    <div class="subhead"><b id="spellingStageLabel">مرحله ۱</b><span>🦪 <b id="spellingPearls">۰</b></span></div>
+    <div class="progressline"><i id="spellingProgressBar" style="width:100%"></i></div>
+    <p class="prompt">به صدای واژه گوش کن و آن را بنویس.</p>
+    <button class="spell-listen" id="spellingListen" type="button"><span>🔊</span><b>پخش واژه</b><small>می‌توانی چند بار گوش کنی</small></button>
+    <label class="spell-label" for="spellingAnswer">واژه‌ی شنیده‌شده را اینجا بنویس:</label>
+    <input class="field spelling-input" id="spellingAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="پاسخ املای شنیداری">
+    <div class="feedback" id="spellingFeedback" aria-live="polite"></div>
+    <div class="game-actions" id="spellingActions"><button class="action primary" id="spellingCheck">بررسی پاسخ</button><button class="action" id="spellingClear">پاک کردن</button></div>
+    <div class="game-actions hidden" id="spellingSuccessActions"><button class="action primary" id="spellingRepeat">شنیدن دوباره</button><button class="action" id="spellingBackDone">بازگشت به مرحله‌ها</button></div>
+  </div>
+</section>
 <section id="review" class="screen"><div class="subhead"><div class="title">🔁 مرور آموخته‌ها</div><button class="action" data-home>نقشه اصلی</button></div><div class="card"><p class="notice">تمرین‌هایی که قبلاً در آن‌ها اشتباه داشتی اینجا جمع می‌شوند. با تمرین دوباره می‌توانی آن‌ها را مرور کنی.</p><div id="reviewList"></div></div></section>
 <section id="adventure" class="screen"><div class="subhead"><div class="title">📖 دفترچه ماجراجویی</div><button class="action" data-home>نقشه اصلی</button></div><div class="adventure-tabs"><button class="action primary" id="reportTab" type="button">📊 گزارش پیشرفت</button><button class="action" id="achievementsTab" type="button">🏅 نشان‌ها و دستاوردها</button></div><div class="card" id="adventureContent"></div><div class="card" id="achievementsContent" hidden></div></section>
 </main><footer class="footer">🎨 طراح بازی: محدثه بهبودی</footer></div>
@@ -753,7 +808,7 @@ const KEY='daryayeParsi_progress';
 // پس از Deploy کردن database/worker.js، آدرس Worker را اینجا قرار بده.
 const PLAYER_LOG_API='';
 let cloudSyncTimer=null;
-function playerLogMetrics(){return {totalProgress:Object.values(data.completed||{}).filter(Boolean).length+Object.values(data.sentenceCompleted||{}).filter(Boolean).length+Object.values(data.combinationCompleted||{}).filter(Boolean).length+Object.values(data.knowledgeCompleted||{}).filter(Boolean).length,wrongAnswers:Number(data.stats?.wrong)||0}}
+function playerLogMetrics(){return {totalProgress:Object.values(data.completed||{}).filter(Boolean).length+Object.values(data.sentenceCompleted||{}).filter(Boolean).length+Object.values(data.combinationCompleted||{}).filter(Boolean).length+Object.values(data.knowledgeCompleted||{}).filter(Boolean).length+Object.values(data.spellingCompleted||{}).filter(Boolean).length,wrongAnswers:Number(data.stats?.wrong)||0}}
 async function sendPlayerLog(action){if(!PLAYER_LOG_API||!data?.name)return {ok:false,disabled:true};try{const r=await fetch(PLAYER_LOG_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,username:data.name,metrics:playerLogMetrics()})});const result=await r.json();return {...result,status:r.status}}catch(error){return {ok:false,error:'ارتباط با سامانه ثبت اطلاعات برقرار نشد.'}}}
 function queuePlayerLog(){if(!PLAYER_LOG_API||!data?.name)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(async()=>{const r=await sendPlayerLog('sync');if(!r.ok&&!r.disabled)console.warn('Player log sync failed:',r.error||r.status)},1200)}
 const stages = [
@@ -871,6 +926,8 @@ const fresh=()=>({
   combinationCompleted:{},
   knowledgeCompleted:{},
   knowledgeAwarded:{},
+   spellingCompleted:{},
+   spellingAwarded:{},
   sentenceAwarded:{},
   pearlFailed:{},
   knowledgeScore:0,
@@ -901,7 +958,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()})
 $('settingsToggleBtn').onclick=e=>{e.stopPropagation();const panel=$('settingsPanel');panel.hidden=!panel.hidden;$('settingsToggleBtn').setAttribute('aria-expanded',String(!panel.hidden));};
 $('settingsSoundToggle').onclick=toggleIslandSound;
 
-function show(id){if(id!=='knowledgeGame')stopKnowledgeSoundGame();if(id==='home'){stopIslandAudio();knowledgeSoundStageActive=false;}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');const world=id.startsWith('knowledge')?'cosmic-knowledge':id==='stages'||id==='game'?'word-factory-world':id.startsWith('sentence')?'storybook-world':id.startsWith('combination')?'alchemy-world':'';document.body.classList.remove('cosmic-knowledge','word-factory-world','storybook-world','alchemy-world');if(world)document.body.classList.add(world);window.scrollTo(0,0)}
+function show(id){if(id!=='knowledgeGame')stopKnowledgeSoundGame();if(id==='home'){stopIslandAudio();knowledgeSoundStageActive=false;}document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');const world=id.startsWith('knowledge')?'cosmic-knowledge':id==='stages'||id==='game'?'word-factory-world':id.startsWith('sentence')?'storybook-world':id.startsWith('combination')?'alchemy-world':'';document.body.classList.remove('cosmic-knowledge','word-factory-world','storybook-world','alchemy-world','spelling-library-world');if(world)document.body.classList.add(world);if(id.startsWith('spelling'))document.body.classList.add('spelling-library-world');window.scrollTo(0,0)}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 function modal(html){$('modal').innerHTML=html;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show')}
 if(!data.name){modal(`<h2>به دریای پارسی خوش آمدی! 🌊</h2><p>برای شروع، یک نام کاربری انتخاب کن.</p><input class="field" id="firstName" maxlength="24" placeholder="نام کاربری..."/><p><button class="action primary" id="saveFirst">شروع ماجراجویی</button></p>`);$('saveFirst').onclick=async()=>{let n=$('firstName').value.trim();if(!n)return toast('اول نام کاربری را بنویس.');if(PLAYER_LOG_API){const previous=data.name;data.name=n;const result=await sendPlayerLog('register');if(!result.ok){data.name=previous;return toast(result.error||'ثبت نام کاربری انجام نشد.')}}data.name=n;save();closeModal()}}else if(PLAYER_LOG_API){(async()=>{let result=await sendPlayerLog('login');if(result.status===404){result=await sendPlayerLog('register')}if(!result.ok)console.warn('Player login log failed:',result.error||result.status)})()}
@@ -965,11 +1022,71 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
     renderKnowledgeStages();
     show('knowledgeStages');
   }
-  else{
-    toast('جزیره املا باز شد؛ محتوای بازی آن به‌زودی اضافه می‌شود!');
-  }
+  else if(island==='soon'){renderSpellingStages();show('spellingStages');}
 });
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
+// جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
+const spellingWords=['آب'];
+let spellingIndex=0,spellingSolved=false,spellingAttempts=0;
+function renderSpellingStages(){
+  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}">${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}<small>آزمون شنیداری</small></button>`).join('');
+  document.querySelectorAll('[data-spelling-stage]').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
+}
+function speakSpellingWord(){
+  if(!('speechSynthesis' in window)){toast('پخش صدای گفتار در این مرورگر پشتیبانی نمی‌شود.');return;}
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(spellingWords[spellingIndex]);
+  utterance.lang='fa-IR';utterance.rate=.78;utterance.pitch=1;utterance.volume=1;
+  const voices=window.speechSynthesis.getVoices();
+  const persian=voices.find(v=>/^fa(-|_)/i.test(v.lang))||voices.find(v=>/persian|فارسی/i.test(v.name));
+  if(persian)utterance.voice=persian;
+  window.speechSynthesis.speak(utterance);
+}
+function startSpelling(i){
+  spellingIndex=i;spellingSolved=!!data.spellingCompleted?.[i];spellingAttempts=0;
+  $('spellingStageLabel').textContent='مرحله '+fa(i+1);
+  $('spellingPearls').textContent=fa(data.pearls);
+  $('spellingProgressBar').style.width='100%';
+  $('spellingAnswer').value='';
+  $('spellingAnswer').disabled=spellingSolved;
+  $('spellingFeedback').textContent=spellingSolved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
+  $('spellingFeedback').className='feedback'+(spellingSolved?' good':'');
+  $('spellingActions').classList.toggle('hidden',spellingSolved);
+  $('spellingSuccessActions').classList.toggle('hidden',!spellingSolved);
+  show('spellingGame');
+  setTimeout(speakSpellingWord,350);
+}
+function checkSpelling(){
+  if(spellingSolved)return;
+  const typed=normalizeWord($('spellingAnswer').value);
+  if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
+  data.stats.attempts++;
+  if(typed===normalizeWord(spellingWords[spellingIndex])){
+    spellingSolved=true;data.stats.correct++;data.streak++;
+    if(!data.spellingCompleted[spellingIndex]){
+      data.spellingCompleted[spellingIndex]=true;
+      if(!data.spellingAwarded[spellingIndex]){data.spellingAwarded[spellingIndex]=true;data.pearls++;}
+    }
+    save();$('spellingPearls').textContent=fa(data.pearls);
+    $('spellingAnswer').disabled=true;
+    $('spellingFeedback').textContent='آفرین! واژه را درست نوشتی. ✨';
+    $('spellingFeedback').className='feedback good';
+    $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
+    rainReward();renderSpellingStages();
+  }else{
+    spellingAttempts++;data.stats.wrong++;data.streak=0;save();
+    $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
+    $('spellingFeedback').className='feedback soft';
+  }
+}
+$('spellingListen').onclick=speakSpellingWord;
+$('spellingCheck').onclick=checkSpelling;
+$('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
+$('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
+$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();renderSpellingStages();show('spellingStages');};
+$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();renderSpellingStages();show('spellingStages');};
+$('spellingRepeat').onclick=speakSpellingWord;
+
 function renderStages(){
     $('stageList').innerHTML = stages.map((s,i)=>{
         let done = !!data.completed[i];
