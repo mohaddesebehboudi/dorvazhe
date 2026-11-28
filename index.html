@@ -2170,7 +2170,9 @@ function knowledgeLetterIndex(i){
 }
 window.addEventListener('message',event=>{
  const frame=$('knowledgeSoundFrame');
- if(event.source!==frame?.contentWindow||event.data?.type!=='knowledge-sound-game-complete'||knowledgeLocked)return;
+ if(event.source!==frame?.contentWindow||knowledgeLocked)return;
+ if(event.data?.type==='knowledge-sound-game-wrong'){knowledgeWrong();return;}
+ if(event.data?.type!=='knowledge-sound-game-complete')return;
  knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();
 });
 let knowledgeIndex=0,knowledgeProgress=0,knowledgeLocked=false,knowledgeSpinTimer=null,knowledgeRevealTimer=null;
