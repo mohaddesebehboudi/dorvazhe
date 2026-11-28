@@ -1062,11 +1062,18 @@ function speakSpellingWord(){
     $('spellingFeedback').className='feedback soft';
   });
 }
+function updateSpellingIslandProgress(){
+  const percent=Math.round((spellingWords.length?(spellingIndex+1)/spellingWords.length:0)*100);
+  $('spellingProgressBar').style.width=percent+'%';
+  $('spellingProgressBar').setAttribute('aria-valuenow',String(percent));
+  $('spellingProgressBar').setAttribute('aria-valuemin','0');
+  $('spellingProgressBar').setAttribute('aria-valuemax','100');
+}
 function startSpelling(i){
   spellingIndex=i;spellingSolved=!!data.spellingCompleted?.[i];spellingAttempts=0;
   $('spellingStageLabel').textContent='مرحله '+fa(i+1);
   $('spellingPearls').textContent=fa(data.pearls);
-  $('spellingProgressBar').style.width=(spellingWords.length?((spellingIndex+1)/spellingWords.length*100):0)+'%';
+  updateSpellingIslandProgress();
   $('spellingAnswer').value='';
   $('spellingAnswer').disabled=spellingSolved;
   $('spellingFeedback').textContent=spellingSolved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
