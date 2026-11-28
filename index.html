@@ -913,7 +913,7 @@ function openProfileInfo(){
  <label for="newName"><b>نام کاربری</b></label><input class="field" id="newName" maxlength="24" value="${esc(data.name)}" placeholder="نام کاربری">
  <h3>🎨 انتخاب آواتار</h3><div class="profile-edit-preview" style="width:92px;height:92px;border-radius:50%;overflow:hidden;margin:12px auto;border:3px solid #b8e4df;background:#e8f8f6;display:grid;place-items:center;font-size:42px">${avatarMarkup(data.avatar)}</div>
  <div class="avatar-choice-grid">${avatarChoices.map(([icon,label])=>`<button type="button" class="avatar-choice ${data.avatar===icon?'selected':''}" data-avatar-choice="${icon}" aria-label="${label}">${icon}<small>${label}</small></button>`).join('')}</div>
- <p><label class="action" for="profileImageFile">یا انتخاب تصویر دلخواه</label><input id="profileImageFile" type="file" accept="image/*" class="hidden"></p><p class="notice">تصویر انتخابی در همین مرورگر ذخیره می‌شود.</p>
+ <p><label class="action" for="profileImageFile">انتخاب از گالری</label><input id="profileImageFile" type="file" accept="image/*" class="hidden"></p><p class="notice">تصویر انتخابی در همین مرورگر ذخیره می‌شود.</p>
  <p><button class="action primary" id="saveProfile">ذخیره تغییرات</button> <button class="action" id="cancelProfile">انصراف</button></p>`);
  let newAvatar=data.avatar||'';
  const preview=()=>{$('modal').querySelector('.profile-edit-preview').innerHTML=avatarMarkup(newAvatar);document.querySelectorAll('[data-avatar-choice]').forEach(b=>b.classList.toggle('selected',b.dataset.avatarChoice===newAvatar));};
