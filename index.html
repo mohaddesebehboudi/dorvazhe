@@ -1084,7 +1084,7 @@ $('checkBtn').onclick=()=>{
 
 $('feedback').textContent = '';
 $('feedback').className = 'feedback';
-if(earnedPearl)rainReward();
+rainReward();
     $('successActions').classList.remove('hidden');
     $('hintBtn').disabled=true;
     $('tiles').innerHTML='';
@@ -1337,7 +1337,7 @@ function startCombinationDaaStage(stageIndex){
      const wasCompleted=!!data.combinationCompleted[combinationIndex];
      if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;
      const earnedPearl=awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
-     data.combinationCompleted[combinationIndex]=true;save();if(earnedPearl)rainReward();
+     data.combinationCompleted[combinationIndex]=true;save();rainReward();
      $('combinationFeedback').textContent='آفرین دانشمند کوچولو! همه کلمه‌ها را درست وصل کردی! 🧪✨';
      $('combinationNext').classList.remove('hidden');
     }
@@ -1502,7 +1502,7 @@ function checkCombination(){
     button.disabled=true;
   });
 
-  if(earnedPearl)rainReward();
+  rainReward();
 
   $('combinationCheck').classList.add('hidden');
   $('combinationNext').classList.remove('hidden');
@@ -1859,7 +1859,7 @@ data.streak++;
 
     $('sentenceFeedback').textContent = '';
 $('sentenceFeedback').className = 'feedback';
-if(earnedPearl)rainReward();
+rainReward();
 
     $('sentenceSuccessActions').classList.remove('hidden');
     $('sentenceHint').disabled=true;
@@ -2447,7 +2447,7 @@ function knowledgeFinishStage(){
  if(knowledgeLocked)return;knowledgeLocked=true;clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);
  data.knowledgeCompleted[knowledgeIndex]=true;
  const earnedPearl=awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);
- save();if(earnedPearl)rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
+ save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
  $('knowledgeNext').textContent=knowledgeIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
 }
