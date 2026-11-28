@@ -643,6 +643,10 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 #knowledgeGame .knowledge-alef-crystals{display:flex;justify-content:center;gap:28px}
 #knowledgeGame .knowledge-alef-crystal{width:88px;height:88px;clip-path:polygon(50% 0,94% 25%,100% 72%,50% 100%,0 72%,6% 25%);border:0;background:linear-gradient(145deg,#315b89,#15264d);color:#f4fcff;font-size:40px;font-weight:900;filter:drop-shadow(0 0 9px #48dfff66);transition:.18s}
 #knowledgeGame .knowledge-alef-crystal.selected{background:linear-gradient(145deg,#a28a48,#594331);color:#fff3b2;filter:drop-shadow(0 0 13px #ffdf78);transform:scale(1.08)}
+
+#knowledgeGame .knowledge-alef-crystal{clip-path:none!important;border:2px solid #8ceaff!important;border-radius:50%!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 0 0 4px #57c9ed20,0 0 22px #48dfff55,inset 0 0 18px #9eeaff35}
+#knowledgeGame .knowledge-alef-crystal.dragging{opacity:.35;cursor:grabbing}
+.knowledge-alef-drag-ghost{position:fixed!important;z-index:99999!important;left:0;top:0;width:88px!important;height:88px!important;margin:0!important;pointer-events:none!important;transform:translate(-50%,-50%) scale(1.08);border-radius:50%!important;clip-path:none!important;opacity:.96;box-shadow:0 8px 28px #02081799,0 0 24px #48dfff99}
 </style></head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body><div class="app">
 <header class="topbar">
@@ -2441,7 +2445,7 @@ function startKnowledgeAlefLetterStage(questionIndex){
   if(i<q.answers.length)out+='<button type="button" class="knowledge-choice knowledge-alef-slot" data-alef-slot="'+i+'" aria-label="جای نشانه '+(i+1)+'">؟</button>';
   return out;
  }).join('');
- $('knowledgePlayArea').innerHTML='<div class="knowledge-alef-lab"><div class="knowledge-alef-art">'+picture+'</div><div class="knowledge-alef-word" dir="rtl">'+parts+'</div><div class="knowledge-alef-crystals" aria-label="نشانه‌ها"><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="آ" draggable="true">آ</button><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="ا" draggable="true">ا</button></div></div>';
+ $('knowledgePlayArea').innerHTML='<div class="knowledge-alef-lab"><div class="knowledge-alef-art">'+picture+'</div><div class="knowledge-alef-word" dir="rtl">'+parts+'</div><div class="knowledge-alef-crystals" aria-label="نشانه‌ها"><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="آ">آ</button><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="ا">ا</button></div></div>';
  const root=$('knowledgePlayArea');
  const choices=[...root.querySelectorAll('[data-alef-choice]')];
  const slots=[...root.querySelectorAll('[data-alef-slot]')];
@@ -2456,22 +2460,48 @@ function startKnowledgeAlefLetterStage(questionIndex){
    knowledgeAlefSelected=btn.dataset.alefChoice;
    choices.forEach(x=>x.classList.toggle('selected',x===btn));
   });
-  btn.addEventListener('dragstart',e=>{
-   if(knowledgeAlefLocked){e.preventDefault();return;}
-   e.dataTransfer.setData('text/plain',btn.dataset.alefChoice);
-   e.dataTransfer.effectAllowed='copy';
-   btn.classList.add('dragging');
-  });
-  btn.addEventListener('dragend',()=>btn.classList.remove('dragging'));
+  let pointerStart=null,dragGhost=null,moved=false;
   btn.addEventListener('pointerdown',e=>{
-   if(knowledgeAlefLocked||e.pointerType==='mouse')return;
-   const value=btn.dataset.alefChoice;
-   const onUp=ev=>{
-    document.removeEventListener('pointerup',onUp);
-    const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-alef-slot]');
-    if(target&&root.contains(target))place(Number(target.dataset.alefSlot),value);
+   if(knowledgeAlefLocked)return;
+   pointerStart={x:e.clientX,y:e.clientY,id:e.pointerId};
+   moved=false;
+   const move=ev=>{
+    if(!pointerStart||ev.pointerId!==pointerStart.id)return;
+    const dx=ev.clientX-pointerStart.x,dy=ev.clientY-pointerStart.y;
+    if(!moved&&Math.hypot(dx,dy)<7)return;
+    if(!moved){
+     moved=true;dragGhost=btn.cloneNode(true);
+     dragGhost.classList.add('knowledge-alef-drag-ghost');
+     document.body.appendChild(dragGhost);
+     btn.classList.add('dragging');
+    }
+    ev.preventDefault();
+    dragGhost.style.left=ev.clientX+'px';dragGhost.style.top=ev.clientY+'px';
    };
-   document.addEventListener('pointerup',onUp,{once:true});
+   const up=ev=>{
+    if(!pointerStart||ev.pointerId!==pointerStart.id)return;
+    document.removeEventListener('pointermove',move);
+    document.removeEventListener('pointerup',up);
+    document.removeEventListener('pointercancel',up);
+    if(moved){
+     const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-alef-slot]');
+     if(target&&root.contains(target))place(Number(target.dataset.alefSlot),btn.dataset.alefChoice);
+     btn.classList.remove('dragging');
+     dragGhost?.remove();dragGhost=null;
+     btn.dataset.dragged='1';
+     setTimeout(()=>delete btn.dataset.dragged,0);
+    }
+    pointerStart=null;
+   };
+   document.addEventListener('pointermove',move,{passive:false});
+   document.addEventListener('pointerup',up);
+   document.addEventListener('pointercancel',up);
+  });
+  btn.addEventListener('click',e=>{
+   if(btn.dataset.dragged){e.preventDefault();return;}
+   if(knowledgeAlefLocked)return;
+   knowledgeAlefSelected=btn.dataset.alefChoice;
+   choices.forEach(x=>x.classList.toggle('selected',x===btn));
   });
  });
  slots.forEach(slot=>{
