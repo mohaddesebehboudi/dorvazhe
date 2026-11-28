@@ -805,7 +805,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
   <div class="card game-card spelling-card">
     <div class="library-arch"><div class="library-orb">✦</div><div class="library-book">📖</div><div class="library-caption">تالار واژه‌های پنهان</div></div>
     <div class="subhead"><b id="spellingStageLabel">مرحله ۱</b><span>🦪 <b id="spellingPearls">۰</b></span></div>
-    <div class="progressline"><i id="spellingProgressBar" style="width:100%"></i></div>
+    <div class="progressline"><i id="spellingProgressBar" style="width:0%"></i></div>
     <p class="prompt">به صدای واژه گوش کن و آن را بنویس.</p>
     <button class="spell-listen" id="spellingListen" type="button"><span>🔊</span><b>پخش واژه</b><small>می‌توانی چند بار گوش کنی</small></button>
     <label class="spell-label" for="spellingAnswer">واژه‌ی شنیده‌شده را اینجا بنویس:</label>
@@ -1066,7 +1066,7 @@ function startSpelling(i){
   spellingIndex=i;spellingSolved=!!data.spellingCompleted?.[i];spellingAttempts=0;
   $('spellingStageLabel').textContent='مرحله '+fa(i+1);
   $('spellingPearls').textContent=fa(data.pearls);
-  $('spellingProgressBar').style.width='100%';
+  $('spellingProgressBar').style.width=(spellingWords.length?((spellingIndex+1)/spellingWords.length*100):0)+'%';
   $('spellingAnswer').value='';
   $('spellingAnswer').disabled=spellingSolved;
   $('spellingFeedback').textContent=spellingSolved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
