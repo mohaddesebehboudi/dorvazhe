@@ -923,26 +923,49 @@ function openProfileInfo(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-stages]').forEach(b=>b.onclick=()=>show('stages'));
+
+// باز شدن تدریجی جزیره‌ها بر اساس تعداد مرحله‌های تکمیل‌شده
+function completedIslandStages(key){
+  const progress=data[key]||{};
+  return Object.values(progress).filter(Boolean).length;
+}
+const islandUnlockRules={
+  knowledge:null,
+  combinations:{key:'knowledgeCompleted',label:'جزیره دانایی'},
+  active:{key:'combinationCompleted',label:'جزیره ترکیب‌ها'},
+  sentences:{key:'completed',label:'جزیره واژه‌سازی'},
+  soon:{key:'sentenceCompleted',label:'جزیره جمله‌سازی'}
+};
+function islandIsUnlocked(island){
+  const rule=islandUnlockRules[island];
+  return !rule||!rule.key||completedIslandStages(rule.key)>=10;
+}
 document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
-  if(islandSoundThemes[b.dataset.island])startIslandAudio(b.dataset.island);
-  if(b.dataset.island==='active'){
+  const island=b.dataset.island;
+  const rule=islandUnlockRules[island];
+  if(!islandIsUnlocked(island)){
+    toast('برای باز شدن این جزیره، اول ۱۰ مرحله از '+rule.label+' را کامل کن.');
+    return;
+  }
+  if(islandSoundThemes[island])startIslandAudio(island);
+  if(island==='active'){
     renderStages();
     show('stages');
   }
-  else if(b.dataset.island==='sentences'){
+  else if(island==='sentences'){
     renderSentenceStages();
     show('sentenceStages');
   }
-        else if(b.dataset.island==='combinations'){
+  else if(island==='combinations'){
     renderCombinationStages();
     show('combinationStages');
   }
-  else if(b.dataset.island==='knowledge'){
+  else if(island==='knowledge'){
     renderKnowledgeStages();
     show('knowledgeStages');
   }
-  else {
-    toast('این جزیره به‌زودی باز می‌شود!');
+  else{
+    toast('جزیره املا باز شد؛ محتوای بازی آن به‌زودی اضافه می‌شود!');
   }
 });
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
