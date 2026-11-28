@@ -587,7 +587,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 <header class="topbar">
   <button class="profile-avatar" id="profileToggle" type="button" aria-label="باز کردن منوی کاربری" aria-expanded="false"><span id="profileAvatarFace">👤</span></button>
   <div class="brand">🌊 دریای پارسی</div>
-  <div class="stats"><div class="pill">🦪 <b id="pearls">۰</b></div></div>
+  <div class="stats"><button class="iconbtn" id="soundToggle" type="button" aria-label="خاموش کردن صدا" aria-pressed="true" title="روشن/خاموش کردن صدا">🔊</button><div class="pill">🦪 <b id="pearls">۰</b></div></div>
   <nav class="profile-menu" id="profileMenu" aria-label="منوی کاربری">
     <div class="profile-menu-heading"><span id="profileMenuName">مهمان</span><small>ماجراجوی دریای پارسی</small></div>
     <button type="button" id="profileInfoBtn">👤 اطلاعات کاربری</button>
@@ -782,6 +782,74 @@ const stages = [
  {tiles:['آ','ن'],answers:['آن']}
 ];
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+// سامانه صدای ملایم جزیره‌ها؛ صداها با Web Audio ساخته می‌شوند و فایل جداگانه نمی‌خواهند.
+let islandAudioContext=null,islandMasterGain=null,islandMusicTimer=null,islandMusicStep=0,currentSoundIsland=null;
+let islandSoundEnabled=localStorage.getItem('daryayeParsiSound')!=='off';
+const islandSoundThemes={
+ active:{entry:[523.25,659.25,783.99],notes:[523.25,659.25,783.99,659.25],wave:'triangle'},
+ sentences:{entry:[392,493.88,587.33],notes:[392,493.88,587.33,493.88],wave:'sine'},
+ combinations:{entry:[440,554.37,659.25,830.61],notes:[440,554.37,659.25,554.37],wave:'triangle'},
+ knowledge:{entry:[349.23,440,523.25,659.25],notes:[349.23,440,523.25,587.33],wave:'sine'}
+};
+function prepareIslandAudio(){
+ const AudioEngine=window.AudioContext||window.webkitAudioContext;
+ if(!AudioEngine)return false;
+ if(!islandAudioContext){
+  islandAudioContext=new AudioEngine();
+  islandMasterGain=islandAudioContext.createGain();
+  islandMasterGain.gain.value=.2;
+  islandMasterGain.connect(islandAudioContext.destination);
+ }
+ if(islandAudioContext.state==='suspended')islandAudioContext.resume();
+ return true;
+}
+function gentleTone(frequency,duration=1.1,volume=.25,wave='sine',delay=0){
+ if(!islandAudioContext||!islandMasterGain)return;
+ const now=islandAudioContext.currentTime+delay,osc=islandAudioContext.createOscillator(),gain=islandAudioContext.createGain();
+ osc.type=wave;osc.frequency.setValueAtTime(frequency,now);
+ gain.gain.setValueAtTime(.0001,now);
+ gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),now+.12);
+ gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
+ osc.connect(gain);gain.connect(islandMasterGain);
+ osc.start(now);osc.stop(now+duration+.04);
+}
+function stopIslandMusic(){
+ if(islandMusicTimer){clearInterval(islandMusicTimer);islandMusicTimer=null;}
+}
+function startIslandAudio(island){
+ if(!islandSoundEnabled||!islandSoundThemes[island]||!prepareIslandAudio())return;
+ stopIslandMusic();currentSoundIsland=island;islandMusicStep=0;
+ const theme=islandSoundThemes[island];
+ theme.entry.forEach((note,index)=>gentleTone(note,.72,.34,'sine',index*.16));
+ const playAmbient=()=>{
+  if(!islandSoundEnabled||!islandAudioContext)return;
+  const note=theme.notes[islandMusicStep%theme.notes.length];
+  gentleTone(note,1.55,.19,theme.wave);
+  if(islandMusicStep%4===0)gentleTone(note/2,1.9,.09,'sine',.04);
+  islandMusicStep++;
+ };
+ setTimeout(playAmbient,850);
+ islandMusicTimer=setInterval(playAmbient,1900);
+}
+function stopIslandAudio(){
+ stopIslandMusic();currentSoundIsland=null;
+}
+function refreshSoundButton(){
+ const button=$('soundToggle');if(!button)return;
+ button.textContent=islandSoundEnabled?'🔊':'🔇';
+ button.setAttribute('aria-pressed',String(islandSoundEnabled));
+ button.setAttribute('aria-label',islandSoundEnabled?'خاموش کردن صدا':'روشن کردن صدا');
+ button.title=islandSoundEnabled?'خاموش کردن صدا':'روشن کردن صدا';
+}
+$('soundToggle').onclick=()=>{
+ islandSoundEnabled=!islandSoundEnabled;
+ localStorage.setItem('daryayeParsiSound',islandSoundEnabled?'on':'off');
+ if(!islandSoundEnabled)stopIslandAudio();
+ else if(currentSoundIsland)startIslandAudio(currentSoundIsland);
+ else prepareIslandAudio();
+ refreshSoundButton();
+};
+refreshSoundButton();
       function rainReward() {
   const rain = document.createElement('div');
   rain.className = 'emoji-rain';
@@ -840,7 +908,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.t
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()});
 ['adventureBtn','reviewBtn','backupBtn','restoreBtn','resetProgressBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
 
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');const world=id.startsWith('knowledge')?'cosmic-knowledge':id==='stages'||id==='game'?'word-factory-world':id.startsWith('sentence')?'storybook-world':id.startsWith('combination')?'alchemy-world':'';document.body.classList.remove('cosmic-knowledge','word-factory-world','storybook-world','alchemy-world');if(world)document.body.classList.add(world);window.scrollTo(0,0)}
+function show(id){if(id==='home')stopIslandAudio();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');const world=id.startsWith('knowledge')?'cosmic-knowledge':id==='stages'||id==='game'?'word-factory-world':id.startsWith('sentence')?'storybook-world':id.startsWith('combination')?'alchemy-world':'';document.body.classList.remove('cosmic-knowledge','word-factory-world','storybook-world','alchemy-world');if(world)document.body.classList.add(world);window.scrollTo(0,0)}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
 function modal(html){$('modal').innerHTML=html;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show')}
 if(!data.name){modal(`<h2>به دریای پارسی خوش آمدی! 🌊</h2><p>برای شروع، یک نام کاربری انتخاب کن.</p><input class="field" id="firstName" maxlength="24" placeholder="نام کاربری..."/><p><button class="action primary" id="saveFirst">شروع ماجراجویی</button></p>`);$('saveFirst').onclick=async()=>{let n=$('firstName').value.trim();if(!n)return toast('اول نام کاربری را بنویس.');if(PLAYER_LOG_API){const previous=data.name;data.name=n;const result=await sendPlayerLog('register');if(!result.ok){data.name=previous;return toast(result.error||'ثبت نام کاربری انجام نشد.')}}data.name=n;save();closeModal()}}else if(PLAYER_LOG_API){(async()=>{let result=await sendPlayerLog('login');if(result.status===404){result=await sendPlayerLog('register')}if(!result.ok)console.warn('Player login log failed:',result.error||result.status)})()}
@@ -876,6 +944,7 @@ $('profileInfoBtn').onclick=()=>{closeProfileMenu();openProfileInfo()};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-stages]').forEach(b=>b.onclick=()=>show('stages'));
 document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
+  if(islandSoundThemes[b.dataset.island])startIslandAudio(b.dataset.island);
   if(b.dataset.island==='active'){
     renderStages();
     show('stages');
