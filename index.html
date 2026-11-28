@@ -819,6 +819,7 @@ refreshSoundButton();
   });
 
   document.body.appendChild(rain);
+  if(!(currentSoundIsland==='knowledge'&&knowledgeSoundStageActive))playIslandEffect('bubble');
 
   setTimeout(() => rain.remove(), 3700);
     }
@@ -847,7 +848,7 @@ const fresh=()=>({
       let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=data.avatar?'<img src="'+esc(data.avatar)+'" alt="تصویر پروفایل">':'👤';$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
-function markPearlFailure(key){data.pearlFailed[key]=true;}
+function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
@@ -1045,7 +1046,7 @@ function renderGame(){
                 }
 function persistSession(){data.session={stage:current,review:reviewMode,answer,answerUnits,tiles:tiles.map(t=>t.id),placed:[...placed],attempts,hinted};save()}
 function pick(id){if(success||placed.includes(id))return;let pos=placed.findIndex(v=>v===undefined);if(pos<0)pos=placed.length;put(id,pos)}
-function put(id,pos){if(success||!tiles.some(t=>t.id===id)||placed.includes(id))return;let next=[...placed];while(next.length<=pos)next.push(undefined);if(next[pos]!==undefined){let empty=next.findIndex(v=>v===undefined);if(empty<0)empty=next.length;pos=empty;while(next.length<=pos)next.push(undefined)}next[pos]=id;placed=next;renderGame();persistSession()}
+function put(id,pos){if(success||!tiles.some(t=>t.id===id)||placed.includes(id))return;playIslandEffect('tap');let next=[...placed];while(next.length<=pos)next.push(undefined);if(next[pos]!==undefined){let empty=next.findIndex(v=>v===undefined);if(empty<0)empty=next.length;pos=empty;while(next.length<=pos)next.push(undefined)}next[pos]=id;placed=next;renderGame();persistSession()}
 function wordNow(){let values=placed.filter(v=>v!==undefined).map(tileValue);return current===34?values.slice(0,2).join('')+' '+values.slice(2).join(''):values.join('')}
       function normalizeWord(s) {
     return String(s)
@@ -1075,6 +1076,7 @@ $('checkBtn').onclick=()=>{
   if(stages[current].answers.some(a=>normalizeWord(a)===normalizeWord(w))){
 
     success=true;
+    playIslandEffect('success');
     let earnedPearl=false;
     data.stats.correct++;
     data.streak++;
@@ -1484,6 +1486,7 @@ function checkCombination(){
 
   // پاسخ صحیح
   combinationSolved=true;
+  playIslandEffect('success');
 
   data.stats.correct++;
   data.streak++;
@@ -1816,6 +1819,7 @@ function renderSentenceGame() {
 function putSentence(id, pos) {
 
   if (sentenceDone) return;
+  playIslandEffect('tap');
 
   if (sentencePlaced.includes(id)) return;
 
@@ -1852,6 +1856,7 @@ data.stats.attempts++;
 if([sentences[sentenceIndex],...(acceptedSentenceAnswers[sentenceIndex]||[])].includes(answer)){
 
     let earnedPearl=false;
+    playIslandEffect('success');
     sentenceDone=true;data.stats.correct++;
 data.streak++;
 
@@ -2301,7 +2306,7 @@ function renderKnowledgeStages(){
 function startKnowledgeStage(i){
   const unlocked=i===0||Array.from({length:i},(_,j)=>j).every(j=>!!data.knowledgeCompleted[j]);
   if(!unlocked){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];$('knowledgeGame').classList.toggle('sound-game-mode',isKnowledgeSoundStage(i));$('knowledgeGame').classList.toggle('hide-knowledge-progress',i<32);
+  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];knowledgeSoundStageActive=isKnowledgeSoundStage(i);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.toggle('hide-knowledge-progress',i<32);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);$('knowledgeProgressBar').style.width='0%';
   if(i===0)startKnowledgeAlefFindStage('آ');
