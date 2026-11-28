@@ -2441,21 +2441,53 @@ function startKnowledgeAlefLetterStage(questionIndex){
   if(i<q.answers.length)out+='<button type="button" class="knowledge-choice knowledge-alef-slot" data-alef-slot="'+i+'" aria-label="جای نشانه '+(i+1)+'">؟</button>';
   return out;
  }).join('');
- $('knowledgePlayArea').innerHTML='<div class="knowledge-alef-lab"><div class="knowledge-alef-art">'+picture+'</div><div class="knowledge-alef-word" dir="rtl">'+parts+'</div><div class="knowledge-alef-crystals" aria-label="نشانه‌ها"><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="آ">آ</button><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="ا">ا</button></div></div>';
- $('knowledgePlayArea').querySelectorAll('[data-alef-choice]').forEach(b=>b.onclick=()=>{
-  if(knowledgeAlefLocked)return;
-  knowledgeAlefSelected=b.dataset.alefChoice;
-  $('knowledgePlayArea').querySelectorAll('[data-alef-choice]').forEach(x=>x.classList.toggle('selected',x===b));
- });
- $('knowledgePlayArea').querySelectorAll('[data-alef-slot]').forEach(b=>b.onclick=()=>{
-  if(knowledgeAlefLocked)return;
-  const n=Number(b.dataset.alefSlot);
-  if(knowledgeAlefPlaced[n]){knowledgeAlefPlaced[n]='';b.textContent='؟';b.classList.remove('filled');return;}
-  if(!knowledgeAlefSelected)return;
-  knowledgeAlefPlaced[n]=knowledgeAlefSelected;b.textContent=knowledgeAlefSelected;b.classList.add('filled');
-  knowledgeAlefSelected=null;
-  $('knowledgePlayArea').querySelectorAll('[data-alef-choice]').forEach(x=>x.classList.remove('selected'));
+ $('knowledgePlayArea').innerHTML='<div class="knowledge-alef-lab"><div class="knowledge-alef-art">'+picture+'</div><div class="knowledge-alef-word" dir="rtl">'+parts+'</div><div class="knowledge-alef-crystals" aria-label="نشانه‌ها"><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="آ" draggable="true">آ</button><button type="button" class="knowledge-choice knowledge-alef-crystal" data-alef-choice="ا" draggable="true">ا</button></div></div>';
+ const root=$('knowledgePlayArea');
+ const choices=[...root.querySelectorAll('[data-alef-choice]')];
+ const slots=[...root.querySelectorAll('[data-alef-slot]')];
+ const place=(n,value)=>{
+  if(knowledgeAlefLocked||!value||knowledgeAlefPlaced[n])return;
+  knowledgeAlefPlaced[n]=value;slots[n].textContent=value;slots[n].classList.add('filled');slots[n].classList.remove('wrong');
   if(knowledgeAlefPlaced.every(Boolean))checkKnowledgeAlefLetterStage();
+ };
+ choices.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+   if(knowledgeAlefLocked)return;
+   knowledgeAlefSelected=btn.dataset.alefChoice;
+   choices.forEach(x=>x.classList.toggle('selected',x===btn));
+  });
+  btn.addEventListener('dragstart',e=>{
+   if(knowledgeAlefLocked){e.preventDefault();return;}
+   e.dataTransfer.setData('text/plain',btn.dataset.alefChoice);
+   e.dataTransfer.effectAllowed='copy';
+   btn.classList.add('dragging');
+  });
+  btn.addEventListener('dragend',()=>btn.classList.remove('dragging'));
+  btn.addEventListener('pointerdown',e=>{
+   if(knowledgeAlefLocked||e.pointerType==='mouse')return;
+   const value=btn.dataset.alefChoice;
+   const onUp=ev=>{
+    document.removeEventListener('pointerup',onUp);
+    const target=document.elementFromPoint(ev.clientX,ev.clientY)?.closest('[data-alef-slot]');
+    if(target&&root.contains(target))place(Number(target.dataset.alefSlot),value);
+   };
+   document.addEventListener('pointerup',onUp,{once:true});
+  });
+ });
+ slots.forEach(slot=>{
+  slot.addEventListener('dragover',e=>{if(!knowledgeAlefLocked){e.preventDefault();e.dataTransfer.dropEffect='copy';}});
+  slot.addEventListener('drop',e=>{
+   e.preventDefault();place(Number(slot.dataset.alefSlot),e.dataTransfer.getData('text/plain'));
+  });
+  slot.addEventListener('click',()=>{
+   if(knowledgeAlefLocked)return;
+   const n=Number(slot.dataset.alefSlot);
+   if(knowledgeAlefPlaced[n]){
+    knowledgeAlefPlaced[n]='';slot.textContent='؟';slot.classList.remove('filled','wrong');
+   }else if(knowledgeAlefSelected){
+    place(n,knowledgeAlefSelected);
+   }
+  });
  });
 }
 function checkKnowledgeAlefLetterStage(){
@@ -2464,7 +2496,7 @@ function checkKnowledgeAlefLetterStage(){
  const wrong=slots.map((b,i)=>knowledgeAlefPlaced[i]!==q.answers[i]?i:-1).filter(i=>i>=0);
  if(wrong.length){
   knowledgeAlefMistakes++;knowledgeWrong();
-  wrong.forEach(i=>{const el=slots[i];el.classList.add('wrong');setTimeout(()=>{if(!knowledgeAlefLocked){knowledgeAlefPlaced[i]='';el.textContent='؟';el.classList.remove('filled','wrong');}},650);});
+  wrong.forEach(i=>slots[i].classList.add('wrong'));
   return;
  }
  knowledgeAlefLocked=true;knowledgeCorrect();$('knowledgeProgressBar').style.width='100%';save();knowledgeFinishStage();
