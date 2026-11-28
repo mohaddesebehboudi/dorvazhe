@@ -180,8 +180,7 @@
 /* جزیره دانایی */
 .knowledge-ball{position:absolute;border:0;border-radius:50%;width:68px;height:68px;color:#fff;font-size:25px;font-weight:900;box-shadow:0 5px 0 #174b65;cursor:pointer}.knowledge-field{position:relative;height:min(58vh,470px);min-height:300px;overflow:hidden;border-radius:20px;background:linear-gradient(#b8efff,#e7fbff 70%,#b4e8cf);border:2px solid #9edce4}.knowledge-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin:18px auto}.knowledge-choice{min-height:105px;border:3px solid #fff;border-radius:22px;color:#fff;font-size:25px;font-weight:900;box-shadow:0 5px 0 #477b91}.knowledge-choice.crown{border-radius:16px 16px 34px 34px;background:linear-gradient(145deg,#ffd86b,#e79b28)}.knowledge-choice.ball{border-radius:50%;aspect-ratio:1/1;max-width:125px;justify-self:center;background:linear-gradient(145deg,#73d8ff,#168acb)}.knowledge-choice:disabled{opacity:.75}.knowledge-dice{font-size:76px;margin:12px auto;animation:knowledgeDice 1s ease-in-out}.knowledge-word{font-size:clamp(35px,8vw,58px);font-weight:900;color:#075b91;margin:12px}.knowledge-answer{min-width:120px;padding:15px 24px;border-radius:18px;background:#e1f8f6;color:#075b91;font-size:20px;font-weight:900;margin:6px}.knowledge-answer:disabled{opacity:.55}@keyframes knowledgeDice{0%{transform:rotate(0) scale(.8)}70%{transform:rotate(720deg) scale(1.2)}100%{transform:rotate(1080deg) scale(1)}}@media(max-width:600px){.knowledge-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-choice{min-height:90px;font-size:22px}}
 
-#knowledgeGame.sound-game-mode .game-card > .subhead,
-#knowledgeGame.sound-game-mode .game-card > .progressline{display:none!important}
+#knowledgeGame.sound-game-mode .game-card > .subhead{display:none!important}
 
 /* تمرین وصل‌کردنی ترکیب‌ها؛ چیدمان حلقه‌ای با هدف در مرکز */
 #knowledgeGame .daa-match-board{
@@ -2528,7 +2527,7 @@ function checkKnowledgeAlefLetterStage(){
   wrong.forEach(i=>slots[i].classList.add('wrong'));
   return;
  }
- knowledgeAlefLocked=true;knowledgeCorrect();$('knowledgeProgressBar').style.width='100%';save();knowledgeFinishStage();
+ knowledgeAlefLocked=true;knowledgeCorrect();save();knowledgeFinishStage();
  $('knowledgePlayArea').querySelectorAll('button').forEach(el=>el.disabled=true);
 }
 
@@ -2667,7 +2666,7 @@ function startKnowledgeStage(i){
    stopKnowledgeSoundGame();
   const unlocked=i===0||Array.from({length:i},(_,j)=>j).every(j=>!!data.knowledgeCompleted[j]);
   if(!unlocked){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(i);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.toggle('hide-knowledge-progress',!knowledgeIsAlefStage&&knowledgeBaseIndex<32);$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
+  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(i);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
   if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
@@ -2821,7 +2820,7 @@ function startKnowledgeAlefQuizStage(){
  render();
 }
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
-function updateKnowledgeIslandProgress(){const completed=Object.values(data.knowledgeCompleted||{}).filter(Boolean).length;const percent=Math.round(Math.min(completed,knowledgeTotalStages)/knowledgeTotalStages*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
+function updateKnowledgeIslandProgress(){const completed=Array.from({length:knowledgeTotalStages},(_,i)=>!!(data.knowledgeCompleted||{})[i]).filter(Boolean).length;const percent=Math.round(completed/knowledgeTotalStages*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
 function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;save();}
