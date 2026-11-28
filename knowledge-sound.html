@@ -1037,6 +1037,7 @@ function onCorrect() {
 
 // === WRONG ANSWER ===
 function onWrong() {
+  window.parent.postMessage({ type: 'knowledge-sound-game-wrong' }, '*');
   playWrongSound();
   
   const level = levels[currentLevel];
