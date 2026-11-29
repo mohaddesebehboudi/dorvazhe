@@ -2214,7 +2214,7 @@ function startReviewItem(key){
  const i=Number(key.startsWith('sentence_')?key.slice(9):key.startsWith('combination_')?key.slice(12):key.startsWith('knowledge_')?key.slice(10):key.startsWith('spelling_')?key.slice(9):key.replace(/^word_/,'')); 
  if(key.startsWith('sentence_'))startSentence(i,true);
  else if(key.startsWith('combination_'))startCombinationStage(i,true);
- else if(key.startsWith('knowledge_'))startKnowledgeStage(i,true);
+ else if(key.startsWith('knowledge_'))startKnowledgeStage(Math.max(0,knowledgeStageOrder.indexOf(i)),true,i);
  else if(key.startsWith('spelling_'))startSpelling(i,true);
  else startStage(i,true);
 }
@@ -2463,6 +2463,9 @@ function checkKnowledgeAlefLetterStage(){
 
 const knowledgeSoundStagePositions=[34,37,40,43,46,49,52,55,58,61];
 const knowledgeTotalStages=111;
+// شناسهٔ هر تمرین مستقل از جایگاه نمایشش است؛ برای تغییر چینش فقط این آرایه را جابه‌جا کن.
+const knowledgeStageOrder=Array.from({length:knowledgeTotalStages},(_,i)=>i);
+let knowledgeDisplayIndex=0;
 function isKnowledgeSoundStage(i){return knowledgeSoundStagePositions.includes(i);}
 function knowledgeLetterIndex(i){
  for(let old=0;old<20;old++)if(old+Math.floor(old/2)===i)return old;
@@ -2587,16 +2590,17 @@ if((data.knowledgeStageVersion||0)<13){
 }
 function renderKnowledgeStages(){
  $('knowledgeStageList').innerHTML=Array.from({length:knowledgeTotalStages},(_,i)=>{
-  const done=!!data.knowledgeCompleted[i],unlocked=i===0||Array.from({length:i},(_,j)=>j).every(j=>!!data.knowledgeCompleted[j]);
+  const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
   return '<button class="stage '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'>'+(done?'🦪':unlocked?'🐚':'🔒')+' مرحله '+fa(i+1)+'</button>';
  }).join('');
  document.querySelectorAll('[data-knowledge-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startKnowledgeStage(+b.dataset.knowledgeStage));
 }
-function startKnowledgeStage(i,review=false){
+function startKnowledgeStage(i,review=false,stableIdOverride=null){
    stopKnowledgeSoundGame();
-  const unlocked=i===0||Array.from({length:i},(_,j)=>j).every(j=>!!data.knowledgeCompleted[j]);
+  const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
+  const unlocked=i===0||knowledgeStageOrder.slice(0,i).every(id=>!!data.knowledgeCompleted[id]);
   if(!unlocked&&!review){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeIndex=i;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(i);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
+  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
   if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
@@ -2750,7 +2754,7 @@ function startKnowledgeAlefQuizStage(){
  render();
 }
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
-function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeIndex+1)/knowledgeTotalStages)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
+function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeDisplayIndex+1)/knowledgeTotalStages)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
 function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('knowledge_'+knowledgeIndex);save();}
@@ -2760,7 +2764,7 @@ function knowledgeFinishStage(){
  else{data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);}
  save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
- $('knowledgeNext').textContent=knowledgeIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
+ $('knowledgeNext').textContent=knowledgeDisplayIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
 }
 let knowledgeLetterSelected=[];
 function startKnowledgeLetterStage(questionIndex){
@@ -2845,8 +2849,8 @@ function startKnowledgeDiceWord(wordIndex){
  }
  $('knowledgeYes').onclick=()=>answer(true);$('knowledgeNo').onclick=()=>answer(false);
 }
-$('knowledgeNext').onclick=()=>{if(randomReviewMode){advanceRandomReview();return;}if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeIndex<knowledgeTotalStages-1){renderKnowledgeStages();startKnowledgeStage(knowledgeIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
-$('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeIndex,knowledgeReviewMode);
+$('knowledgeNext').onclick=()=>{if(randomReviewMode){advanceRandomReview();return;}if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeDisplayIndex<knowledgeTotalStages-1){renderKnowledgeStages();startKnowledgeStage(knowledgeDisplayIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
+$('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeDisplayIndex,knowledgeReviewMode,knowledgeIndex);
 $('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);if(knowledgeReviewMode){renderReview();show('review');}else{renderKnowledgeStages();show('knowledgeStages');}};
 
 function renderAdventure(){
