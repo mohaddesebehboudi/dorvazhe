@@ -2944,7 +2944,7 @@ function startKnowledgeImageHuntStage(n){
   b.append(art,label);
   b.onclick=()=>{
    if(knowledgeLocked||b.disabled)return;
-   if(word===q.word){
+   if(word===q.word){b.classList.add('correct');
     b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';
     b.style.borderColor='#27ae60';b.disabled=true;
     grid.querySelectorAll('button').forEach(x=>x.disabled=true);
@@ -2981,7 +2981,7 @@ function startKnowledgeAlefMatchStage(n){
  [['آ','alefMatchAA'],['ا','alefMatchA']].forEach(([letter,id])=>{
   const b=$(id);b.onclick=()=>{
    if(knowledgeLocked)return;
-   if(letter===q.answer){b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';b.style.color='#17633b';$('knowledgePlayArea').querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}
+   if(letter===q.answer){b.classList.add('correct');b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';b.style.color='#17633b';$('knowledgePlayArea').querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}
    else{knowledgeWrong();$('knowledgeFeedback').textContent='جای نشانه را در کلمه دوباره بررسی کن.';$('knowledgeFeedback').className='feedback soft';b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});}
   };
  });
@@ -3020,7 +3020,7 @@ function startKnowledgeOddOneOutStage(n){
   const label=document.createElement('span');label.textContent=item[0];label.style.cssText='font-size:clamp(18px,4vw,25px);font-weight:900';
   b.append(art,label);b.onclick=()=>{
    if(knowledgeLocked)return;
-   if(index===q.answer){b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';b.style.borderColor='#27ae60';grid.querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}
+   if(index===q.answer){b.classList.add('correct');b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';b.style.borderColor='#27ae60';grid.querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}
    else{knowledgeWrong();$('knowledgeFeedback').textContent='این کلمه هم صدای «'+q.sound+'» را دارد؛ دوباره گوشه‌چشمی به بقیه بینداز!';$('knowledgeFeedback').className='feedback soft';b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});}
   };grid.append(b);
  });
@@ -3093,7 +3093,7 @@ function startKnowledgeCrowns(groupIndex){
  const x=knowledgeGroups[groupIndex],g=x;
  $('knowledgePrompt').textContent='ترکیب «'+x.target+'» را پیدا کن.';
  $('knowledgePlayArea').innerHTML='<div class="knowledge-choice-grid" id="knowledgeChoices"></div>';
- shuffle(g.targets).forEach((w,i)=>{const b=document.createElement('button');b.className='knowledge-choice '+(g.kind==='crown'?'crown':'ball');b.textContent=w;b.style.filter='hue-rotate('+(i*43)+'deg)';b.onclick=()=>{if(knowledgeLocked||b.disabled)return;if(w===x.target){b.classList.add('correct');b.disabled=true;knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='این گزینه درست نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';}};$('knowledgeChoices').append(b);});
+ shuffle(g.targets).forEach((w,i)=>{const b=document.createElement('button');b.className='knowledge-choice '+(g.kind==='crown'?'crown':'ball');b.textContent=w;b.style.filter='hue-rotate('+(i*43)+'deg)';b.onclick=()=>{if(knowledgeLocked||b.disabled)return;if(w===x.target){b.disabled=true;knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='این گزینه درست نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';}};$('knowledgeChoices').append(b);});
 }
 function startKnowledgeDiceWord(wordIndex){
  const x=knowledgeDiceWords[data.knowledgeDiceOrder[wordIndex]??wordIndex];$('knowledgePrompt').textContent='این واژه نشانه «تـ» یا «ت» دارد؟';
