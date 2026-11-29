@@ -2878,12 +2878,31 @@ function startKnowledgeImportedStage(n){
   $('importedSoundReset').onclick=()=>{if(knowledgeLocked)return;chosen.fill(null);render();};
   render();
  }else{
-  const q=importedBPositionQuestions[n-5],selected=[];
-  const labels=[['first','اول کلمه'],['middle','وسط کلمه'],['last','آخر کلمه']];
-  $('knowledgePlayArea').innerHTML='<div class="knowledge-word">'+esc(q.word)+'</div><p class="notice">صدای «ب» در کجای کلمه آمده است؟ همهٔ جایگاه‌های درست را انتخاب کن.</p><div id="importedBPositions" class="knowledge-choice-grid"></div><button class="action primary" id="importedBCheck">بررسی پاسخ</button>';
+  const q=importedBPositionQuestions[n-5],remaining=new Set(q.positions),labels=[['first','در اول کلمه'],['middle','در وسط کلمه'],['last','در آخر کلمه']];
+  const art=knowledgeImageHuntArt[q.word]||'🧩';
+  $('knowledgePlayArea').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:8px 4px"><div style="font-size:clamp(54px,13vw,88px);line-height:1.2">'+art+'</div><div class="knowledge-word">'+esc(q.word)+'</div><p class="notice">صدای «ب» در کجای کلمه آمده است؟ روی همهٔ دایره‌های درست بزن.</p><div id="importedBPositions" class="circles-container" style="display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,20px);width:100%;flex-wrap:wrap"></div></div>';
   const grid=$('importedBPositions');
-  labels.forEach(([key,label])=>{const b=document.createElement('button');b.className='knowledge-choice';b.textContent=label;b.style.cssText='background:linear-gradient(145deg,#8c79e8,#5144a8);font-size:clamp(17px,3vw,23px);';b.onclick=()=>{if(knowledgeLocked)return;const at=selected.indexOf(key);if(at>=0){selected.splice(at,1);b.classList.remove('selected');}else{selected.push(key);b.classList.add('selected');}};grid.append(b);});
-  $('importedBCheck').onclick=()=>{if(knowledgeLocked)return;if(!selected.length){$('knowledgeFeedback').textContent='یک یا چند جایگاه را انتخاب کن.';$('knowledgeFeedback').className='feedback soft';return;}const ok=selected.length===q.positions.length&&q.positions.every(x=>selected.includes(x));if(ok){knowledgeCorrect();knowledgeProgressUpdate(1,1);knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='هنوز دقیق نیست؛ دوباره جایگاه «ب» را بررسی کن.';$('knowledgeFeedback').className='feedback soft';}};
+  labels.forEach(([key,label])=>{
+   const b=document.createElement('button');b.type='button';b.className='circle-btn';b.style.cssText='width:clamp(92px,25vw,140px);height:clamp(92px,25vw,140px);border-radius:50%;border:4px solid #5f27cd;background:linear-gradient(145deg,#fff,#e0e0e0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px;box-shadow:0 7px 18px #10244a35;cursor:pointer;transition:transform .2s,opacity .2s';
+   const lamp=document.createElement('span');lamp.className='lamp';lamp.style.cssText='width:clamp(25px,7vw,40px);height:clamp(25px,7vw,40px);border-radius:50%;background:radial-gradient(circle at 30% 30%,#555,#222);box-shadow:inset 0 2px 5px #0008;transition:all .3s;margin-bottom:3px';
+   const caption=document.createElement('span');caption.className='circle-label';caption.textContent=label;caption.style.cssText='font-size:clamp(11px,2.7vw,14px);font-weight:900;color:#2c3e50;text-align:center;line-height:1.35';
+   b.append(lamp,caption);
+   b.onclick=()=>{
+    if(knowledgeLocked||b.disabled)return;
+    if(remaining.has(key)){
+     remaining.delete(key);lamp.style.background='radial-gradient(circle at 30% 30%,#fff,#feca57,#ff9f43)';lamp.style.boxShadow='0 0 18px #feca57,0 0 30px #ff9f43,inset 0 0 8px #fff';b.disabled=true;b.style.cursor='default';
+     knowledgeCorrect();
+     if(!remaining.size){knowledgeProgressUpdate(1,1);knowledgeFinishStage();}
+     else{$('knowledgeFeedback').textContent='آفرین! جایگاه درست دیگری هم هست.';$('knowledgeFeedback').className='feedback soft';}
+    }else{
+     lamp.style.background='radial-gradient(circle at 30% 30%,#ff6b6b,#c44569)';lamp.style.boxShadow='0 0 18px #ff6b6b';
+     knowledgeWrong();$('knowledgeFeedback').textContent='این جایگاه درست نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';
+     b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});
+     setTimeout(()=>{if(!b.disabled){lamp.style.background='radial-gradient(circle at 30% 30%,#555,#222)';lamp.style.boxShadow='inset 0 2px 5px #0008';}},850);
+    }
+   };
+   grid.append(b);
+  });
  }
 }
 
