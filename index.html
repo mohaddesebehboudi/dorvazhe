@@ -3247,39 +3247,20 @@ view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;vie
 </script>
 
 <script>
-/* PWA: ثبت Service Worker و دکمهٔ نصب در مرورگرهای پشتیبانی‌شده */
+/* موقتاً غیرفعال‌کردن Service Worker برای رفع تداخل کش با نسخهٔ فعلی بازی */
 (function(){
-  if(!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js').catch(function(err){
-      console.warn('PWA service worker registration failed:', err);
-    });
-  });
-  let installPrompt=null;
-  window.addEventListener('beforeinstallprompt', function(event){
-    event.preventDefault();
-    installPrompt=event;
-    if(document.getElementById('pwaInstallButton')) return;
-    const button=document.createElement('button');
-    button.id='pwaInstallButton';
-    button.type='button';
-    button.textContent='⬇ نصب دریای پارسی';
-    button.setAttribute('aria-label','نصب برنامه دریای پارسی');
-    button.style.cssText='position:fixed;left:14px;bottom:14px;z-index:9998;padding:11px 16px;border:2px solid #fff;border-radius:22px;background:linear-gradient(135deg,#ffe79a,#ffbd55);color:#17334b;font:900 14px inherit;box-shadow:0 5px 18px #001c3a55;cursor:pointer';
-    button.addEventListener('click',async function(){
-      if(!installPrompt) return;
-      installPrompt.prompt();
-      await installPrompt.userChoice;
-      installPrompt=null;
-      button.remove();
-    });
-    document.body.appendChild(button);
-  });
-  window.addEventListener('appinstalled',function(){
-    const button=document.getElementById('pwaInstallButton');
-    if(button) button.remove();
-    installPrompt=null;
-  });
+ if(!('serviceWorker' in navigator)) return;
+ window.addEventListener('load',function(){
+   navigator.serviceWorker.getRegistrations().then(function(registrations){
+     registrations.forEach(function(registration){registration.unregister();});
+   });
+   if('caches' in window){
+     caches.keys().then(function(keys){
+       keys.filter(function(key){return key.indexOf('daryaye-parsi-pwa-')===0;})
+           .forEach(function(key){caches.delete(key);});
+     });
+   }
+ });
 })();
 </script>
 
