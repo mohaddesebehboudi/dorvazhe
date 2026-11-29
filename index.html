@@ -646,6 +646,13 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 #knowledgeGame .knowledge-alef-crystal{clip-path:none!important;border:2px solid #8ceaff!important;border-radius:50%!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 0 0 4px #57c9ed20,0 0 22px #48dfff55,inset 0 0 18px #9eeaff35}
 #knowledgeGame .knowledge-alef-crystal.dragging{opacity:.35;cursor:grabbing}
 .knowledge-alef-drag-ghost{position:fixed!important;z-index:99999!important;left:0;top:0;width:88px!important;height:88px!important;margin:0!important;pointer-events:none!important;transform:translate(-50%,-50%) scale(1.08);border-radius:50%!important;clip-path:none!important;opacity:.96;box-shadow:0 8px 28px #02081799,0 0 24px #48dfff99}
+
+.extra-combo-grid,.extra-balloon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:650px;margin:12px auto}
+.extra-picture-option{min-height:110px!important}
+.extra-balloon{min-height:112px;border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,#fff1a8,#ff9ec8);border:3px solid #fff;box-shadow:0 5px 12px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;font-size:clamp(18px,4vw,25px)}
+.extra-balloon span{font-size:36px}.extra-balloon.correct{background:linear-gradient(145deg,#a8f0ce,#53c99b);opacity:.7}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default}
+@keyframes extraShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{min-height:94px}.extra-balloon span{font-size:30px}}
 </style></head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body><div class="app">
 <header class="topbar">
@@ -1402,6 +1409,11 @@ const combinationRounds = [
 {t:"نَـ",items:[["نَفَس","🌬️",1],["نَمَک","🧂",1],["نَهنگ","🐋",1],["نان","🍞",0],["نور","💡",0],["نوزاد","👶",0]]},
 {t:"نو",items:[["نور","💡",1],["نوشابه","🥤",1],["نوشیدنی","🧃",1],["نان","🍞",0],["نارنج","🍊",0],["نَمَک","🧂",0]]}
 ];
+const combinationExtraStages=[
+ {id:'picture-quiz-ba',title:'شکارچی واژه‌ها',mode:'pictureQuiz'},
+ {id:'balloons-ba',title:'بادکنک‌های باهوش',mode:'balloons'}
+];
+combinationRounds.push(...combinationExtraStages);
 
 // انتقال شماره‌های قبلی جزیره ترکیب‌ها پس از افزودن دو مرحله در جایگاه‌های ۴ و ۶.
 if((data.combinationStageVersion||0)<2){
@@ -1474,6 +1486,7 @@ function startCombinationStage(i,review=false){
   combinationAttempts=0;
   combinationSolved=false;
 
+  if(combinationRounds[i].mode){renderCombinationExtraStage(i);show('combinationGame');return;}
   if(combinationRounds[i].connect){startCombinationDaaStage(i);show('combinationGame');return;}
 
   combinationItems=shuffleCombination(
@@ -1490,6 +1503,66 @@ function startCombinationStage(i,review=false){
 }
 
 
+
+const combinationPictureQuestions=[
+ {word:'بادام',pic:'🌰',options:[['بادام','🌰',1],['سیب','🍎',0],['گل','🌷',0],['ماهی','🐟',0]]},
+ {word:'بَندِ کَفش',pic:'👟',options:[['کلاه','🧢',0],['بند کفش','👟',1],['توپ','⚽',0],['مداد','✏️',0]]},
+ {word:'بادکنک',pic:'🎈',options:[['خانه','🏠',0],['میز','🪑',0],['بادکنک','🎈',1],['کتاب','📘',0]]},
+ {word:'بازی',pic:'🧩',options:[['نان','🍞',0],['آب','💧',0],['دست','✋',0],['بازی','🧩',1]]},
+ {word:'باران',pic:'🌧️',options:[['باران','🌧️',1],['گربه','🐈',0],['پرنده','🐦',0],['سگ','🐕',0]]},
+ {word:'بستنی',pic:'🍦',options:[['توپ','⚽',0],['بستنی','🍦',1],['عروسک','🪆',0],['ماشین','🚗',0]]},
+ {word:'باغ',pic:'🌳',options:[['دریا','🌊',0],['کوه','⛰️',0],['باغ','🌳',1],['رود','🏞️',0]]},
+ {word:'بَرگ',pic:'🍃',options:[['سنگ','🪨',0],['برگ','🍃',1],['خاک','🟤',0],['آتش','🔥',0]]},
+ {word:'بال',pic:'🪽',options:[['پا','🦶',0],['دست','✋',0],['سر','🙂',0],['بال','🪽',1]]},
+ {word:'بادبادک',pic:'🪁',options:[['بادبادک','🪁',1],['قایق','⛵',0],['چتر','☂️',0],['ساعت','🕒',0]]}
+];
+const combinationBalloonWords=[
+ ['بازی','🧒🏻','با + زی',1],['نامه','✉️','نا + مه',0],['تاب','🛝','تا + ب',0],
+ ['باد','🌬️','با + د',1],['بابا','👨🏻','با + با',1],['خانه','🏠','خا + نه',0],
+ ['شاد','😊','شا + د',0],['بادام','🌰','با + دام',1],['بادکنک','🎈','باد + کنک',1],['ساعت','🕒','سا + عت',0]
+];
+let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
+function renderCombinationExtraStage(i){
+ const q=combinationRounds[i];
+ $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
+ $('combinationStageLabel').textContent=q.title;
+ $('combinationRoundCount').textContent=fa(i+1)+' از '+fa(combinationRounds.length);
+ $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی را بترکان که واژه‌شان با «با» شروع می‌شود.';
+ $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
+ $('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');
+ extraQuestionIndex=0;extraFound=new Set();extraAnswered=false;
+ if(q.mode==='pictureQuiz')renderCombinationPictureQuestion();else renderCombinationBalloons();
+}
+function renderCombinationPictureQuestion(){
+ const q=combinationPictureQuestions[extraQuestionIndex];
+ $('combinationProgressBar').style.width=(extraQuestionIndex/10*100)+'%';
+ $('combinationTarget').innerHTML='<div style="font-size:clamp(25px,6vw,42px);font-weight:900">'+q.pic+' <span style="color:#075b91">'+q.word+'</span></div>';
+ $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,j)=>'<button class="combination-option extra-picture-option" data-extra-answer="'+j+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+o[0]+'</span></button>').join('')+'</div>';
+ document.querySelectorAll('[data-extra-answer]').forEach(btn=>btn.onclick=()=>{
+  if(extraAnswered)return;const opt=q.options[Number(btn.dataset.extraAnswer)];
+  if(opt[2]){extraAnswered=true;btn.classList.add('correct');data.stats.attempts++;data.stats.correct++;data.streak++;save();
+   $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';
+   $('combinationProgressBar').style.width=((extraQuestionIndex+1)/10*100)+'%';
+   setTimeout(()=>{extraQuestionIndex++;if(extraQuestionIndex<10)renderCombinationPictureQuestion();else completeCombinationExtraStage();},650);
+  }else{btn.classList.add('wrong');data.stats.attempts++;data.stats.wrong++;data.streak=0;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
+ });
+}
+function renderCombinationBalloons(){
+ $('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';
+ $('combinationOptions').innerHTML='<div class="extra-balloon-grid">'+combinationBalloonWords.map((w,i)=>'<button class="extra-balloon" data-balloon="'+i+'"><span>'+w[1]+'</span><b>'+w[0]+'</b></button>').join('')+'</div>';
+ document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>{
+  const idx=Number(btn.dataset.balloon),w=combinationBalloonWords[idx];if(extraFound.has(idx)||btn.disabled)return;data.stats.attempts++;
+  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';$('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
+  else{btn.classList.add('wrong');data.stats.wrong++;data.streak=0;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
+  save();
+ });
+}
+function completeCombinationExtraStage(){
+ if(combinationReviewMode)resolveReviewMistake('combination_'+combinationIndex);
+ else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
+ combinationSolved=true;save();rainReward();$('combinationProgressBar').style.width='100%';
+ $('combinationFeedback').textContent='آفرین دانشمند کوچولو! مرحله را کامل کردی! 🏆';$('combinationFeedback').className='feedback good';$('combinationNext').classList.remove('hidden');
+}
 // نمایش بازی
 
 // اجرای مراحل وصل‌کردنی منتقل‌شده از جزیره دانایی
