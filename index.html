@@ -2462,7 +2462,7 @@ function checkKnowledgeAlefLetterStage(){
 }
 
 const knowledgeSoundStagePositions=[34,37,40,43,46,49,52,55,58,61];
-const knowledgeTotalStages=111;
+const knowledgeTotalStages=126;
 // شناسهٔ هر تمرین مستقل از جایگاه نمایشش است؛ برای تغییر چینش فقط این آرایه را جابه‌جا کن.
 const knowledgeStageOrder=Array.from({length:knowledgeTotalStages},(_,i)=>i);
 let knowledgeDisplayIndex=0;
@@ -2600,10 +2600,10 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
   const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
   const unlocked=i===0||knowledgeStageOrder.slice(0,i).every(id=>!!data.knowledgeCompleted[id]);
   if(!unlocked&&!review){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
+  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const isImportedKnowledgeStage=stageId>=111&&stageId<=125;const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
-  if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
+  if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
   else if(knowledgeBaseIndex===0)startKnowledgeAlefFindStage('آ');
   else if(knowledgeBaseIndex===1)startKnowledgeAlefFindStage('ا');
   else if(knowledgeBaseIndex<32)startKnowledgeAlefSingleStage(knowledgeBaseIndex-2);
@@ -2767,6 +2767,53 @@ function knowledgeFinishStage(){
  $('knowledgeNext').textContent=knowledgeDisplayIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
 }
 let knowledgeLetterSelected=[];
+
+/* ۱۵ تمرین افزوده‌شده از دو بازی آموزشیِ ارسالی */
+const importedSoundWords=[
+ {word:'با',parts:['بـ','ا']},
+ {word:'آب',parts:['آ','ب']},
+ {word:'بابا',parts:['بـ','ا','بـ','ا']},
+ {word:'باد',parts:['بـ','ا','د']},
+ {word:'بادام',parts:['بـ','ا','د','ا','م']}
+];
+const importedBPositionQuestions=[
+ {word:'باد',positions:['first']},
+ {word:'اسب',positions:['last']},
+ {word:'بابا',positions:['first','middle']},
+ {word:'آب',positions:['last']},
+ {word:'سبد',positions:['middle']},
+ {word:'بستنی',positions:['first']},
+ {word:'کتاب',positions:['last']},
+ {word:'ابر',positions:['middle']},
+ {word:'ببر',positions:['first','middle']},
+ {word:'لباس',positions:['middle']}
+];
+function startKnowledgeImportedStage(n){
+ $('knowledgePrompt').textContent='';
+ if(n<5){
+  const q=importedSoundWords[n],chosen=[];
+  const distractors=['آ','ب','بـ','ا','د','م','س','ت','و'].filter(x=>!q.parts.includes(x));
+  const options=shuffle([...q.parts,...distractors.slice(0,Math.max(3,5-q.parts.length))]);
+  $('knowledgePlayArea').innerHTML='<div style="font-size:clamp(35px,8vw,54px);font-weight:900;color:#fff;text-shadow:0 2px 8px #0008;margin:14px">واژه را بساز</div><div id="importedSoundSlots" class="target" style="min-height:78px"></div><div id="importedSoundOptions" class="tiles"></div><button class="action" id="importedSoundReset">پاک کردن</button>';
+  const slots=$('importedSoundSlots'),tiles=$('importedSoundOptions');
+  q.parts.forEach((_,i)=>{const slot=document.createElement('button');slot.className='slot';slot.textContent='؟';slot.dataset.index=i;slot.onclick=()=>{if(knowledgeLocked||!chosen[i])return;chosen[i]=null;render();};slots.append(slot);});
+  function render(){
+   [...slots.children].forEach((el,i)=>{el.textContent=chosen[i]||'؟';el.classList.toggle('filled',!!chosen[i]);});
+   tiles.replaceChildren();
+   options.forEach((part,i)=>{const b=document.createElement('button');b.className='tile';b.textContent=part;b.disabled=chosen.includes(part)&&q.parts.filter(x=>x===part).length<=chosen.filter(x=>x===part).length;b.onclick=()=>{if(knowledgeLocked||b.disabled)return;const at=chosen.findIndex(x=>!x);if(at<0)return;chosen[at]=part;render();if(chosen.every(Boolean)){if(chosen.join('|')===q.parts.join('|')){knowledgeCorrect();knowledgeProgressUpdate(1,1);knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='ترتیب صداها را دوباره بررسی کن.';$('knowledgeFeedback').className='feedback soft';}}};tiles.append(b);});
+  }
+  $('importedSoundReset').onclick=()=>{if(knowledgeLocked)return;chosen.length=0;render();};
+  render();
+ }else{
+  const q=importedBPositionQuestions[n-5],selected=[];
+  const labels=[['first','اول کلمه'],['middle','وسط کلمه'],['last','آخر کلمه']];
+  $('knowledgePlayArea').innerHTML='<div class="knowledge-word">'+esc(q.word)+'</div><p class="notice">صدای «ب» در کجای کلمه آمده است؟ همهٔ جایگاه‌های درست را انتخاب کن.</p><div id="importedBPositions" class="knowledge-choice-grid"></div><button class="action primary" id="importedBCheck">بررسی پاسخ</button>';
+  const grid=$('importedBPositions');
+  labels.forEach(([key,label])=>{const b=document.createElement('button');b.className='knowledge-choice';b.textContent=label;b.style.cssText='background:linear-gradient(145deg,#8c79e8,#5144a8);font-size:clamp(17px,3vw,23px);';b.onclick=()=>{if(knowledgeLocked)return;const at=selected.indexOf(key);if(at>=0){selected.splice(at,1);b.classList.remove('selected');}else{selected.push(key);b.classList.add('selected');}};grid.append(b);});
+  $('importedBCheck').onclick=()=>{if(knowledgeLocked)return;if(!selected.length){$('knowledgeFeedback').textContent='یک یا چند جایگاه را انتخاب کن.';$('knowledgeFeedback').className='feedback soft';return;}const ok=selected.length===q.positions.length&&q.positions.every(x=>selected.includes(x));if(ok){knowledgeCorrect();knowledgeProgressUpdate(1,1);knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='هنوز دقیق نیست؛ دوباره جایگاه «ب» را بررسی کن.';$('knowledgeFeedback').className='feedback soft';}};
+ }
+}
+
 function startKnowledgeLetterStage(questionIndex){
  const q=knowledgeLetterQuestions[questionIndex];
  $('knowledgePrompt').textContent='';
