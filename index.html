@@ -1459,7 +1459,7 @@ function renderCombinationStages(){
       combinationRounds.slice(0,i).every((_,j)=>!!data.combinationCompleted[j]);
 
     return `<button class="stage ${done?'done':''}" data-combination-stage="${i}" ${unlocked?'':'disabled'}>
-      ${done?'🦪':unlocked?'🧪':'🔒'} آزمایش ${fa(i+1)}
+      ${done?'🦪':unlocked?'🧪':'🔒'} ${round.title||('آزمایش '+fa(i+1))}
     </button>`;
 
   }).join('');
