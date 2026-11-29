@@ -1076,7 +1076,7 @@ function updateSpellingIslandProgress(){
 function startSpelling(i,review=false){
   const unlocked=i===0||spellingWords.slice(0,i).every((_,j)=>!!data.spellingCompleted?.[j]);
   if(!unlocked&&!review){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
-  spellingIndex=i;spellingReviewMode=review;spellingSolved=review?false:!!data.spellingCompleted?.[i];spellingAttempts=0;
+  spellingIndex=i;spellingReviewMode=review;spellingSolved=false;spellingAttempts=0;
   $('spellingStageLabel').textContent='مرحله '+fa(i+1);
   $('spellingPearls').textContent=fa(data.pearls);
   updateSpellingIslandProgress();
