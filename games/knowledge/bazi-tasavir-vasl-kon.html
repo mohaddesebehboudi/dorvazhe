@@ -356,7 +356,7 @@ const wordsData = [
   { id: 'damad', text: 'داماد' }
 ];
 const externalPairIndex=Number(new URLSearchParams(location.search).get("pair"));
-if(Number.isInteger(externalPairIndex)&&externalPairIndex>=0&&externalPairIndex<wordsData.length){const chosen=wordsData[externalPairIndex];wordsData.splice(0,wordsData.length,chosen);}
+if(new URLSearchParams(location.search).has('pair')&&Number.isInteger(externalPairIndex)&&externalPairIndex>=0&&externalPairIndex<wordsData.length){const chosen=wordsData[externalPairIndex];wordsData.splice(0,wordsData.length,chosen);}
 
 const imagesSVG = {
   baba: `<svg viewBox="0 0 100 100">
