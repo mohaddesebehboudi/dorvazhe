@@ -376,7 +376,7 @@
     { text: 'دام',    combo: 'دا'  }
   ];
   const externalWordIndex=Number(new URLSearchParams(location.search).get('word'));
-  if(Number.isInteger(externalWordIndex)&&externalWordIndex>=0&&externalWordIndex<words.length){const chosen=words[externalWordIndex];words.splice(0,words.length,chosen);}
+  if(new URLSearchParams(location.search).has('word')&&Number.isInteger(externalWordIndex)&&externalWordIndex>=0&&externalWordIndex<words.length){const chosen=words[externalWordIndex];words.splice(0,words.length,chosen);}
 
   const combos = ['دا', 'دَ', 'مـَ', 'سـَ', 'بـَ', 'ما'];
   if(words.length===1){const wanted=words[0].combo;combos.splice(0,combos.length,wanted);}
