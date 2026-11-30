@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بازی تصاویر؛ وصل کن</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  html, body {
+    width: 100%; height: 100%;
+    font-family: 'Tahoma', 'Vazirmatn', sans-serif;
+    background: linear-gradient(180deg, #87CEEB 0%, #B0E0E6 40%, #98D982 70%, #7CB342 100%);
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+  #game {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    height: 100vh;
+    max-height: 800px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.4) 0%, transparent 30%),
+      radial-gradient(circle at 80% 30%, rgba(255,255,255,0.3) 0%, transparent 25%),
+      linear-gradient(180deg, #A8D8F0 0%, #C5E8D5 50%, #B8E0A0 100%);
+    box-shadow: 0 0 50px rgba(0,0,0,0.3);
+  }
+
+  .bg-item { position: absolute; pointer-events: none; z-index: 1; }
+  .cloud {
+    background: white; border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1), inset 0 -10px 20px rgba(200,220,240,0.5);
+  }
+  .sun {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: radial-gradient(circle, #FFEB3B 0%, #FFC107 70%, #FF9800 100%);
+    box-shadow: 0 0 40px rgba(255,200,0,0.6), 0 0 80px rgba(255,150,0,0.3);
+    top: 20px; left: 20px;
+  }
+
+  .title {
+    position: absolute; top: 15px; right: 50%; transform: translateX(50%);
+    font-size: 20px; font-weight: bold; color: #E91E63;
+    text-shadow: 2px 2px 0 #fff, 3px 3px 8px rgba(0,0,0,0.2);
+    z-index: 10; white-space: nowrap;
+    background: linear-gradient(180deg, #FFEB3B, #FF9800);
+    padding: 10px 25px; border-radius: 25px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2), inset 0 2px 0 rgba(255,255,255,0.5);
+    border: 3px solid #fff;
+  }
+
+  .designer-info {
+    position: absolute; top: 75px; right: 50%; transform: translateX(50%);
+    z-index: 10;
+    background: linear-gradient(180deg, #E1F5FE, #B3E5FC);
+    padding: 8px 20px; border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15), inset 0 2px 0 rgba(255,255,255,0.6);
+    border: 2px solid #fff;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .designer-name {
+    font-size: 13px; font-weight: bold;
+    color: #1565C0;
+    text-shadow: 1px 1px 0 #fff;
+    margin-bottom: 4px;
+  }
+  .designer-id {
+    font-size: 12px; font-weight: bold;
+    color: #0D47A1;
+    margin-bottom: 6px;
+    direction: ltr;
+  }
+  .social-links {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .social-link {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 15px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: bold;
+    color: #fff;
+    transition: transform 0.2s;
+    box-shadow: 0 3px 0 rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.15);
+  }
+  .social-link:hover {
+    transform: translateY(-2px);
+  }
+  .social-link:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+  }
+  .eitaa-link {
+    background: linear-gradient(180deg, #FF9800, #F57C00);
+    border: 2px solid #fff;
+  }
+  .telegram-link {
+    background: linear-gradient(180deg, #29B6F6, #0288D1);
+    border: 2px solid #fff;
+  }
+  .social-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .instruction {
+    position: absolute; top: 170px; right: 50%; transform: translateX(50%);
+    font-size: 15px; font-weight: bold; color: #1976D2;
+    text-shadow: 1px 1px 0 #fff;
+    z-index: 10; white-space: nowrap;
+    background: rgba(255,255,255,0.8);
+    padding: 8px 20px; border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border: 2px solid #64B5F6;
+  }
+
+  #words-area {
+    position: absolute; top: 220px; right: 0; left: 0; height: 28%;
+    z-index: 5;
+  }
+  .word {
+    position: absolute;
+    padding: 12px 20px;
+    font-size: 26px; font-weight: bold;
+    color: #fff;
+    background: linear-gradient(180deg, #FF6B9D 0%, #E91E63 100%);
+    border-radius: 20px;
+    box-shadow:
+      0 5px 0 #AD1457,
+      0 8px 15px rgba(0,0,0,0.25),
+      inset 0 2px 0 rgba(255,255,255,0.4);
+    border: 3px solid #fff;
+    cursor: grab;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 6;
+    touch-action: none;
+    white-space: nowrap;
+  }
+  .word:hover { transform: scale(1.05); }
+  .word.dragging {
+    cursor: grabbing;
+    transform: scale(1.15) rotate(-3deg);
+    box-shadow:
+      0 15px 30px rgba(0,0,0,0.4),
+      inset 0 2px 0 rgba(255,255,255,0.4);
+    z-index: 100;
+  }
+  .word.matched {
+    background: linear-gradient(180deg, #81C784 0%, #43A047 100%);
+    box-shadow: 0 5px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.25), 0 0 30px #4CAF50, inset 0 2px 0 rgba(255,255,255,0.4);
+    cursor: default;
+    animation: glow 1.5s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 5px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.25), 0 0 20px #4CAF50, inset 0 2px 0 rgba(255,255,255,0.4); }
+    50% { box-shadow: 0 5px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.25), 0 0 50px #81C784, inset 0 2px 0 rgba(255,255,255,0.4); }
+  }
+
+  #images-area {
+    position: absolute; top: 54%; right: 0; left: 0; height: 42%;
+    z-index: 5;
+  }
+  .image-card {
+    position: absolute;
+    width: 120px; height: 120px;
+    background: linear-gradient(180deg, #FFF9C4 0%, #FFE082 100%);
+    border-radius: 18px;
+    box-shadow:
+      0 5px 0 #F9A825,
+      0 8px 15px rgba(0,0,0,0.2),
+      inset 0 2px 0 rgba(255,255,255,0.6);
+    border: 3px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 6;
+  }
+  .image-card.highlight {
+    animation: pulse 0.8s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 5px 0 #F9A825, 0 8px 15px rgba(0,0,0,0.2), 0 0 0 rgba(255,152,0,0); }
+    50% { transform: scale(1.08); box-shadow: 0 5px 0 #F9A825, 0 8px 15px rgba(0,0,0,0.2), 0 0 40px rgba(255,152,0,0.8); }
+  }
+  .image-card.matched {
+    background: linear-gradient(180deg, #C8E6C9 0%, #81C784 100%);
+    box-shadow: 0 5px 0 #2E7D32, 0 8px 15px rgba(0,0,0,0.2), 0 0 30px #4CAF50;
+  }
+  .image-card svg { width: 90%; height: 90%; }
+  .image-card .emoji { font-size: 70px; }
+
+  #lines-svg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 4;
+  }
+
+  .message {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 32px; font-weight: bold;
+    color: #fff;
+    background: linear-gradient(180deg, #FF6B9D, #E91E63);
+    padding: 15px 35px; border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 50px rgba(255,107,157,0.5);
+    border: 4px solid #fff;
+    z-index: 200;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    text-align: center;
+  }
+  .message.show { transform: translate(-50%, -50%) scale(1); }
+  .message.error {
+    background: linear-gradient(180deg, #FFB74D, #F57C00);
+    font-size: 24px;
+  }
+
+  #final-celebration {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: none; align-items: center; justify-content: center;
+    z-index: 300;
+    flex-direction: column;
+  }
+  #final-celebration.show { display: flex; }
+  .final-text {
+    font-size: 28px; font-weight: bold; color: #fff;
+    background: linear-gradient(180deg, #FFEB3B, #FF9800);
+    padding: 25px 40px; border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 80px rgba(255,235,59,0.6);
+    border: 5px solid #fff;
+    text-align: center;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.2);
+    animation: bounce 1s ease-in-out infinite;
+    margin-bottom: 25px;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .restart-btn {
+    padding: 15px 40px; font-size: 22px; font-weight: bold;
+    color: #fff;
+    background: linear-gradient(180deg, #66BB6A, #388E3C);
+    border: 4px solid #fff; border-radius: 25px;
+    box-shadow: 0 6px 0 #1B5E20, 0 10px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s;
+  }
+  .restart-btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #1B5E20; }
+
+  .balloon {
+    position: absolute; width: 35px; height: 45px;
+    border-radius: 50%;
+    z-index: 150;
+    pointer-events: none;
+    animation: fall linear forwards;
+  }
+  .balloon::after {
+    content: ''; position: absolute; bottom: -18px; left: 50%;
+    width: 2px; height: 18px; background: rgba(0,0,0,0.3);
+  }
+  @keyframes fall {
+    0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0.8; }
+  }
+  .confetti {
+    position: absolute; width: 8px; height: 12px;
+    z-index: 150; pointer-events: none;
+    animation: confetti-fall linear forwards;
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  .star-burst {
+    position: absolute; font-size: 35px;
+    z-index: 150; pointer-events: none;
+    animation: star-pop 1s ease-out forwards;
+  }
+  @keyframes star-pop {
+    0% { transform: scale(0) rotate(0deg); opacity: 1; }
+    50% { transform: scale(1.5) rotate(180deg); opacity: 1; }
+    100% { transform: scale(0) rotate(360deg); opacity: 0; }
+  }
+
+  @media (max-height: 700px) {
+    .title { font-size: 18px; padding: 8px 20px; top: 10px; }
+    .designer-info { top: 60px; padding: 6px 15px; }
+    .designer-name { font-size: 11px; }
+    .designer-id { font-size: 10px; margin-bottom: 4px; }
+    .social-link { padding: 3px 8px; font-size: 10px; }
+    .social-icon { width: 14px; height: 14px; }
+    .instruction { font-size: 13px; padding: 6px 15px; top: 140px; }
+    #words-area { top: 185px; }
+    #images-area { top: 50%; }
+    .word { font-size: 22px; padding: 10px 16px; }
+    .image-card { width: 100px; height: 100px; }
+    .image-card .emoji { font-size: 55px; }
+    .final-text { font-size: 22px; padding: 20px 30px; }
+    .restart-btn { font-size: 18px; padding: 12px 30px; }
+    .message { font-size: 26px; padding: 12px 25px; }
+    .message.error { font-size: 20px; }
+  }
+</style>
+<style id="remove-original-branding">.designer-info,.designer-bar,.designer-name,.designer-id,.social-links,.social-link,.social-btn-eitaa,.social-btn-telegram,.chan,.player{display:none!important}.clay-card>.flex.items-center.gap-2{display:none!important}</style></head>
+<body>
+<div id="game">
+  <div class="bg-item sun"></div>
+  <div class="bg-item cloud" style="top:30px; right:120px; width:100px; height:40px;"></div>
+  <div class="bg-item cloud" style="top:60px; left:80px; width:80px; height:35px;"></div>
+  <div class="bg-item cloud" style="top:20px; left:30%; width:110px; height:45px;"></div>
+
+  <div class="title">🌟 بازی کلمات 🌟</div>
+  
+  <div class="designer-info">
+    <div class="designer-name"></div>
+    <div class="designer-id"></div>
+    <div class="social-links">
+      
+      
+    </div>
+  </div>
+
+  <div class="instruction">عزیزم هر تصویر را به نام خودش وصل کن.</div>
+
+  <div id="words-area"></div>
+  <div id="images-area"></div>
+
+  <svg id="lines-svg"></svg>
+
+  <div id="message" class="message"></div>
+
+  <div id="final-celebration">
+    <div class="final-text">🎉 آفرین قهرمان کوچولو! 🎉<br>تو همه کلمات رو درست پیدا کردی!</div>
+    <button class="restart-btn" onclick="restartGame()">🔄 بازی دوباره</button>
+  </div>
+</div>
+
+<script>
+const wordsData = [
+  { id: 'baba', text: 'بابا' },
+  { id: 'badam', text: 'بادام' },
+  { id: 'ab', text: 'آب' },
+  { id: 'dad', text: 'داد' },
+  { id: 'bad', text: 'باد' },
+  { id: 'damad', text: 'داماد' }
+];
+
+const imagesSVG = {
+  baba: `<svg viewBox="0 0 100 100">
+    <circle cx="50" cy="38" r="22" fill="#FFCC80" stroke="#8D6E63" stroke-width="2.5"/>
+    <path d="M 28 32 Q 50 12 72 32" fill="#5D4037" stroke="#3E2723" stroke-width="2"/>
+    <circle cx="42" cy="38" r="3" fill="#3E2723"/>
+    <circle cx="58" cy="38" r="3" fill="#3E2723"/>
+    <path d="M 40 50 Q 50 55 60 50" stroke="#3E2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 28 60 Q 50 55 72 60 L 78 95 L 22 95 Z" fill="#1976D2" stroke="#0D47A1" stroke-width="2.5"/>
+    <rect x="45" y="65" width="10" height="18" fill="#E53935" rx="2"/>
+  </svg>`,
+  badam: `<svg viewBox="0 0 100 100">
+    <ellipse cx="30" cy="35" rx="18" ry="25" fill="#A1887F" stroke="#5D4037" stroke-width="2.5" transform="rotate(-25 30 35)"/>
+    <ellipse cx="70" cy="40" rx="18" ry="25" fill="#8D6E63" stroke="#4E342E" stroke-width="2.5" transform="rotate(20 70 40)"/>
+    <ellipse cx="50" cy="70" rx="18" ry="25" fill="#A1887F" stroke="#5D4037" stroke-width="2.5" transform="rotate(-10 50 70)"/>
+    <path d="M 25 30 Q 30 25 35 30" stroke="#5D4037" stroke-width="1.5" fill="none"/>
+    <path d="M 65 35 Q 70 30 75 35" stroke="#4E342E" stroke-width="1.5" fill="none"/>
+    <path d="M 45 65 Q 50 60 55 65" stroke="#5D4037" stroke-width="1.5" fill="none"/>
+  </svg>`,
+  ab: `<svg viewBox="0 0 100 100">
+    <path d="M 28 20 L 72 20 L 78 88 Q 78 92 72 92 L 28 92 Q 22 92 22 88 Z" fill="#B3E5FC" stroke="#0277BD" stroke-width="3" opacity="0.95"/>
+    <path d="M 28 40 L 72 40" stroke="#0277BD" stroke-width="1.5" opacity="0.6"/>
+    <ellipse cx="50" cy="40" rx="22" ry="4" fill="#4FC3F7"/>
+    <path d="M 35 55 Q 38 50 41 55" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.9"/>
+    <path d="M 55 68 Q 58 63 61 68" stroke="#fff" stroke-width="2.5" fill="none" opacity="0.9"/>
+    <circle cx="45" cy="75" r="4" fill="#fff" opacity="0.7"/>
+  </svg>`,
+  dad: `<div class="emoji">🗣️</div>`,
+  bad: `<svg viewBox="0 0 100 100">
+    <path d="M 8 28 Q 30 22 52 28 T 92 28" stroke="#4FC3F7" stroke-width="4" fill="none" opacity="0.8"/>
+    <path d="M 12 48 Q 34 42 56 48 T 96 48" stroke="#4FC3F7" stroke-width="4" fill="none" opacity="0.8"/>
+    <path d="M 8 68 Q 30 62 52 68 T 92 68" stroke="#4FC3F7" stroke-width="4" fill="none" opacity="0.8"/>
+    <ellipse cx="22" cy="38" rx="8" ry="4" fill="#8BC34A" transform="rotate(35 22 38)"/>
+    <ellipse cx="62" cy="52" rx="8" ry="4" fill="#FFA726" transform="rotate(-25 62 52)"/>
+    <ellipse cx="78" cy="32" rx="8" ry="4" fill="#FF7043" transform="rotate(50 78 32)"/>
+    <ellipse cx="38" cy="78" rx="8" ry="4" fill="#FDD835" transform="rotate(-45 38 78)"/>
+    <ellipse cx="82" cy="72" rx="8" ry="4" fill="#AB47BC" transform="rotate(20 82 72)"/>
+  </svg>`,
+  damad: `<svg viewBox="0 0 100 100">
+    <circle cx="50" cy="38" r="20" fill="#FFCC80" stroke="#8D6E63" stroke-width="2.5"/>
+    <path d="M 30 32 Q 50 12 70 32" fill="#3E2723" stroke="#1B0000" stroke-width="2"/>
+    <circle cx="43" cy="38" r="2.5" fill="#3E2723"/>
+    <circle cx="57" cy="38" r="2.5" fill="#3E2723"/>
+    <path d="M 42 48 Q 50 52 58 48" stroke="#3E2723" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M 28 58 L 72 58 L 78 95 L 22 95 Z" fill="#212121" stroke="#000" stroke-width="2.5"/>
+    <path d="M 44 58 L 50 80 L 56 58" fill="#fff"/>
+    <circle cx="50" cy="68" r="2.5" fill="#E91E63"/>
+    <circle cx="50" cy="78" r="2.5" fill="#E91E63"/>
+    <path d="M 38 18 L 44 8 L 56 8 L 62 18" fill="#E91E63" stroke="#AD1457" stroke-width="1.5"/>
+    <rect x="42" y="8" width="16" height="4" fill="#AD1457"/>
+  </svg>`
+};
+
+const wordPositions = [
+  { top: '5%', right: '5%' },
+  { top: '5%', right: '38%' },
+  { top: '5%', right: '71%' },
+  { top: '55%', right: '5%' },
+  { top: '55%', right: '38%' },
+  { top: '55%', right: '71%' }
+];
+
+const imagePositions = [
+  { top: '5%', right: '5%' },
+  { top: '5%', right: '38%' },
+  { top: '5%', right: '71%' },
+  { top: '55%', right: '5%' },
+  { top: '55%', right: '38%' },
+  { top: '55%', right: '71%' }
+];
+
+let matchedCount = 0;
+let attempts = {};
+let connections = {};
+let wordElements = {};
+let imageElements = {};
+let dragState = null;
+
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch(e) { return null; }
+  }
+  return audioCtx;
+}
+
+function playClap() {
+  const ctx = getAudio(); if (!ctx) return;
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => {
+      const bufferSize = ctx.sampleRate * 0.1;
+      const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let j = 0; j < bufferSize; j++) {
+        data[j] = (Math.random() * 2 - 1) * Math.pow(1 - j/bufferSize, 2);
+      }
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass'; filter.frequency.value = 1000;
+      const gain = ctx.createGain();
+      gain.gain.value = 0.3;
+      source.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+      source.start();
+    }, i * 120);
+  }
+}
+
+function playCheer() {
+  const ctx = getAudio(); if (!ctx) return;
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((freq, i) => {
+    setTimeout(() => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.3);
+    }, i * 100);
+  });
+}
+
+function playError() {
+  const ctx = getAudio(); if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(300, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.3);
+  gain.gain.setValueAtTime(0.15, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.3);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + 0.3);
+}
+
+function playSuccess() {
+  const ctx = getAudio(); if (!ctx) return;
+  const notes = [523, 659, 784, 1047, 1319];
+  notes.forEach((freq, i) => {
+    setTimeout(() => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.4);
+    }, i * 120);
+  });
+}
+
+function speak(text) {
+  if ('speechSynthesis' in window) {
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'fa-IR';
+    utter.rate = 0.9;
+    utter.pitch = 1.2;
+    speechSynthesis.speak(utter);
+  }
+}
+
+function createBalloons(count = 20) {
+  const colors = ['#E91E63', '#FF9800', '#FFEB3B', '#4CAF50', '#2196F3', '#9C27B0', '#00BCD4'];
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const balloon = document.createElement('div');
+      balloon.className = 'balloon';
+      balloon.style.background = `radial-gradient(circle at 30% 30%, ${colors[i % colors.length]}, ${colors[(i+2) % colors.length]})`;
+      balloon.style.left = Math.random() * 100 + '%';
+      balloon.style.top = '-100px';
+      balloon.style.animationDuration = (3 + Math.random() * 2) + 's';
+      document.getElementById('game').appendChild(balloon);
+      setTimeout(() => balloon.remove(), 5000);
+    }, i * 100);
+  }
+}
+
+function createConfetti(count = 40) {
+  const colors = ['#E91E63', '#FF9800', '#FFEB3B', '#4CAF50', '#2196F3', '#9C27B0', '#00BCD4', '#FF5722'];
+  for (let i = 0; i < count; i++) {
+    setTimeout(() => {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.background = colors[i % colors.length];
+      confetti.style.left = Math.random() * 100 + '%';
+      confetti.style.top = '-50px';
+      confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+      confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+      document.getElementById('game').appendChild(confetti);
+      setTimeout(() => confetti.remove(), 4000);
+    }, i * 50);
+  }
+}
+
+function createStarBurst(x, y) {
+  const stars = ['⭐', '✨', '🌟', '💫'];
+  for (let i = 0; i < 8; i++) {
+    const star = document.createElement('div');
+    star.className = 'star-burst';
+    star.textContent = stars[i % stars.length];
+    const angle = (i / 8) * Math.PI * 2;
+    const distance = 80 + Math.random() * 40;
+    star.style.left = (x + Math.cos(angle) * distance) + 'px';
+    star.style.top = (y + Math.sin(angle) * distance) + 'px';
+    document.getElementById('game').appendChild(star);
+    setTimeout(() => star.remove(), 1000);
+  }
+}
+
+function showMessage(text, isError = false, duration = 2000) {
+  const msg = document.getElementById('message');
+  msg.textContent = text;
+  msg.className = 'message' + (isError ? ' error' : '');
+  setTimeout(() => msg.classList.add('show'), 10);
+  setTimeout(() => msg.classList.remove('show'), duration);
+}
+
+function drawLine(wordEl, imageEl, color = '#4CAF50', width = 5) {
+  const svg = document.getElementById('lines-svg');
+  const gameRect = document.getElementById('game').getBoundingClientRect();
+  const wordRect = wordEl.getBoundingClientRect();
+  const imageRect = imageEl.getBoundingClientRect();
+  
+  const x1 = wordRect.left + wordRect.width / 2 - gameRect.left;
+  const y1 = wordRect.top + wordRect.height / 2 - gameRect.top;
+  const x2 = imageRect.left + imageRect.width / 2 - gameRect.left;
+  const y2 = imageRect.top + imageRect.height / 2 - gameRect.top;
+  
+  const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+  line.setAttribute('x1', x1);
+  line.setAttribute('y1', y1);
+  line.setAttribute('x2', x2);
+  line.setAttribute('y2', y2);
+  line.setAttribute('stroke', color);
+  line.setAttribute('stroke-width', width);
+  line.setAttribute('stroke-linecap', 'round');
+  line.setAttribute('stroke-dasharray', '10,5');
+  line.setAttribute('data-word', wordEl.dataset.id);
+  line.setAttribute('data-image', imageEl.dataset.id);
+  svg.appendChild(line);
+  return line;
+}
+
+function clearLines() {
+  document.getElementById('lines-svg').innerHTML = '';
+}
+
+function redrawAllLines() {
+  clearLines();
+  for (const imageId in connections) {
+    const wordId = connections[imageId];
+    if (wordId) {
+      const wordEl = wordElements[wordId];
+      const imageEl = imageElements[imageId];
+      if (wordEl && imageEl) {
+        drawLine(wordEl, imageEl, '#4CAF50', 5);
+      }
+    }
+  }
+}
+
+function initGame() {
+  const wordsArea = document.getElementById('words-area');
+  const imagesArea = document.getElementById('images-area');
+  wordsArea.innerHTML = '';
+  imagesArea.innerHTML = '';
+  clearLines();
+  
+  matchedCount = 0;
+  attempts = {};
+  connections = {};
+  wordElements = {};
+  imageElements = {};
+  
+  document.getElementById('final-celebration').classList.remove('show');
+  
+  const shuffledWords = [...wordsData].sort(() => Math.random() - 0.5);
+  const shuffledImages = [...wordsData].sort(() => Math.random() - 0.5);
+  
+  shuffledWords.forEach((word, i) => {
+    const el = document.createElement('div');
+    el.className = 'word';
+    el.textContent = word.text;
+    el.dataset.id = word.id;
+    el.style.top = wordPositions[i].top;
+    el.style.right = wordPositions[i].right;
+    wordsArea.appendChild(el);
+    wordElements[word.id] = el;
+    attempts[word.id] = 0;
+    
+    el.addEventListener('mousedown', startDrag);
+    el.addEventListener('touchstart', startDrag, { passive: false });
+  });
+  
+  shuffledImages.forEach((img, i) => {
+    const el = document.createElement('div');
+    el.className = 'image-card';
+    el.dataset.id = img.id;
+    el.innerHTML = imagesSVG[img.id];
+    el.style.top = imagePositions[i].top;
+    el.style.right = imagePositions[i].right;
+    imagesArea.appendChild(el);
+    imageElements[img.id] = el;
+  });
+}
+
+function startDrag(e) {
+  e.preventDefault();
+  const wordEl = e.currentTarget;
+  if (wordEl.classList.contains('matched')) return;
+  
+  getAudio();
+  
+  const touch = e.touches ? e.touches[0] : e;
+  const rect = wordEl.getBoundingClientRect();
+  
+  dragState = {
+    el: wordEl,
+    offsetX: touch.clientX - rect.left,
+    offsetY: touch.clientY - rect.top,
+    originalTop: wordEl.style.top,
+    originalRight: wordEl.style.right,
+    startX: touch.clientX,
+    startY: touch.clientY,
+    moved: false
+  };
+  
+  wordEl.classList.add('dragging');
+  
+  document.addEventListener('mousemove', onDrag);
+  document.addEventListener('touchmove', onDrag, { passive: false });
+  document.addEventListener('mouseup', endDrag);
+  document.addEventListener('touchend', endDrag);
+}
+
+function onDrag(e) {
+  if (!dragState) return;
+  e.preventDefault();
+  
+  const touch = e.touches ? e.touches[0] : e;
+  const gameRect = document.getElementById('game').getBoundingClientRect();
+  
+  const x = touch.clientX - gameRect.left - dragState.offsetX;
+  const y = touch.clientY - gameRect.top - dragState.offsetY;
+  
+  dragState.el.style.position = 'absolute';
+  dragState.el.style.left = x + 'px';
+  dragState.el.style.top = y + 'px';
+  dragState.el.style.right = 'auto';
+  
+  if (Math.abs(touch.clientX - dragState.startX) > 5 || Math.abs(touch.clientY - dragState.startY) > 5) {
+    dragState.moved = true;
+  }
+  
+  redrawAllLines();
+}
+
+function endDrag(e) {
+  if (!dragState) return;
+  
+  const touch = e.changedTouches ? e.changedTouches[0] : e;
+  const wordEl = dragState.el;
+  const wordId = wordEl.dataset.id;
+  
+  wordEl.classList.remove('dragging');
+  
+  if (dragState.moved) {
+    let droppedOnImage = null;
+    for (const imageId in imageElements) {
+      const imageEl = imageElements[imageId];
+      if (imageEl.classList.contains('matched')) continue;
+      const rect = imageEl.getBoundingClientRect();
+      if (touch.clientX >= rect.left && touch.clientX <= rect.right &&
+          touch.clientY >= rect.top && touch.clientY <= rect.bottom) {
+        droppedOnImage = imageId;
+        break;
+      }
+    }
+    
+    if (droppedOnImage) {
+      handleDrop(wordId, droppedOnImage);
+    } else {
+      wordEl.style.top = dragState.originalTop;
+      wordEl.style.right = dragState.originalRight;
+      wordEl.style.left = '';
+    }
+  } else {
+    wordEl.style.top = dragState.originalTop;
+    wordEl.style.right = dragState.originalRight;
+    wordEl.style.left = '';
+  }
+  
+  document.removeEventListener('mousemove', onDrag);
+  document.removeEventListener('touchmove', onDrag);
+  document.removeEventListener('mouseup', endDrag);
+  document.removeEventListener('touchend', endDrag);
+  
+  dragState = null;
+  redrawAllLines();
+}
+
+function handleDrop(wordId, imageId) {
+  const wordEl = wordElements[wordId];
+  const imageEl = imageElements[imageId];
+  
+  if (connections[imageId] && connections[imageId] !== wordId) {
+    const prevWordId = connections[imageId];
+    const prevWordEl = wordElements[prevWordId];
+    prevWordEl.classList.remove('matched');
+  }
+  
+  for (const imgId in connections) {
+    if (connections[imgId] === wordId && imgId !== imageId) {
+      connections[imgId] = null;
+      imageElements[imgId].classList.remove('matched', 'highlight');
+    }
+  }
+  
+  if (wordId === imageId) {
+    connections[imageId] = wordId;
+    wordEl.classList.add('matched');
+    imageEl.classList.add('matched');
+    imageEl.classList.remove('highlight');
+    
+    matchedCount++;
+    
+    const rect = imageEl.getBoundingClientRect();
+    createStarBurst(rect.left + rect.width/2, rect.top + rect.height/2);
+    createBalloons(15);
+    createConfetti(30);
+    playClap();
+    setTimeout(playCheer, 300);
+    showMessage('🎉 آفرین! عالی بود! 🎉', false, 2000);
+    
+    redrawAllLines();
+    
+    if (matchedCount === wordsData.length) {
+      setTimeout(() => {
+        showFinalCelebration();
+      }, 2500);
+    }
+  } else {
+    attempts[imageId] = (attempts[imageId] || 0) + 1;
+    
+    wordEl.style.top = dragState.originalTop;
+    wordEl.style.right = dragState.originalRight;
+    wordEl.style.left = '';
+    
+    playError();
+    
+    if (attempts[imageId] === 1) {
+      showMessage('💪 دوباره تلاش کن! تو می‌تونی!', true, 2000);
+      speak('دوباره تلاش کن! تو می‌تونی!');
+    } else if (attempts[imageId] >= 2) {
+      const correctWordEl = wordElements[imageId];
+      connections[imageId] = imageId;
+      correctWordEl.classList.add('matched');
+      imageEl.classList.add('matched');
+      matchedCount++;
+      
+      showMessage('✨ پاسخ درست مشخص شد ✨', false, 2500);
+      redrawAllLines();
+      
+      if (matchedCount === wordsData.length) {
+        setTimeout(() => {
+          showFinalCelebration();
+        }, 2500);
+      }
+    }
+  }
+}
+
+function showFinalCelebration() {
+  playSuccess();
+  setTimeout(playClap, 500);
+  createBalloons(40);
+  createConfetti(80);
+  document.getElementById('final-celebration').classList.add('show');
+  speak('آفرین قهرمان کوچولو! تو همه کلمات رو درست پیدا کردی!');
+}
+
+function restartGame() {
+  initGame();
+}
+
+window.addEventListener('load', () => {
+  initGame();
+});
+
+document.addEventListener('touchmove', (e) => {
+  if (dragState) e.preventDefault();
+}, { passive: false });
+</script>
+</body>
+</html>
