@@ -355,6 +355,8 @@ const wordsData = [
   { id: 'bad', text: 'باد' },
   { id: 'damad', text: 'داماد' }
 ];
+const externalPairIndex=Number(new URLSearchParams(location.search).get("pair"));
+if(Number.isInteger(externalPairIndex)&&externalPairIndex>=0&&externalPairIndex<wordsData.length){const chosen=wordsData[externalPairIndex];wordsData.splice(0,wordsData.length,chosen);}
 
 const imagesSVG = {
   baba: `<svg viewBox="0 0 100 100">
@@ -833,6 +835,7 @@ function handleDrop(wordId, imageId) {
 }
 
 function showFinalCelebration() {
+  if(new URLSearchParams(location.search).has('pair')){try{window.parent.postMessage({type:'knowledge-substage-complete'},location.origin)}catch(e){}}
   playSuccess();
   setTimeout(playClap, 500);
   createBalloons(40);
