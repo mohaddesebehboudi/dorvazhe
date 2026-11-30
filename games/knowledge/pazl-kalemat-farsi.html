@@ -375,8 +375,11 @@
     { text: 'آمَد',   combo: 'مـَ' },
     { text: 'دام',    combo: 'دا'  }
   ];
+  const externalWordIndex=Number(new URLSearchParams(location.search).get('word'));
+  if(Number.isInteger(externalWordIndex)&&externalWordIndex>=0&&externalWordIndex<words.length){const chosen=words[externalWordIndex];words.splice(0,words.length,chosen);}
 
   const combos = ['دا', 'دَ', 'مـَ', 'سـَ', 'بـَ', 'ما'];
+  if(words.length===1){const wanted=words[0].combo;combos.splice(0,combos.length,wanted);}
 
   const encouragements = ['آفرین! 🌟','عالی بود! 🎉','خیلی باهوشی! 💫','درسته! 👏','محشری! 🌈','ای ول! ✨','چفت شد! 🧩'];
   const tryAgainMsgs = ['یه بار دیگه امتحان کن 💪','نزدیک بود! دوباره تلاش کن 🌸','اشکالی نداره، دوباره بکش 🎈','تو می‌تونی! 🌟'];
@@ -581,6 +584,7 @@
   }
 
   function showWinModal(){
+    if(new URLSearchParams(location.search).has('word')){try{window.parent.postMessage({type:'knowledge-substage-complete'},location.origin)}catch(e){}}
     playSound('win');
     finalScore.textContent=score;
     modalOverlay.classList.add('show');
