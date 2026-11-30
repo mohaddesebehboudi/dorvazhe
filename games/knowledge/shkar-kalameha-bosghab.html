@@ -367,7 +367,7 @@
     ];
     // در حالت جزیره، فقط بخش انتخاب‌شده اجرا می‌شود.
     const externalStageIndex=Number(new URLSearchParams(location.search).get('stage'));
-    if(Number.isInteger(externalStageIndex)&&externalStageIndex>=0&&externalStageIndex<STAGES.length){const chosen=STAGES[externalStageIndex];STAGES.splice(0,STAGES.length,chosen);}
+    if(new URLSearchParams(location.search).has('stage')&&Number.isInteger(externalStageIndex)&&externalStageIndex>=0&&externalStageIndex<STAGES.length){const chosen=STAGES[externalStageIndex];STAGES.splice(0,STAGES.length,chosen);}
 
     // پالت رنگ‌های شاد، ژله‌ای و پاستیلی-براق برای توپ‌ها
     const BALL_THEMES = [
