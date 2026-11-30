@@ -329,7 +329,7 @@ body.cosmic-knowledge .card{
   animation:orbitFloat 4s ease-in-out infinite;
 }
 @keyframes orbitFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(7deg)}}
-#knowledgeStages .stage-list{gap:12px}
+#knowledgeStages .knowledge-stage-number{display:block;font-size:16px;line-height:1.6;font-weight:900;white-space:nowrap}#knowledgeStages .knowledge-stage-title{display:block;margin-top:5px;font-size:12px;line-height:1.5;opacity:.9}#knowledgeStages .stage-list{gap:12px}
 #knowledgeStages .stage{
   position:relative;overflow:hidden;min-height:88px;padding:15px 9px;
   color:#eaf7ff;border:1px solid #85dfff88;border-radius:19px;
@@ -2710,8 +2710,8 @@ window.addEventListener('message',e=>{
 function renderKnowledgeStages(){
  $('knowledgeStageList').innerHTML=Array.from({length:knowledgeTotalStages},(_,i)=>{
   const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
-  const label=' مرحله '+fa(i+1)+(i>=166?'<br><small>'+esc(knowledgeExternalStages[i-166].title)+'</small>':'');
-  return '<button class="stage '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'>'+(done?'🦪':unlocked?'🐚':'🔒')+label+'</button>';
+  const title=i>=166?knowledgeExternalStages[i-166].title:'';
+  return '<button class="stage knowledge-stage-card '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'><span class="knowledge-stage-number">'+(done?'🦪':unlocked?'🐚':'🔒')+' مرحله '+fa(i+1)+'</span>'+(title?'<span class="knowledge-stage-title">'+esc(title)+'</span>':'')+'</button>';
  }).join('');
  document.querySelectorAll('[data-knowledge-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startKnowledgeStage(+b.dataset.knowledgeStage));
 }
