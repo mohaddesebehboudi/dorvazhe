@@ -21,6 +21,14 @@ const questions=[
  {q:'بابا ..... داد. 🗑',opts:['داد','اَسَد','سَبَد','بَد'],answer:2,words:true},
  {q:'او با سام .....',opts:['بودَم','آمَد'],answer:1,words:true}
 ];
+const requestedQuestion=new URLSearchParams(location.search).get('question');
+if(requestedQuestion!==null){
+ const questionNumber=Number(requestedQuestion);
+ if(Number.isInteger(questionNumber)&&questionNumber>=0&&questionNumber<questions.length){
+  const selectedQuestion=questions[questionNumber];
+  questions.splice(0,questions.length,selectedQuestion);
+ }
+}
 const $=id=>document.getElementById(id);let idx=0,fish=0,mistakes=0,name='',muted=false,locked=false,audioCtx;
 const music={play:()=>Promise.resolve(),pause:()=>{}};
 function fa(n){return String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d])}
@@ -32,7 +40,7 @@ $('soundBtn').onclick=()=>{muted=!muted;$('soundBtn').textContent=muted?'🔇 ص
 $('startBtn').onclick=()=>{clickSound();let v=$('studentName').value.trim();if(!v){$('startError').textContent='برای شروع، نام و نام خانوادگی را بنویس!';$('studentName').focus();return}name=v;musicOn();$('start').classList.add('hidden');$('play').classList.remove('hidden');render()};
 const islandMode=new URLSearchParams(location.search).has('island');if(islandMode){name='دانش‌آموز';$('start').classList.add('hidden');$('play').classList.remove('hidden');render();}
 $('studentName').addEventListener('keydown',e=>{if(e.key==='Enter')$('startBtn').click()});
-function render(){let d=questions[idx];$('qCount').textContent=`سؤال ${fa(idx+1)} از ${fa(10)}`;$('fishCount').textContent=fa(fish);$('mistakeCount').textContent=fa(mistakes);$('progressBar').style.width=(idx/10*100)+'%';$('question').textContent=d.q;$('feedback').textContent='';$('feedback').className='feedback';let box=$('options');box.innerHTML='';box.className='options'+(d.opts.length===2?' two':'');d.opts.forEach((o,i)=>{let b=document.createElement('button');b.type='button';b.className='option'+(d.words?' words':'');b.textContent=o;b.setAttribute('aria-label',d.words?o:'گزینه تصویری '+fa(i+1));b.onclick=()=>answer(i,b);box.appendChild(b)})}
+function render(){let d=questions[idx];$('qCount').textContent=`سؤال ${fa(idx+1)} از ${fa(questions.length)}`;$('fishCount').textContent=fa(fish);$('mistakeCount').textContent=fa(mistakes);$('progressBar').style.width=(idx/questions.length*100)+'%';$('question').textContent=d.q;$('feedback').textContent='';$('feedback').className='feedback';let box=$('options');box.innerHTML='';box.className='options'+(d.opts.length===2?' two':'');d.opts.forEach((o,i)=>{let b=document.createElement('button');b.type='button';b.className='option'+(d.words?' words':'');b.textContent=o;b.setAttribute('aria-label',d.words?o:'گزینه تصویری '+fa(i+1));b.onclick=()=>answer(i,b);box.appendChild(b)})}
 function rain(){let host=$('fishRain');for(let i=0;i<18;i++){let f=document.createElement('span');f.className='dropfish';f.textContent=['🐟','🐠','🐡'][i%3];f.style.left=(Math.random()*100)+'vw';f.style.animationDelay=(Math.random()*.8)+'s';host.appendChild(f);setTimeout(()=>f.remove(),3400)}}
 function answer(choice,button){if(locked)return;locked=true;let d=questions[idx],[...buttons]=$('options').children;buttons.forEach(b=>b.disabled=true);if(choice===d.answer){fish++;button.classList.add('correct');$('scenePlay').classList.add('catch');$('feedback').textContent='آفرین! یک ماهی خوشگل صید شد! 🐟';winSound();rain()}else{mistakes++;button.classList.add('wrong');buttons[d.answer].classList.add('correct');$('scenePlay').classList.add('sad');$('feedback').textContent='اوه! این یکی درست نبود؛ دوباره تلاش می‌کنیم 💧';$('feedback').classList.add('bad');loseSound()}
 $('fishCount').textContent=fa(fish);$('mistakeCount').textContent=fa(mistakes);setTimeout(()=>{$('scenePlay').classList.remove('catch','sad');locked=false;if(mistakes>=3){finish(true);return}idx++;if(idx>=questions.length){finish(false);return}render()},1550)}
