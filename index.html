@@ -1135,7 +1135,7 @@ function checkSpelling(){
     $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
     rainReward();renderSpellingStages();
   }else{
-    spellingAttempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('spelling_'+spellingIndex);save();
+    markPearlFailure('spelling_'+spellingIndex);data.stats.wrong++;data.streak=0;if(spellingReviewMode||spellingAttempts===0)recordReviewMistake('spelling_'+spellingIndex);spellingAttempts++;save();
     $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
     $('spellingFeedback').className='feedback soft';
   }
@@ -1563,7 +1563,7 @@ function renderCombinationPictureQuestion(){
    $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';
    $('combinationProgressBar').style.width=((extraQuestionIndex+1)/10*100)+'%';
    setTimeout(()=>{extraQuestionIndex++;if(extraQuestionIndex<10)renderCombinationPictureQuestion();else completeCombinationExtraStage();},650);
-  }else{btn.classList.add('wrong');data.stats.attempts++;data.stats.wrong++;data.streak=0;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
+  }else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
  });
 }
 function renderCombinationBalloons(){
@@ -1572,7 +1572,7 @@ function renderCombinationBalloons(){
  document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>{
   const idx=Number(btn.dataset.balloon),w=combinationBalloonWords[idx];if(extraFound.has(idx)||btn.disabled)return;data.stats.attempts++;
   if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';$('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
-  else{btn.classList.add('wrong');data.stats.wrong++;data.streak=0;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
+  else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
   save();
  });
 }
@@ -2554,10 +2554,11 @@ function checkKnowledgeAlefLetterStage(){
 }
 
 const knowledgeSoundStagePositions=[34,37,40,43,46,49,52,55,58,61];
-const knowledgeTotalStages=220;
 // هر بخش از بازی‌های واردشده یک مرحلهٔ مستقل در جزیره است.
 const knowledgeExternalStages=[{"file":"shkar-kalameha-bosghab.html","query":"stage=0","title":"شکار کلمه‌ها ـ بخش 1 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=1","title":"شکار کلمه‌ها ـ بخش 2 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=2","title":"شکار کلمه‌ها ـ بخش 3 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=3","title":"شکار کلمه‌ها ـ بخش 4 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=4","title":"شکار کلمه‌ها ـ بخش 5 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=5","title":"شکار کلمه‌ها ـ بخش 6 از ۷"},{"file":"shkar-kalameha-bosghab.html","query":"stage=6","title":"شکار کلمه‌ها ـ بخش 7 از ۷"},{"file":"dars-3-madrese.html","query":"round=0","title":"درس ۳ ـ مدرسه، دور 1 از ۴"},{"file":"dars-3-madrese.html","query":"round=1","title":"درس ۳ ـ مدرسه، دور 2 از ۴"},{"file":"dars-3-madrese.html","query":"round=2","title":"درس ۳ ـ مدرسه، دور 3 از ۴"},{"file":"dars-3-madrese.html","query":"round=3","title":"درس ۳ ـ مدرسه، دور 4 از ۴"},{"file":"dars-3-madrese.html","query":"read=1","title":"درس ۳ ـ مدرسه، بخش خواندن"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=0","title":"بازی تصاویر ـ بابا"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=1","title":"بازی تصاویر ـ بادام"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=2","title":"بازی تصاویر ـ آب"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=3","title":"بازی تصاویر ـ داد"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=4","title":"بازی تصاویر ـ باد"},{"file":"bazi-tasavir-vasl-kon.html","query":"pair=5","title":"بازی تصاویر ـ داماد"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=0","title":"ماجرای کلمه‌های گمشده ـ سؤال 1 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=1","title":"ماجرای کلمه‌های گمشده ـ سؤال 2 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=2","title":"ماجرای کلمه‌های گمشده ـ سؤال 3 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=3","title":"ماجرای کلمه‌های گمشده ـ سؤال 4 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=4","title":"ماجرای کلمه‌های گمشده ـ سؤال 5 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=5","title":"ماجرای کلمه‌های گمشده ـ سؤال 6 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=6","title":"ماجرای کلمه‌های گمشده ـ سؤال 7 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=7","title":"ماجرای کلمه‌های گمشده ـ سؤال 8 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=8","title":"ماجرای کلمه‌های گمشده ـ سؤال 9 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=9","title":"ماجرای کلمه‌های گمشده ـ سؤال 10 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=10","title":"ماجرای کلمه‌های گمشده ـ سؤال 11 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=11","title":"ماجرای کلمه‌های گمشده ـ سؤال 12 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=12","title":"ماجرای کلمه‌های گمشده ـ سؤال 13 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=13","title":"ماجرای کلمه‌های گمشده ـ سؤال 14 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=14","title":"ماجرای کلمه‌های گمشده ـ سؤال 15 از ۱۶"},{"file":"majarajuyi-kalameha-jaye-khali.html","query":"q=15","title":"ماجرای کلمه‌های گمشده ـ سؤال 16 از ۱۶"},{"file":"pazl-kalemat-farsi.html","query":"word=0","title":"پازل کلمات فارسی ـ سَم"},{"file":"pazl-kalemat-farsi.html","query":"word=1","title":"پازل کلمات فارسی ـ بَد"},{"file":"pazl-kalemat-farsi.html","query":"word=2","title":"پازل کلمات فارسی ـ داد"},{"file":"pazl-kalemat-farsi.html","query":"word=3","title":"پازل کلمات فارسی ـ آدَم"},{"file":"pazl-kalemat-farsi.html","query":"word=4","title":"پازل کلمات فارسی ـ اَدَب"},{"file":"pazl-kalemat-farsi.html","query":"word=5","title":"پازل کلمات فارسی ـ اَبَد"},{"file":"pazl-kalemat-farsi.html","query":"word=6","title":"پازل کلمات فارسی ـ آدامس"},{"file":"pazl-kalemat-farsi.html","query":"word=7","title":"پازل کلمات فارسی ـ مام"},{"file":"pazl-kalemat-farsi.html","query":"word=8","title":"پازل کلمات فارسی ـ آمَد"},{"file":"pazl-kalemat-farsi.html","query":"word=9","title":"پازل کلمات فارسی ـ دام"},{"file":"mahi-giri.html","query":"question=0","title":"ماهی‌گیری ـ مرحله 1 از ۱۰"},{"file":"mahi-giri.html","query":"question=1","title":"ماهی‌گیری ـ مرحله 2 از ۱۰"},{"file":"mahi-giri.html","query":"question=2","title":"ماهی‌گیری ـ مرحله 3 از ۱۰"},{"file":"mahi-giri.html","query":"question=3","title":"ماهی‌گیری ـ مرحله 4 از ۱۰"},{"file":"mahi-giri.html","query":"question=4","title":"ماهی‌گیری ـ مرحله 5 از ۱۰"},{"file":"mahi-giri.html","query":"question=5","title":"ماهی‌گیری ـ مرحله 6 از ۱۰"},{"file":"mahi-giri.html","query":"question=6","title":"ماهی‌گیری ـ مرحله 7 از ۱۰"},{"file":"mahi-giri.html","query":"question=7","title":"ماهی‌گیری ـ مرحله 8 از ۱۰"},{"file":"mahi-giri.html","query":"question=8","title":"ماهی‌گیری ـ مرحله 9 از ۱۰"},{"file":"mahi-giri.html","query":"question=9","title":"ماهی‌گیری ـ مرحله 10 از ۱۰"}];
-// شناسهٔ هر تمرین مستقل از جایگاه نمایشش است؛ برای تغییر چینش فقط این آرایه را جابه‌جا کن. مستقل از جایگاه نمایشش است؛ برای تغییر چینش فقط این آرایه را جابه‌جا کن.
+// تعداد مراحل دانایی از محتوای واقعی جزیره محاسبه می‌شود.
+const knowledgeTotalStages=166+knowledgeExternalStages.length;
+// ترتیب نمایش از شناسهٔ داخلی مرحله جدا نگه داشته می‌شود.
 const knowledgeStageOrder=Array.from({length:knowledgeTotalStages},(_,i)=>i);
 let knowledgeDisplayIndex=0;
 function isKnowledgeSoundStage(i){return knowledgeSoundStagePositions.includes(i);}
@@ -2738,36 +2739,6 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
 }
 function knowledgeAlefShuffle(arr){
  const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
-}
-function startKnowledgeAlefFindStage(target){
-  const colorClass=target==='آ'?'alef-a':'alef-e';
-  const count=4,letters=Array(16);
-  // چهار نشانهٔ هدف را در چهار ردیف و چهار ستون متفاوت می‌چینیم.
-  const targetColumns=knowledgeAlefShuffle([0,1,2,3]);
-  targetColumns.forEach((column,row)=>{letters[row*4+column]=target;});
-  const symbols=['آ','ا','ب','د','م'];
-  const distractors=[];
-  while(distractors.length<12){
-   const symbol=symbols[Math.floor(Math.random()*symbols.length)];
-   if(symbol!==target)distractors.push(symbol);
-  }
-  const shuffledDistractors=knowledgeAlefShuffle(distractors);
-  let next=0;
-  for(let i=0;i<letters.length;i++)if(letters[i]===undefined)letters[i]=shuffledDistractors[next++];
-  $('knowledgePrompt').innerHTML=target==='آ'
-   ?'همه‌ی <strong class="alef-a">آ</strong> ها را پیدا کن.'
-   :'همه‌ی <strong class="alef-e">ا</strong> ها را پیدا کن.';
-  $('knowledgePlayArea').innerHTML='<div class="alef-hunt"><div class="alef-hunt-grid" id="knowledgeAlefGrid"></div><div class="alef-hunt-count" id="knowledgeAlefCount">باقی‌مانده: '+fa(count)+'</div></div>';
-  const grid=$('knowledgeAlefGrid');let left=count;
-  letters.forEach(letter=>{
-   const b=document.createElement('button');b.type='button';b.className='alef-hunt-cell';b.textContent=letter;
-   b.onclick=()=>{
-    if(knowledgeLocked||b.disabled)return;
-    if(letter===target){b.disabled=true;b.classList.add('found');left--;knowledgeCorrect();knowledgeProgressUpdate(count-left,count);save();$('knowledgeAlefCount').textContent=left?'باقی‌مانده: '+fa(left):'آفرین! همه را پیدا کردی';
-     if(!left)knowledgeFinishStage();
-    }else{knowledgeWrong();b.classList.add('miss');$('knowledgeFeedback').textContent='این نشانه «'+letter+'» است؛ دنبال «'+target+'» بگرد.';$('knowledgeFeedback').className='feedback soft';setTimeout(()=>b.classList.remove('miss'),450);}
-   };grid.append(b);
-  });
 }
 function startKnowledgeAlefFindStage(target){
  $('knowledgePrompt').innerHTML=target==='آ'
@@ -3216,13 +3187,13 @@ data.combinationAwarded={
   ...(data.combinationAwarded||{})
 };
 data.knowledgeCompleted={...(d.knowledgeCompleted||{}),...(data.knowledgeCompleted||{})};
-data.knowledgeAwarded={...(d.knowledgeAwarded||{}),...(data.knowledgeAwarded||{})};data.sentenceAwarded={...(d.sentenceAwarded||{}),...(data.sentenceAwarded||{})};data.pearlFailed={...(d.pearlFailed||{}),...(data.pearlFailed||{})};
+data.knowledgeAwarded={...(d.knowledgeAwarded||{}),...(data.knowledgeAwarded||{})};data.spellingCompleted={...(d.spellingCompleted||{}),...(data.spellingCompleted||{} )};data.spellingAwarded={...(d.spellingAwarded||{}),...(data.spellingAwarded||{})};data.sentenceAwarded={...(d.sentenceAwarded||{}),...(data.sentenceAwarded||{})};data.pearlFailed={...(d.pearlFailed||{}),...(data.pearlFailed||{})};
 data.knowledgeScore=Math.max(data.knowledgeScore||0,d.knowledgeScore||0);
 
 data.combinationScore=Math.max(
   data.combinationScore||0,
   d.combinationScore||0
-);data.awarded={...(d.awarded||{}),...(data.awarded||{})};data.mistakes={...(d.mistakes||{}),...(data.mistakes||{})};Object.keys(data.mistakes||{}).forEach(k=>{data.pearlFailed[k.startsWith('sentence_')?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});data.stats={attempts:Math.max(data.stats.attempts||0,d.stats.attempts||0),correct:Math.max(data.stats.correct||0,d.stats.correct||0),wrong:Math.max(data.stats.wrong||0,d.stats.wrong||0)};data.streak=Math.max(data.streak||0,d.streak||0);data.maxStreak=Math.max(data.maxStreak||0,d.maxStreak||0,d.streak||0);save();closeModal();toast('اطلاعات پشتیبان با اطلاعات فعلی ادغام شد.');};}catch{toast('این فایل پشتیبان معتبر نیست.')}e.target.value=''};
+);data.awarded={...(d.awarded||{}),...(data.awarded||{})};data.mistakes={...(d.mistakes||{}),...(data.mistakes||{})};Object.keys(data.mistakes||{}).forEach(k=>{const known=['sentence_','combination_','knowledge_','spelling_','word_'].some(prefix=>k.startsWith(prefix));data.pearlFailed[known?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});data.stats={attempts:Math.max(data.stats.attempts||0,d.stats.attempts||0),correct:Math.max(data.stats.correct||0,d.stats.correct||0),wrong:Math.max(data.stats.wrong||0,d.stats.wrong||0)};data.streak=Math.max(data.streak||0,d.streak||0);data.maxStreak=Math.max(data.maxStreak||0,d.maxStreak||0,d.streak||0);save();closeModal();toast('اطلاعات پشتیبان با اطلاعات فعلی ادغام شد.');};}catch{toast('این فایل پشتیبان معتبر نیست.')}e.target.value=''};
 // پس از بارگذاری مجدد، بازی از نقشه اصلی شروع می‌شود؛ پیشرفت مرحله در حافظه حفظ می‌شود.
 updateHeader();
 // Pan and pinch zoom on the map; wheel zoom is supported on desktop. No +/- controls.
