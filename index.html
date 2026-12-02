@@ -653,12 +653,12 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 .combination-options.combination-extra-options{display:block;width:100%;max-width:650px;margin:18px auto}
 .extra-combo-grid{direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch}
 .extra-picture-option{min-height:110px!important}
-.extra-balloon{position:relative;min-height:132px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 24%,#fff9 0 7%,transparent 23%),linear-gradient(145deg,#ffdf72,#ff8eae 72%);border:2px solid #fff;box-shadow:inset -8px -10px 18px #d94d6b35,0 6px 13px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px 14px;font-size:clamp(18px,4vw,25px);transition:transform .18s,opacity .18s}
-.extra-balloon:before{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #f59bb0}
+.extra-balloon{position:relative;width:min(100%,116px);height:150px;min-height:0;justify-self:center;aspect-ratio:0.77;border-radius:50% 50% 48% 48% / 43% 43% 57% 57%;background:radial-gradient(ellipse at 32% 22%,#ffffffd9 0 4%,#fff7 8%,transparent 25%),radial-gradient(ellipse at 68% 72%,#d94d6b30,transparent 55%),linear-gradient(145deg,#ffdf72 5%,#ff9bb5 72%,#f4779b);border:2px solid #fff;box-shadow:inset -9px -12px 18px #d94d6b35,inset 5px 5px 12px #fff6,0 6px 13px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px 14px;font-size:clamp(18px,4vw,25px);transition:transform .18s,opacity .18s}
+.extra-balloon:before{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #f59bb0;filter:drop-shadow(0 1px 1px #b84d6b66)}
 .extra-balloon:after{content:'';position:absolute;bottom:-29px;left:50%;height:22px;border-left:1.5px solid #9aa8b4;transform:rotate(3deg)}
 .extra-balloon span{font-size:36px}.extra-balloon.correct{background:transparent;border:0;box-shadow:none;opacity:0;transform:scale(1.45)}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default;pointer-events:none}
 @keyframes extraShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-@media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{min-height:94px}.extra-balloon span{font-size:30px}}
+@media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{width:min(100%,100px);height:128px}.extra-balloon span{font-size:30px}}
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1564,7 +1564,8 @@ function renderCombinationExtraStage(i){
  $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
  $('combinationStageLabel').textContent=q.title;
  $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
- $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی را بترکان که واژه‌شان با «با» شروع می‌شود.';
+ $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی که ترکیب «با» دارند را بترکان.';
+  $('combinationTarget').previousElementSibling.style.display=q.mode==='balloons'?'none':'';
  $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
  $('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');
  extraQuestionIndex=q.questionIndex||0;extraFound=new Set();extraAnswered=false;
