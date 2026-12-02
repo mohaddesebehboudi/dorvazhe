@@ -1573,7 +1573,7 @@ function renderCombinationExtraStage(i){
 function renderCombinationPictureQuestion(){
  const q=combinationPictureQuestions[extraQuestionIndex];
  $('combinationProgressBar').style.width=(extraQuestionIndex/10*100)+'%';
- $('combinationTarget').innerHTML='<div style="display:flex;flex-direction:column;gap:6px"><small>ترکیب مورد نظر</small><strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+combinationPictureTargets[extraQuestionIndex]+'</strong></div>';
+ $('combinationTarget').innerHTML='<strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+combinationPictureTargets[extraQuestionIndex]+'</strong>';
  $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,j)=>'<button class="combination-option extra-picture-option" data-extra-answer="'+j+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+o[0]+'</span></button>').join('')+'</div>';
  document.querySelectorAll('[data-extra-answer]').forEach(btn=>btn.onclick=()=>{
   if(extraAnswered)return;const opt=q.options[Number(btn.dataset.extraAnswer)];
