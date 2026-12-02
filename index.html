@@ -1439,7 +1439,9 @@ const combinationRounds = [
 {t:"رو",items:[["روباه","🦊",1],["رود","🌊",1],["روز","☀️",1],["رنگ","🎨",0],["راننده","🚗",0],["نان","🍞",0]]},
 {t:"نا",items:[["نان","🍞",1],["نارنج","🍊",1],["ناخن","💅",1],["نَفَس","🌬️",0],["نَمَک","🧂",0],["نوک","🐦",0]]},
 {t:"نَـ",items:[["نَفَس","🌬️",1],["نَمَک","🧂",1],["نَهنگ","🐋",1],["نان","🍞",0],["نور","💡",0],["نوزاد","👶",0]]},
-{t:"نو",items:[["نور","💡",1],["نوشابه","🥤",1],["نوشیدنی","🧃",1],["نان","🍞",0],["نارنج","🍊",0],["نَمَک","🧂",0]]}
+{t:"نو",items:[["نور","💡",1],["نوشابه","🥤",1],["نوشیدنی","🧃",1],["نان","🍞",0],["نارنج","🍊",0],["نَمَک","🧂",0]]},
+{t:"ب",items:[["بیمار","🏥",1],["بیدار","🌅",1],["بینی","👃",1],["سیم","🧵",0],["سینی","🍽️",0],["تیر","🏹",0]]},
+{t:"بی",items:[["آبی","💧",1],["بی بی","👵🏻",1],["سیب","🍎",0],["سیر","🧄",0],["مینا","🐦",0],["دین","📿",0]]}
 ];
 const combinationExtraStages=[
  {id:'picture-quiz-ba',title:'آزمایش '+fa(22),mode:'pictureQuiz',questionIndex:0},
@@ -1487,7 +1489,7 @@ function shuffleCombination(array){
 
 
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
-const combinationStageOrder=[0,1,21,...Array.from({length:9},(_,i)=>23+i),22,...Array.from({length:19},(_,i)=>i+2)];
+const combinationStageOrder=[0,1,21,...Array.from({length:9},(_,i)=>23+i),22,...Array.from({length:19},(_,i)=>i+2),32,33];
 function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 function updateCombinationStageProgress(stageId){
  const index=combinationStageDisplayIndex(stageId),lastIndex=combinationStageOrder.length-1;
