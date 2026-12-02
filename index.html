@@ -2352,7 +2352,8 @@ function renderReview(){
   const stageId=Number(prefix?key.slice(prefix.length):key.replace(/^word_/,'')); 
   const order=prefix?labels[prefix][1]:wordStageOrder;
   const title=prefix?labels[prefix][0]:'واژه‌سازی';
-  return title+' · مرحله '+fa(Math.max(0,order.indexOf(stageId))+1);
+  const displayIndex=order.indexOf(stageId);
+   return title+' · مرحله '+fa(displayIndex>=0?displayIndex+1:stageId+1);
  }
  $('reviewList').innerHTML=keys.length?'<div class="stage-list">'+keys.map(k=>'<button class="stage" type="button" data-review="'+esc(k)+'">🔁 '+esc(label(k))+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
  document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>{randomReviewMode=false;startReviewItem(b.dataset.review);});
@@ -2694,7 +2695,7 @@ const knowledgeExternalStages=[{"file":"shkar-kalameha-bosghab.html","query":"st
 // تعداد مراحل دانایی از محتوای واقعی جزیره محاسبه می‌شود.
 const knowledgeTotalStages=166+knowledgeExternalStages.length;
 // ترتیب نمایش از شناسهٔ داخلی مرحله جدا نگه داشته می‌شود.
-const knowledgeStageOrder=Array.from({length:knowledgeTotalStages},(_,i)=>i);
+const knowledgeStageOrder=Array.from({length:knowledgeTotalStages},(_,i)=>i).filter(i=>i<13||i>51);
 let knowledgeDisplayIndex=0;
 function isKnowledgeSoundStage(i){return knowledgeSoundStagePositions.includes(i);}
 function knowledgeLetterIndex(i){
@@ -2832,6 +2833,16 @@ if((data.knowledgeStageVersion||0)<13){
   });
   data.knowledgeCompleted=nextCompleted;data.knowledgeAwarded=nextAwarded;data.knowledgeStageVersion=14;save();
  }
+// نسخهٔ ۱۵: مراحل نمایشی ۱۴ تا ۵۲ از جزیره خارج و به مخزن مرور منتقل می‌شوند.
+if((data.knowledgeStageVersion||0)<15){
+ data.mistakes=data.mistakes||{};
+ for(let id=13;id<=51;id++){
+  const key='knowledge_'+id;
+  if(!data.mistakes[key])data.mistakes[key]={count:1,reviewCorrect:0,last:Date.now()};
+  if(data.knowledgeCompleted)delete data.knowledgeCompleted[id];
+ }
+ data.knowledgeStageVersion=15;save();
+}
 function startKnowledgeExternalStage(n){
  const stage=knowledgeExternalStages[n];
  if(!stage){toast('فایل این بخش از بازی پیدا نشد.');return;}
@@ -2844,7 +2855,7 @@ window.addEventListener('message',e=>{
  knowledgeCorrect();save();knowledgeFinishStage();
 });
 function renderKnowledgeStages(){
- $('knowledgeStageList').innerHTML=Array.from({length:knowledgeTotalStages},(_,i)=>{
+ $('knowledgeStageList').innerHTML=Array.from({length:knowledgeStageOrder.length},(_,i)=>{
   const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=teacherMode||i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
 
   return '<button class="stage knowledge-stage-card '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'><span class="knowledge-stage-number">'+(done?'🦪':unlocked?'🐚':'🔒')+' مرحله '+fa(i+1)+'</span></button>';
@@ -2858,7 +2869,7 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
   if(!unlocked&&!review&&!teacherMode){toast('اول مرحله‌های قبلی را کامل کن.');return;}
   clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const isImportedKnowledgeStage=stageId>=111&&stageId<=125;const isKnowledgeImageHuntStage=stageId>=126&&stageId<=135;const isKnowledgeAlefMatchStage=stageId>=136&&stageId<=145;const isKnowledgeOddOneOutStage=stageId>=146&&stageId<=165;const isKnowledgeExternalStage=stageId>=166&&stageId<knowledgeTotalStages;const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1&&!isImportedKnowledgeStage&&!isKnowledgeImageHuntStage&&!isKnowledgeAlefMatchStage&&!isKnowledgeOddOneOutStage&&!isKnowledgeExternalStage;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
-  $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
+  $('knowledgeStageLabel').textContent='مرحله '+fa(review&&knowledgeStageOrder.indexOf(stageId)===-1?stageId+1:i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
   if(isKnowledgeExternalStage)startKnowledgeExternalStage(stageId-166);else if(isKnowledgeAlefMatchStage)startKnowledgeAlefMatchStage(stageId-136);else if(isKnowledgeOddOneOutStage)startKnowledgeOddOneOutStage(stageId-146);else if(isKnowledgeImageHuntStage)startKnowledgeImageHuntStage(stageId-126);else if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
   else if(knowledgeBaseIndex===0)startKnowledgeAlefFindStage('آ');
   else if(knowledgeBaseIndex===1)startKnowledgeAlefFindStage('ا');
@@ -2980,7 +2991,7 @@ function startKnowledgeAlefQuizStage(){
  render();
 }
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
-function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeDisplayIndex+1)/knowledgeTotalStages)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
+function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeDisplayIndex+1)/knowledgeStageOrder.length)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
 function knowledgeWrong(){markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('knowledge_'+knowledgeIndex);save();}
@@ -2990,7 +3001,7 @@ function knowledgeFinishStage(){
  else{data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);}
  save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
- $('knowledgeNext').textContent=knowledgeDisplayIndex===knowledgeTotalStages-1?'پایان جزیره ←':'مرحله بعد ←';
+ $('knowledgeNext').textContent=knowledgeDisplayIndex===knowledgeStageOrder.length-1?'پایان جزیره ←':'مرحله بعد ←';
 }
 let knowledgeLetterSelected=[];
 
@@ -3259,7 +3270,7 @@ function startKnowledgeDiceWord(wordIndex){
  }
  $('knowledgeYes').onclick=()=>answer(true);$('knowledgeNo').onclick=()=>answer(false);
 }
-$('knowledgeNext').onclick=()=>{if(randomReviewMode){advanceRandomReview();return;}if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeDisplayIndex<knowledgeTotalStages-1){if(data.knowledgeCompleted[knowledgeIndex]){save();}renderKnowledgeStages();startKnowledgeStage(knowledgeDisplayIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
+$('knowledgeNext').onclick=()=>{if(randomReviewMode){advanceRandomReview();return;}if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeDisplayIndex<knowledgeStageOrder.length-1){if(data.knowledgeCompleted[knowledgeIndex]){save();}renderKnowledgeStages();startKnowledgeStage(knowledgeDisplayIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
 $('knowledgeRetry').onclick=()=>startKnowledgeStage(knowledgeDisplayIndex,knowledgeReviewMode,knowledgeIndex);
 $('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);if(knowledgeReviewMode){renderReview();show('review');}else{renderKnowledgeStages();show('knowledgeStages');}};
 
@@ -3276,7 +3287,7 @@ function renderAdventure(){
   {label:'جزیره واژه‌سازی',icon:'🏭',completed:islandCounts.word,total:stages.length},
   {label:'جزیره جمله‌سازی',icon:'📚',completed:islandCounts.sentence,total:sentences.length},
   {label:'جزیره ترکیب‌ها',icon:'⚗️',completed:islandCounts.combination,total:combinationRounds.length},
-  {label:'جزیره دانایی',icon:'🔭',completed:islandCounts.knowledge,total:knowledgeTotalStages},
+  {label:'جزیره دانایی',icon:'🔭',completed:knowledgeStageOrder.filter(id=>!!data.knowledgeCompleted[id]).length,total:knowledgeStageOrder.length},
   {label:'جزیره املا',icon:'📜',completed:islandCounts.spelling,total:spellingWords.length}
  ].map(x=>{const p=x.total?Math.round(Math.min(x.completed,x.total)/x.total*100):0;return '<h3>'+x.icon+' '+x.label+'</h3><div class="progressline"><i style="width:'+p+'%"></i></div><p class="notice">'+fa(p)+'٪ پیشرفت · '+fa(x.completed)+' از '+fa(x.total)+' مرحله</p>';}).join('');
  $('adventureContent').innerHTML='<h2>'+esc(data.name||'دانش‌آموز')+'، گزارش ماجراجویی تو</h2><div class="bookgrid">'+
@@ -3296,7 +3307,7 @@ function renderAchievements(){
   {title:'تکمیل جزیره واژه‌سازی',icon:'🏭',earned:stages.length>0&&stages.every((_,i)=>!!data.completed[i])},
   {title:'تکمیل جزیره جمله‌سازی',icon:'📚',earned:sentences.length>0&&sentences.every((_,i)=>!!data.sentenceCompleted[i])},
   {title:'تکمیل جزیره ترکیب‌ها',icon:'⚗️',earned:combinationRounds.length>0&&combinationRounds.every((_,i)=>!!data.combinationCompleted[i])},
-  {title:'تکمیل جزیره دانایی',icon:'🔭',earned:knowledgeTotalStages>0&&Array.from({length:knowledgeTotalStages},(_,i)=>!!data.knowledgeCompleted[i]).every(Boolean)},
+  {title:'تکمیل جزیره دانایی',icon:'🔭',earned:knowledgeStageOrder.length>0&&knowledgeStageOrder.every(id=>!!data.knowledgeCompleted[id])},
   {title:'تکمیل جزیره املا',icon:'📜',earned:spellingWords.length>0&&spellingWords.every((_,i)=>!!data.spellingCompleted?.[i])}
  ];
  const badges=[
