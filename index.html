@@ -1148,13 +1148,14 @@ $('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellin
 $('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(randomReviewMode){advanceRandomReview();return;}if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
+const wordStageOrder=Array.from({length:stages.length},(_,i)=>i);
+function wordStageDisplayIndex(stageId){return wordStageOrder.indexOf(stageId);}
 function renderStages(){
-    $('stageList').innerHTML = stages.map((s,i)=>{
-        let done = !!data.completed[i];
-        let unlocked = i === 0 || stages.slice(0,i).every((_,j)=>!!data.completed[j]);
-
-        return `<button class="stage ${done?'done':''}" data-stage="${i}" ${unlocked?'':'disabled'}>
-            ${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(i+1)}
+    $('stageList').innerHTML = wordStageOrder.map((stageId,displayIndex)=>{
+        let done = !!data.completed[stageId];
+        let unlocked = displayIndex === 0 || wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
+        return `<button class="stage ${done?'done':''}" data-stage="${stageId}" ${unlocked?'':'disabled'}>
+            ${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(displayIndex+1)}
         </button>`;
     }).join('');
 
@@ -1194,7 +1195,8 @@ function unitsFor(i,word){
     return tiles.find(t => t.id === id)?.v ?? '';
     }
 function startStage(i,review=false){
-    let unlocked = i === 0 || stages.slice(0,i).every((_,j)=>!!data.completed[j]);
+    const displayIndex=wordStageDisplayIndex(i);
+    let unlocked = displayIndex===0 || (displayIndex>0 && wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]));
 
     if(!unlocked && !review){
         toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');
@@ -1203,8 +1205,9 @@ function startStage(i,review=false){
 
     current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=shuffle(stages[i].tiles.map((v,id)=>({id,v})));data.session=null;save();renderGame();show('game')}
 function renderGame(){
-    $('stageLabel').textContent=`مرحله ${fa(current+1)}`;
-    $('progressBar').style.width=(stages.length?((current+1)/stages.length*100):0)+'%';
+    const displayIndex=wordStageDisplayIndex(current);
+    $('stageLabel').textContent=`مرحله ${fa(displayIndex+1)}`;
+    $('progressBar').style.width=(stages.length?((displayIndex+1)/stages.length*100):0)+'%';
 
     $('target').innerHTML=Array.from({length:answerUnits.length},(_,i)=>
         `<button class="slot ${placed[i]!==undefined?'filled':''}" data-slot="${i}" style="${current===34&&i===1?'margin-inline-end:18px':''}">${placed[i]!==undefined?esc(tileValue(placed[i])):' '}</button>`
@@ -1391,8 +1394,9 @@ $('nextBtn').onclick = () => {
     return;
   }
 
-  if (current < stages.length - 1) {
-    startStage(current + 1);
+  const displayIndex=wordStageDisplayIndex(current);
+  if (displayIndex>=0 && displayIndex < wordStageOrder.length - 1) {
+    startStage(wordStageOrder[displayIndex+1]);
   } else {
     renderStages();
     show('stages');
