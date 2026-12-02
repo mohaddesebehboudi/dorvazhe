@@ -1548,10 +1548,10 @@ const combinationBalloonWords=[
 ];
 let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
 function renderCombinationExtraStage(i){
- const q=combinationRounds[i];
+ const q=combinationRounds[i],displayIndex=combinationStageDisplayIndex(i);
  $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
  $('combinationStageLabel').textContent=q.title;
- $('combinationRoundCount').textContent=fa(i+1)+' از '+fa(combinationRounds.length);
+ $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
  $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی را بترکان که واژه‌شان با «با» شروع می‌شود.';
  $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
  $('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');
@@ -1592,13 +1592,13 @@ function completeCombinationExtraStage(){
 
 // اجرای مراحل وصل‌کردنی منتقل‌شده از جزیره دانایی
 function startCombinationDaaStage(stageIndex){
- const q=combinationRounds[stageIndex],total=q.items.filter(x=>x[2]).length;
+ const q=combinationRounds[stageIndex],total=q.items.filter(x=>x[2]).length,displayIndex=combinationStageDisplayIndex(stageIndex);
  let selected=0,isDragging=false,activeItem=null,currentLine=null,completing=false;
  const game=$('combinationGame'),board=document.createElement('div');
  game.classList.add('connect-mode');
  $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
- $('combinationStageLabel').textContent='آزمایش '+fa(stageIndex+1);
- $('combinationRoundCount').textContent=fa(stageIndex+1)+' از '+fa(combinationRounds.length);
+ $('combinationStageLabel').textContent='آزمایش '+fa(displayIndex+1);
+ $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
  $('combinationProgressBar').style.width='0%';
  $('combinationTarget').textContent=q.t;
  game.querySelector('.combination-target').style.display='none';
@@ -1672,14 +1672,15 @@ function renderCombinationGame(){
   $('combinationStudentLabel').textContent=
     'دانشمند '+(data.name||'کوچولو')+' 🔬';
 
+  const displayIndex=combinationStageDisplayIndex(combinationIndex);
   $('combinationStageLabel').textContent=
-    'آزمایش '+fa(combinationIndex+1);
+    'آزمایش '+fa(displayIndex+1);
 
   $('combinationRoundCount').textContent=
-    fa(combinationIndex+1)+' از '+fa(combinationRounds.length);
+    fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
 
   $('combinationProgressBar').style.width=
-    ((combinationIndex+1)/combinationRounds.length*100)+'%';
+    ((displayIndex+1)/combinationStageOrder.length*100)+'%';
 
   $('combinationTarget').textContent=round.t;
 
