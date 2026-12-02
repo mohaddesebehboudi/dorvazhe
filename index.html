@@ -841,7 +841,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
     <div class="game-actions hidden" id="spellingSuccessActions"><button class="action primary" id="spellingRepeat">شنیدن دوباره</button><button class="action" id="spellingBackDone">بازگشت به مرحله‌ها</button></div>
   </div>
 </section>
-<section id="review" class="screen"><div class="subhead"><div class="title">🔁 مرور آموخته‌ها</div><button class="action" data-home>نقشه اصلی</button></div><div class="card review-section"><h2>🎯 مرور اشتباهات</h2><p class="notice">مرحله‌هایی که در آن‌ها پاسخ اشتباه داده‌ای اینجا جمع می‌شوند. هرکدام را خواستی دوباره بازی کن.</p><div id="reviewList"></div></div><div class="card review-section"><h2>🎲 مرور تصادفی</h2><button class="action primary" id="startRandomReview" type="button">شروع</button><p class="notice" id="randomReviewInfo"></p></div></section>
+<section id="review" class="screen"><div class="subhead"><div class="title">🔁 مرور آموخته‌ها</div><button class="action" data-home>نقشه اصلی</button></div><div class="adventure-tabs review-tabs" style="direction:rtl"><button class="action primary" id="randomReviewTab" type="button">🎲 مرور تصادفی</button><button class="action" id="mistakesReviewTab" type="button">🎯 مرور اشتباهات</button></div><div class="card review-section" id="mistakesReviewPanel"><p class="notice">مرحله‌هایی که در آن‌ها پاسخ اشتباه داده‌ای اینجا جمع می‌شوند. هرکدام را خواستی دوباره بازی کن.</p><div id="reviewList"></div></div><div class="card review-section" id="randomReviewPanel" hidden><button class="action primary" id="startRandomReview" type="button">شروع</button><p class="notice" id="randomReviewInfo"></p></div></section>
 <section id="adventure" class="screen"><div class="subhead"><div class="title">📖 دفترچه ماجراجویی</div><button class="action" data-home>نقشه اصلی</button></div><div class="adventure-tabs"><button class="action primary" id="reportTab" type="button">📊 گزارش پیشرفت</button><button class="action" id="achievementsTab" type="button">🏅 نشان‌ها و دستاوردها</button></div><div class="card" id="adventureContent"></div><div class="card" id="achievementsContent" hidden></div></section>
 </main><footer class="footer">🎨 طراح بازی: محدثه بهبودی</footer></div>
 <div class="modalback" id="modalBack"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
@@ -1647,7 +1647,7 @@ function startCombinationDaaStage(stageIndex){
      if(combinationReviewMode){resolveReviewMistake('combination_'+combinationIndex);}
      else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
      save();rainReward();
-     $('combinationFeedback').textContent='آفرین دانشمند کوچولو! همه کلمه‌ها را درست وصل کردی! 🧪✨';
+     $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
      $('combinationNext').classList.remove('hidden');
     }
    }else{
@@ -1787,10 +1787,8 @@ function checkCombination(){
 
   save();
 
-  $('combinationFeedback').textContent=
-    'آفرین دانشمند کوچولو! آزمایش با موفقیت انجام شد! 🧪✨';
-
-  $('combinationFeedback').className='feedback good';
+  $('combinationFeedback').textContent='';
+  $('combinationFeedback').className='feedback';
 
   document.querySelectorAll('[data-combination-option]').forEach(button=>{
 
@@ -2265,7 +2263,15 @@ $('sentenceRepeat').onclick = () => {
 
 // بازگشت به فهرست
 $('backSentenceStages').onclick = () => {if(sentenceReviewMode){renderReview();show('review');}else{renderSentenceStages();show('sentenceStages');}};
+function setReviewTab(tab){
+ const random=tab==='random';
+ $('randomReviewPanel').hidden=!random;$('mistakesReviewPanel').hidden=random;
+ $('randomReviewTab').classList.toggle('primary',random);$('mistakesReviewTab').classList.toggle('primary',!random);
+}
+$('randomReviewTab').onclick=()=>setReviewTab('random');
+$('mistakesReviewTab').onclick=()=>setReviewTab('mistakes');
 function renderReview(){
+ setReviewTab('mistakes');
  randomReviewMode=false;
  const keys=Object.keys(data.mistakes||{});
  const labels={sentence_: 'جمله‌سازی', combination_: 'ترکیب‌ها', knowledge_: 'دانایی', spelling_: 'املا'};
@@ -2423,7 +2429,7 @@ const knowledgeAlefPool=[
  {name:'کتاب',parts:['کِتـ','ب'],answers:['ا'],art:['book']},
  {name:'باران',parts:['بـ','ر','ن'],answers:['ا','ا'],art:['rain']},
  {name:'آناناس',parts:['','نـ','نـ','س'],answers:['آ','ا','ا'],art:['pineapple']},
- {name:'آکواریوم',parts:['','کـ','ریوم'],answers:['آ','ا'],art:['f_aquarium']},
+ {name:'آکواریوم',parts:['','کو','ریوم'],answers:['آ','ا'],art:['f_aquarium']},
  {name:'آلبالو',parts:['','لبـ','لو'],answers:['آ','ا'],art:['f_cherry']},
  {name:'آتش‌نشان',parts:['','تَش'+knowledgeAlefZ+'نِشـ','ن'],answers:['آ','ا'],art:['f_firefighter']},
  {name:'آفتاب',parts:['','فتـ','ب'],answers:['آ','ا'],art:['f_sun']},
@@ -2760,7 +2766,7 @@ function startKnowledgeAlefFindStage(target){
   const b=document.createElement('button');b.type='button';b.className='alef-hunt-cell';b.textContent=letter;
   b.onclick=()=>{
    if(knowledgeLocked||b.disabled)return;
-   if(letter===target){b.disabled=true;b.classList.add('found');left--;knowledgeCorrect();knowledgeProgressUpdate(count-left,count);save();$('knowledgeAlefCount').textContent=left?'باقی‌مانده: '+fa(left):'آفرین! همه را پیدا کردی';
+   if(letter===target){b.disabled=true;b.classList.add('found');left--;knowledgeCorrect();knowledgeProgressUpdate(count-left,count);save();$('knowledgeAlefCount').textContent=left?'باقی‌مانده: '+fa(left):'';
     if(!left)knowledgeFinishStage();
    }else{knowledgeWrong();b.classList.add('miss');$('knowledgeFeedback').textContent='این حرف «'+letter+'» است؛ دنبال «'+target+'» بگرد.';$('knowledgeFeedback').className='feedback soft';setTimeout(()=>b.classList.remove('miss'),450);}
   };grid.append(b);
