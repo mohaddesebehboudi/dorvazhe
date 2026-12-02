@@ -2000,7 +2000,7 @@ function sentenceStageDisplayIndex(stageId){return sentenceStageOrder.indexOf(st
 function renderSentenceStages(){
     $('sentenceStageList').innerHTML = sentenceStageOrder.map((stageId,displayIndex)=>{
         let done = !!data.sentenceCompleted[stageId];
-        let unlocked = displayIndex===0 || sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]);
+        let unlocked = teacherMode || displayIndex===0 || sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]);
         return `<button class="stage ${done?'done':''}" data-sentence-stage="${stageId}" ${unlocked?'':'disabled'}>
             ${done?'🦪':unlocked?'🐚':'🔒'} جمله ${fa(displayIndex+1)}
         </button>`;
