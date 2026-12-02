@@ -685,6 +685,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
   <nav class="profile-menu" id="profileMenu" aria-label="منوی کاربری">
     <div class="profile-menu-heading"><span id="profileMenuName">مهمان</span><small>ماجراجوی دریای پارسی</small></div>
     <button type="button" id="profileInfoBtn">👤 اطلاعات کاربری</button>
+    <button type="button" id="teacherModeBtn">🔑 ورود معلم</button>
     <button type="button" id="adventureBtn">📖 دفترچه ماجراجویی</button>
     <button type="button" id="reviewBtn">🧠 مرور آموخته‌ها</button>
     <button type="button" id="settingsToggleBtn" aria-expanded="false">⚙️ تنظیمات</button>
@@ -852,6 +853,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 <script>
 (()=>{'use strict';
 const KEY='daryayeParsi_progress';
+let teacherMode=false; // حالت معلم فقط تا زمان باز بودن همین صفحه فعال است
 // پس از Deploy کردن database/worker.js، آدرس Worker را اینجا قرار بده.
 const PLAYER_LOG_API='';
 let cloudSyncTimer=null;
@@ -1032,6 +1034,24 @@ function openProfileInfo(){
 }
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));document.querySelectorAll('[data-stages]').forEach(b=>b.onclick=()=>show('stages'));
+$('teacherModeBtn').onclick=()=>{
+  if(teacherMode){
+    teacherMode=false;
+    $('teacherModeBtn').textContent='🔑 ورود معلم';
+    toast('حالت معلم غیرفعال شد.');
+  }else{
+    const password=prompt('رمز عبور معلم را وارد کن:');
+    if(password===null)return;
+    if(password!=='Daryabehbebh?'){
+      toast('رمز عبور نادرست است.');
+      return;
+    }
+    teacherMode=true;
+    $('teacherModeBtn').textContent='🔓 خروج از حالت معلم';
+    toast('حالت معلم فعال شد؛ همه‌ی جزیره‌ها و مراحل باز هستند.');
+  }
+  renderStages();renderSentenceStages();renderCombinationStages();renderKnowledgeStages();renderSpellingStages();
+};
 
 // باز شدن تدریجی جزیره‌ها بر اساس تعداد مرحله‌های تکمیل‌شده
 function completedIslandStages(key){
@@ -1047,7 +1067,7 @@ const islandUnlockRules={
 };
 function islandIsUnlocked(island){
   const rule=islandUnlockRules[island];
-  return !rule||!rule.key||completedIslandStages(rule.key)>=10;
+  return teacherMode||!rule||!rule.key||completedIslandStages(rule.key)>=10;
 }
 document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
   const island=b.dataset.island;
@@ -1083,7 +1103,7 @@ const spellingStageOrder=Array.from({length:spellingWords.length},(_,i)=>i);
 function spellingStageDisplayIndex(stageId){return spellingStageOrder.indexOf(stageId);}
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
 function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id])?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
+  $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${(teacherMode||displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]))?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
   document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
 }
 const spellingAudio=new Audio('audio/ab.mp3');
@@ -1110,7 +1130,7 @@ function updateSpellingIslandProgress(){
 function startSpelling(i,review=false){
   const displayIndex=spellingStageDisplayIndex(i);
   const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
-  if(!unlocked&&!review){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
+  if(!unlocked&&!review&&!teacherMode){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
   spellingIndex=i;spellingReviewMode=review;spellingSolved=false;spellingAttempts=0;
   $('spellingStageLabel').textContent='مرحله '+fa(displayIndex+1);
   $('spellingPearls').textContent=fa(data.pearls);
@@ -1162,7 +1182,7 @@ function wordStageDisplayIndex(stageId){return wordStageOrder.indexOf(stageId);}
 function renderStages(){
     $('stageList').innerHTML = wordStageOrder.map((stageId,displayIndex)=>{
         let done = !!data.completed[stageId];
-        let unlocked = displayIndex === 0 || wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
+        let unlocked = teacherMode || displayIndex === 0 || wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
         return `<button class="stage ${done?'done':''}" data-stage="${stageId}" ${unlocked?'':'disabled'}>
             ${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(displayIndex+1)}
         </button>`;
@@ -1207,7 +1227,7 @@ function startStage(i,review=false){
     const displayIndex=wordStageDisplayIndex(i);
     let unlocked = displayIndex===0 || (displayIndex>0 && wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]));
 
-    if(!unlocked && !review){
+    if(!unlocked && !review && !teacherMode){
         toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');
         return;
     }
@@ -1503,7 +1523,7 @@ function renderCombinationStages(){
   $('combinationStageList').innerHTML=combinationStageOrder.map((stageId,displayIndex)=>{
     const round=combinationRounds[stageId];
     let done=!!data.combinationCompleted[stageId];
-    let unlocked=displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
+    let unlocked=teacherMode||displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
     return `<button class="stage ${done?'done':''}" data-combination-stage="${stageId}" ${unlocked?'':'disabled'}>
       ${done?'🦪':unlocked?'🧪':'🔒'} آزمایش ${fa(displayIndex+1)}
     </button>`;
@@ -1520,7 +1540,7 @@ function startCombinationStage(i,review=false){
   const displayIndex=combinationStageDisplayIndex(i);
   let unlocked=displayIndex===0||(displayIndex>0&&combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]));
 
-  if(!unlocked&&!review){
+  if(!unlocked&&!review&&!teacherMode){
     toast('برای باز شدن این آزمایش، اول آزمایش‌های قبلی را کامل کن.');
     return;
   }
@@ -1960,9 +1980,9 @@ function renderSentenceStages(){
 }
 function startSentence(i,review=false){
   const displayIndex=sentenceStageDisplayIndex(i);
-  let unlocked = displayIndex===0 || (displayIndex>0 && sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]));
+  let unlocked = teacherMode || displayIndex===0 || (displayIndex>0 && sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]));
 
-  if(!unlocked&&!review){
+  if(!unlocked&&!review&&!teacherMode){
     toast('برای باز شدن این جمله، اول جمله‌های قبلی را کامل کن.');
     return;
   }
@@ -2746,7 +2766,7 @@ window.addEventListener('message',e=>{
 });
 function renderKnowledgeStages(){
  $('knowledgeStageList').innerHTML=Array.from({length:knowledgeTotalStages},(_,i)=>{
-  const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
+  const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=teacherMode||i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
 
   return '<button class="stage knowledge-stage-card '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'><span class="knowledge-stage-number">'+(done?'🦪':unlocked?'🐚':'🔒')+' مرحله '+fa(i+1)+'</span></button>';
  }).join('');
@@ -2756,7 +2776,7 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
    stopKnowledgeSoundGame();
   const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
   const unlocked=i===0||knowledgeStageOrder.slice(0,i).every(id=>!!data.knowledgeCompleted[id]);
-  if(!unlocked&&!review){toast('اول مرحله‌های قبلی را کامل کن.');return;}
+  if(!unlocked&&!review&&!teacherMode){toast('اول مرحله‌های قبلی را کامل کن.');return;}
   clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const isImportedKnowledgeStage=stageId>=111&&stageId<=125;const isKnowledgeImageHuntStage=stageId>=126&&stageId<=135;const isKnowledgeAlefMatchStage=stageId>=136&&stageId<=145;const isKnowledgeOddOneOutStage=stageId>=146&&stageId<=165;const isKnowledgeExternalStage=stageId>=166&&stageId<knowledgeTotalStages;const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1&&!isImportedKnowledgeStage&&!isKnowledgeImageHuntStage&&!isKnowledgeAlefMatchStage&&!isKnowledgeOddOneOutStage&&!isKnowledgeExternalStage;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
   $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
