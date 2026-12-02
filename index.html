@@ -1007,7 +1007,15 @@ function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.st
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
-function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=(item.count||0)+1;item.last=Date.now();}
+function isIslandStageKey(key){
+ const groups={sentence_:sentenceStageOrder,combination_:combinationStageOrder,knowledge_:knowledgeStageOrder,spelling_:spellingStageOrder};
+ const prefix=Object.keys(groups).find(p=>key.startsWith(p));
+ const raw=prefix?key.slice(prefix.length):key.replace(/^word_/,'');
+ if(!/^\d+$/.test(raw))return false;
+ const id=Number(raw);
+ return prefix?groups[prefix].includes(id):wordStageOrder.includes(id);
+}
+function recordReviewMistake(key){if(isIslandStageKey(key))return;const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=(item.count||0)+1;item.last=Date.now();}
 function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=(item.reviewCorrect||0)+1;if(item.reviewCorrect>=(item.count||1)*2)delete data.mistakes[key];}
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
@@ -2345,7 +2353,9 @@ $('mistakesReviewTab').onclick=()=>setReviewTab('mistakes');
 function renderReview(){
  setReviewTab('mistakes');
  randomReviewMode=false;
- const keys=Object.keys(data.mistakes||{});
+ const mistakes=data.mistakes||(data.mistakes={});
+ Object.keys(mistakes).forEach(key=>{if(isIslandStageKey(key))delete mistakes[key];});
+ const keys=Object.keys(mistakes);
  const labels={sentence_:['جمله‌سازی',sentenceStageOrder],combination_:['ترکیب‌ها',combinationStageOrder],knowledge_:['دانایی',knowledgeStageOrder],spelling_:['املا',spellingStageOrder]};
  function label(key){
   const prefix=Object.keys(labels).find(p=>key.startsWith(p));
