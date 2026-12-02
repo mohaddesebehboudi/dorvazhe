@@ -653,8 +653,10 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 .combination-options.combination-extra-options{display:block;width:100%;max-width:650px;margin:18px auto}
 .extra-combo-grid{direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch}
 .extra-picture-option{min-height:110px!important}
-.extra-balloon{min-height:112px;border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,#fff1a8,#ff9ec8);border:3px solid #fff;box-shadow:0 5px 12px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;font-size:clamp(18px,4vw,25px)}
-.extra-balloon span{font-size:36px}.extra-balloon.correct{background:linear-gradient(145deg,#a8f0ce,#53c99b);opacity:.7}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default}
+.extra-balloon{position:relative;min-height:132px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 32% 24%,#fff9 0 7%,transparent 23%),linear-gradient(145deg,#ffdf72,#ff8eae 72%);border:2px solid #fff;box-shadow:inset -8px -10px 18px #d94d6b35,0 6px 13px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px 14px;font-size:clamp(18px,4vw,25px);transition:transform .18s,opacity .18s}
+.extra-balloon:before{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #f59bb0}
+.extra-balloon:after{content:'';position:absolute;bottom:-29px;left:50%;height:22px;border-left:1.5px solid #9aa8b4;transform:rotate(3deg)}
+.extra-balloon span{font-size:36px}.extra-balloon.correct{background:transparent;border:0;box-shadow:none;opacity:0;transform:scale(1.45)}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default;pointer-events:none}
 @keyframes extraShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{min-height:94px}.extra-balloon span{font-size:30px}}
 </style>
@@ -1441,7 +1443,7 @@ const combinationRounds = [
 ];
 const combinationExtraStages=[
  {id:'picture-quiz-ba',title:'آزمایش '+fa(22),mode:'pictureQuiz',questionIndex:0},
- {id:'balloons-ba',title:'بادکنک‌های باهوش',mode:'balloons'},
+ {id:'balloons-ba',title:'🧪 بادکنک‌های باهوش',mode:'balloons'},
  ...Array.from({length:9},(_,i)=>({id:'picture-quiz-ba-'+(i+2),title:'آزمایش '+fa(i+23),mode:'pictureQuiz',questionIndex:i+1}))
 ];
 combinationRounds.push(...combinationExtraStages);
@@ -1537,6 +1539,7 @@ function startCombinationStage(i,review=false){
 
 
 
+const combinationPictureTargets=['با','بَ‍','با','با','با','بَ‍','با','بَ‍','با','با'];
 const combinationPictureQuestions=[
  {word:'بادام',pic:'🌰',options:[['بادام','🌰',1],['سیب','🍎',0],['گل','🌷',0],['ماهی','🐟',0]]},
  {word:'بَندِ کَفش',pic:'👟',options:[['کلاه','🧢',0],['بند کفش','👟',1],['توپ','⚽',0],['مداد','✏️',0]]},
@@ -1570,7 +1573,7 @@ function renderCombinationExtraStage(i){
 function renderCombinationPictureQuestion(){
  const q=combinationPictureQuestions[extraQuestionIndex];
  $('combinationProgressBar').style.width=(extraQuestionIndex/10*100)+'%';
- $('combinationTarget').innerHTML='<div style="font-size:clamp(25px,6vw,42px);font-weight:900">'+q.pic+' <span style="color:#075b91">'+q.word+'</span></div>';
+ $('combinationTarget').innerHTML='<div style="display:flex;flex-direction:column;gap:6px"><small>ترکیب مورد نظر</small><strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+combinationPictureTargets[extraQuestionIndex]+'</strong></div>';
  $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,j)=>'<button class="combination-option extra-picture-option" data-extra-answer="'+j+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+o[0]+'</span></button>').join('')+'</div>';
  document.querySelectorAll('[data-extra-answer]').forEach(btn=>btn.onclick=()=>{
   if(extraAnswered)return;const opt=q.options[Number(btn.dataset.extraAnswer)];
@@ -1586,7 +1589,7 @@ function renderCombinationBalloons(){
  $('combinationOptions').innerHTML='<div class="extra-balloon-grid">'+combinationBalloonWords.map((w,i)=>'<button class="extra-balloon" data-balloon="'+i+'"><span>'+w[1]+'</span><b>'+w[0]+'</b></button>').join('')+'</div>';
  document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>{
   const idx=Number(btn.dataset.balloon),w=combinationBalloonWords[idx];if(extraFound.has(idx)||btn.disabled)return;data.stats.attempts++;
-  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';$('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
+  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';$('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';setTimeout(()=>btn.remove(),180);if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
   else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
   save();
  });
@@ -1595,7 +1598,7 @@ function completeCombinationExtraStage(){
  if(combinationReviewMode)resolveReviewMistake('combination_'+combinationIndex);
  else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
  combinationSolved=true;save();rainReward();$('combinationProgressBar').style.width='100%';
- $('combinationFeedback').textContent='آفرین دانشمند کوچولو! مرحله را کامل کردی! 🏆';$('combinationFeedback').className='feedback good';$('combinationNext').classList.remove('hidden');
+ $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';$('combinationNext').classList.remove('hidden');
 }
 // نمایش بازی
 
