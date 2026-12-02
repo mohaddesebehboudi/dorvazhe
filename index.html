@@ -1074,9 +1074,12 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
 // جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
 const spellingWords=['آب'];
+// شناسهٔ واژهٔ املایی ثابت می‌ماند؛ برای درج در میانه فقط این ترتیب را تغییر بده.
+const spellingStageOrder=Array.from({length:spellingWords.length},(_,i)=>i);
+function spellingStageDisplayIndex(stageId){return spellingStageOrder.indexOf(stageId);}
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
 function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingWords.map((word,i)=>`<button class="stage ${data.spellingCompleted?.[i]?'done':''}" data-spelling-stage="${i}" ${i===0||spellingWords.slice(0,i).every((_,j)=>!!data.spellingCompleted?.[j])?'':'disabled'}>${data.spellingCompleted?.[i]?'🦪':'📜'} مرحله ${fa(i+1)}</button>`).join('');
+  $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id])?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
   document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
 }
 const spellingAudio=new Audio('audio/ab.mp3');
@@ -1093,17 +1096,19 @@ function speakSpellingWord(){
   });
 }
 function updateSpellingIslandProgress(){
-  const percent=Math.round((spellingWords.length?(spellingIndex+1)/spellingWords.length:0)*100);
+  const displayIndex=spellingStageDisplayIndex(spellingIndex);
+  const percent=Math.round((spellingStageOrder.length?(displayIndex+1)/spellingStageOrder.length:0)*100);
   $('spellingProgressBar').style.width=percent+'%';
   $('spellingProgressBar').setAttribute('aria-valuenow',String(percent));
   $('spellingProgressBar').setAttribute('aria-valuemin','0');
   $('spellingProgressBar').setAttribute('aria-valuemax','100');
 }
 function startSpelling(i,review=false){
-  const unlocked=i===0||spellingWords.slice(0,i).every((_,j)=>!!data.spellingCompleted?.[j]);
+  const displayIndex=spellingStageDisplayIndex(i);
+  const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
   if(!unlocked&&!review){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
   spellingIndex=i;spellingReviewMode=review;spellingSolved=false;spellingAttempts=0;
-  $('spellingStageLabel').textContent='مرحله '+fa(i+1);
+  $('spellingStageLabel').textContent='مرحله '+fa(displayIndex+1);
   $('spellingPearls').textContent=fa(data.pearls);
   updateSpellingIslandProgress();
   $('spellingAnswer').value='';
@@ -1471,20 +1476,18 @@ function shuffleCombination(array){
 }
 
 
+// شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
+const combinationStageOrder=Array.from({length:combinationRounds.length},(_,i)=>i);
+function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 // نمایش فهرست آزمایش‌ها
 function renderCombinationStages(){
-
-  $('combinationStageList').innerHTML=combinationRounds.map((round,i)=>{
-
-    let done=!!data.combinationCompleted[i];
-
-    let unlocked=i===0||
-      combinationRounds.slice(0,i).every((_,j)=>!!data.combinationCompleted[j]);
-
-    return `<button class="stage ${done?'done':''}" data-combination-stage="${i}" ${unlocked?'':'disabled'}>
-      ${done?'🦪':unlocked?'🧪':'🔒'} ${round.title||('آزمایش '+fa(i+1))}
+  $('combinationStageList').innerHTML=combinationStageOrder.map((stageId,displayIndex)=>{
+    const round=combinationRounds[stageId];
+    let done=!!data.combinationCompleted[stageId];
+    let unlocked=displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
+    return `<button class="stage ${done?'done':''}" data-combination-stage="${stageId}" ${unlocked?'':'disabled'}>
+      ${done?'🦪':unlocked?'🧪':'🔒'} ${round.title||('آزمایش '+fa(displayIndex+1))}
     </button>`;
-
   }).join('');
 
   document.querySelectorAll('[data-combination-stage]:not(:disabled)').forEach(button=>{
@@ -1495,9 +1498,8 @@ function renderCombinationStages(){
 
 // شروع آزمایش
 function startCombinationStage(i,review=false){
-
-  let unlocked=i===0||
-    combinationRounds.slice(0,i).every((_,j)=>!!data.combinationCompleted[j]);
+  const displayIndex=combinationStageDisplayIndex(i);
+  let unlocked=displayIndex===0||(displayIndex>0&&combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]));
 
   if(!unlocked&&!review){
     toast('برای باز شدن این آزمایش، اول آزمایش‌های قبلی را کامل کن.');
@@ -1814,9 +1816,9 @@ function checkCombination(){
 function nextCombinationStage(){
   if(randomReviewMode){advanceRandomReview();return;}
   if(combinationReviewMode){renderReview();show('review');return;}
-  if(combinationIndex<combinationRounds.length-1){
-
-    startCombinationStage(combinationIndex+1);
+  const displayIndex=combinationStageDisplayIndex(combinationIndex);
+  if(displayIndex>=0&&displayIndex<combinationStageOrder.length-1){
+    startCombinationStage(combinationStageOrder[displayIndex+1]);
 
   }else{
 
@@ -1921,20 +1923,17 @@ function shuffleSentence(array) {
 }
 
 
+// شناسهٔ جمله از جایگاه نمایشش مستقل است؛ داده‌ها را به انتهای آرایه اضافه کن و ترتیب را اینجا بچین.
+const sentenceStageOrder=Array.from({length:sentences.length},(_,i)=>i);
+function sentenceStageDisplayIndex(stageId){return sentenceStageOrder.indexOf(stageId);}
 // نمایش فهرست جمله‌ها
 function renderSentenceStages(){
-
-    $('sentenceStageList').innerHTML = sentences.map((s,i)=>{
-
-        let done = !!data.sentenceCompleted[i];
-
-        let unlocked = i === 0 ||
-            sentences.slice(0,i).every((_,j)=>!!data.sentenceCompleted[j]);
-
-        return `<button class="stage ${done?'done':''}" data-sentence-stage="${i}" ${unlocked?'':'disabled'}>
-            ${done?'🦪':unlocked?'🐚':'🔒'} جمله ${fa(i+1)}
+    $('sentenceStageList').innerHTML = sentenceStageOrder.map((stageId,displayIndex)=>{
+        let done = !!data.sentenceCompleted[stageId];
+        let unlocked = displayIndex===0 || sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]);
+        return `<button class="stage ${done?'done':''}" data-sentence-stage="${stageId}" ${unlocked?'':'disabled'}>
+            ${done?'🦪':unlocked?'🐚':'🔒'} جمله ${fa(displayIndex+1)}
         </button>`;
-
     }).join('');
 
     document.querySelectorAll('[data-sentence-stage]:not(:disabled)').forEach(b=>{
@@ -1942,9 +1941,8 @@ function renderSentenceStages(){
     });
 }
 function startSentence(i,review=false){
-
-  let unlocked = i === 0 ||
-    sentences.slice(0,i).every((_,j)=>!!data.sentenceCompleted[j]);
+  const displayIndex=sentenceStageDisplayIndex(i);
+  let unlocked = displayIndex===0 || (displayIndex>0 && sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]));
 
   if(!unlocked&&!review){
     toast('برای باز شدن این جمله، اول جمله‌های قبلی را کامل کن.');
@@ -1974,14 +1972,15 @@ function renderSentenceGame() {
 
   let parts = sentenceParts(sentenceIndex);
 
+  const displayIndex=sentenceStageDisplayIndex(sentenceIndex);
   $('sentenceStageLabel').textContent =
-'جمله ' + fa(sentenceIndex + 1);
+'جمله ' + fa(displayIndex + 1);
 
   $('sentenceProgressLabel').textContent =
     '';
 
   $('sentenceProgressBar').style.width =
-    ((sentenceIndex + 1) / sentences.length * 100) + '%';
+    ((displayIndex + 1) / sentenceStageOrder.length * 100) + '%';
 
 
   // خانه‌های پاسخ
@@ -2246,8 +2245,9 @@ $('sentenceNext').onclick = () => {
   }
 
   // حالت عادی جمله‌سازی
-  if (sentenceIndex < sentences.length - 1) {
-    startSentence(sentenceIndex + 1);
+  const displayIndex=sentenceStageDisplayIndex(sentenceIndex);
+  if (displayIndex>=0 && displayIndex < sentenceStageOrder.length - 1) {
+    startSentence(sentenceStageOrder[displayIndex+1]);
   } else {
     renderSentenceStages();
     show('sentenceStages');
