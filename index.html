@@ -1511,7 +1511,7 @@ function shuffleCombination(array){
 
 
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
-const combinationStageOrder=[0,1,21,...Array.from({length:9},(_,i)=>23+i),22,...Array.from({length:19},(_,i)=>i+2),32,33];
+const combinationStageOrder=[0,1,22,...Array.from({length:19},(_,i)=>i+2),32,33];
 function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 function updateCombinationStageProgress(stageId){
  const index=combinationStageDisplayIndex(stageId),lastIndex=combinationStageOrder.length-1;
@@ -1581,6 +1581,18 @@ const combinationPictureQuestions=[
  {word:'بال',pic:'🪽',options:[['پا','🦶',0],['دست','✋',0],['سر','🙂',0],['بال','🪽',1]]},
  {word:'بادبادک',pic:'🪁',options:[['بادبادک','🪁',1],['قایق','⛵',0],['چتر','☂️',0],['ساعت','🕒',0]]}
 ];
+
+// تمرین‌های تکمیلیِ مستقل؛ در مسیر اصلی هیچ جزیره‌ای نمایش داده نمی‌شوند.
+const bonusReviewQuestions=combinationPictureQuestions.map((question,index)=>({
+ id:'combination-picture-'+index,
+ target:combinationPictureTargets[index],
+ word:question.word,
+ pic:question.pic,
+ options:question.options
+}));
+let bonusReviewActive=false;
+let bonusReviewCurrentId='';
+
 const combinationBalloonWords=[
  ['بازی','🧒🏻','با + زی',1],['نامه','✉️','نا + مه',0],['تاب','🛝','تا + ب',0],
  ['باد','🌬️','با + د',1],['بابا','👨🏻','با + با',1],['خانه','🏠','خا + نه',0],
@@ -2345,6 +2357,7 @@ function getUnlockedReviewStages(){
 }
 function startRandomReview(){
  const available=getUnlockedReviewStages();
+ bonusReviewQuestions.forEach(question=>available.push('bonus_'+question.id));
  if(!available.length){toast('هنوز مرحله‌ای برای مرور باز نشده است.');return;}
  randomReviewQueue=available.slice();
  for(let i=randomReviewQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[randomReviewQueue[i],randomReviewQueue[j]]=[randomReviewQueue[j],randomReviewQueue[i]];}
@@ -2356,9 +2369,54 @@ function startNextRandomReview(){
  const key=randomReviewQueue.shift();
  startReviewItem(key);
 }
-function advanceRandomReview(){startNextRandomReview();}
+function startBonusReviewQuestion(id){
+ const q=bonusReviewQuestions.find(item=>item.id===id);
+ if(!q){advanceRandomReview();return;}
+ bonusReviewActive=true;bonusReviewCurrentId=id;
+ combinationReviewMode=true;combinationSolved=false;combinationAttempts=0;
+ $('combinationStudentLabel').textContent='مرور آموخته‌ها 🔬';
+ $('combinationStageLabel').textContent='تمرین تکمیلی';
+ $('combinationRoundCount').textContent='مرور تصادفی';
+ $('combinationProgressBar').style.width='100%';
+ $('combinationTarget').innerHTML='<strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+esc(q.target)+'</strong>';
+ $('combinationTarget').previousElementSibling.style.display='';
+ $('combinationFeedback').textContent='کلمه‌ای را که با ترکیبِ نشان‌داده‌شده آغاز می‌شود پیدا کن.';
+ $('combinationFeedback').className='feedback';
+ $('combinationCheck').classList.add('hidden');
+ $('combinationNext').classList.add('hidden');
+ $('combinationOptions').classList.remove('combination-extra-options');
+ $('combinationGame').classList.remove('connect-mode');
+ $('combinationGame').querySelector('.combination-target').style.display='';
+ $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((option,index)=>'<button class="combination-option extra-picture-option" data-bonus-answer="'+index+'"><span class="combo-emoji">'+option[1]+'</span><span class="combo-word">'+esc(option[0])+'</span></button>').join('')+'</div>';
+ document.querySelectorAll('[data-bonus-answer]').forEach(button=>button.onclick=()=>{
+  if(combinationSolved)return;
+  const option=q.options[Number(button.dataset.bonusAnswer)];
+  const stats=data.bonusReviewStats||(data.bonusReviewStats={});
+  const item=stats[id]||(stats[id]={attempts:0,correct:0,wrong:0});
+  item.attempts++;
+  data.stats.attempts++;
+  if(option[2]){
+   combinationSolved=true;item.correct++;data.stats.correct++;data.streak++;
+   button.classList.add('correct');
+   document.querySelectorAll('[data-bonus-answer]').forEach(other=>{other.disabled=true;});
+   $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';
+   $('combinationFeedback').className='feedback good';
+   $('combinationNext').classList.remove('hidden');
+   rainReward();
+  }else{
+   item.wrong++;data.stats.wrong++;data.streak=0;
+   button.classList.add('wrong');
+   $('combinationFeedback').textContent='این گزینه درست نیست؛ دوباره دقت کن.';
+   $('combinationFeedback').className='feedback soft';
+   setTimeout(()=>button.classList.remove('wrong'),550);
+  }
+  save();
+ });
+}
+function advanceRandomReview(){bonusReviewActive=false;startNextRandomReview();}
 $('startRandomReview').onclick=startRandomReview;
 function startReviewItem(key){
+ if(key.startsWith('bonus_')){startBonusReviewQuestion(key.slice(6));return;}
  const i=Number(key.startsWith('sentence_')?key.slice(9):key.startsWith('combination_')?key.slice(12):key.startsWith('knowledge_')?key.slice(10):key.startsWith('spelling_')?key.slice(9):key.replace(/^word_/,'')); 
  if(key.startsWith('sentence_'))startSentence(i,true);
  else if(key.startsWith('combination_'))startCombinationStage(i,true);
