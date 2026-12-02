@@ -1573,14 +1573,14 @@ function renderCombinationExtraStage(i){
 }
 function renderCombinationPictureQuestion(){
  const q=combinationPictureQuestions[extraQuestionIndex];
- $('combinationProgressBar').style.width=(extraQuestionIndex/10*100)+'%';
+ $('combinationProgressBar').style.width='0%';
  $('combinationTarget').innerHTML='<strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+combinationPictureTargets[extraQuestionIndex]+'</strong>';
  $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,j)=>'<button class="combination-option extra-picture-option" data-extra-answer="'+j+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+o[0]+'</span></button>').join('')+'</div>';
  document.querySelectorAll('[data-extra-answer]').forEach(btn=>btn.onclick=()=>{
   if(extraAnswered)return;const opt=q.options[Number(btn.dataset.extraAnswer)];
   if(opt[2]){extraAnswered=true;btn.classList.add('correct');data.stats.attempts++;data.stats.correct++;data.streak++;save();
    $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';
-   $('combinationProgressBar').style.width=((extraQuestionIndex+1)/10*100)+'%';
+   $('combinationProgressBar').style.width='100%';
    setTimeout(completeCombinationExtraStage,650);
   }else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
  });
