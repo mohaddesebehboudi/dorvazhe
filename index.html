@@ -2371,21 +2371,8 @@ function renderReview(){
  $('randomReviewInfo').textContent=unlockedCount?fa(unlockedCount)+' مرحله آماده‌ی مرور است.':'هنوز مرحله‌ای برای مرور باز نشده است.';
 }
 function getUnlockedReviewStages(){
- const groups=[
-  {order:wordStageOrder,done:data.completed,key:i=>String(i)},
-  {order:sentenceStageOrder,done:data.sentenceCompleted,key:i=>'sentence_'+i},
-  {order:combinationStageOrder,done:data.combinationCompleted,key:i=>'combination_'+i},
-  {order:knowledgeStageOrder,done:data.knowledgeCompleted,key:i=>'knowledge_'+i},
-  {order:spellingStageOrder,done:data.spellingCompleted,key:i=>'spelling_'+i}
- ];
- const result=[];
- groups.forEach(group=>{
-  for(const stageId of group.order){
-   result.push(group.key(stageId));
-   if(!group.done?.[stageId])break;
-  }
- });
- return result;
+ const mistakes=data.mistakes||(data.mistakes={});
+ return Object.keys(mistakes).filter(key=>!isIslandStageKey(key));
 }
 function startRandomReview(){
  const available=getUnlockedReviewStages();
