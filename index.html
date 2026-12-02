@@ -650,6 +650,8 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 .knowledge-alef-drag-ghost{position:fixed!important;z-index:99999!important;left:0;top:0;width:88px!important;height:88px!important;margin:0!important;pointer-events:none!important;transform:translate(-50%,-50%) scale(1.08);border-radius:50%!important;clip-path:none!important;opacity:.96;box-shadow:0 8px 28px #02081799,0 0 24px #48dfff99}
 
 .extra-combo-grid,.extra-balloon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:650px;margin:12px auto}
+.combination-options.combination-extra-options{display:block;width:100%;max-width:650px;margin:18px auto}
+.extra-combo-grid{direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch}
 .extra-picture-option{min-height:110px!important}
 .extra-balloon{min-height:112px;border-radius:48% 48% 44% 44%;background:linear-gradient(145deg,#fff1a8,#ff9ec8);border:3px solid #fff;box-shadow:0 5px 12px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px;font-size:clamp(18px,4vw,25px)}
 .extra-balloon span{font-size:36px}.extra-balloon.correct{background:linear-gradient(145deg,#a8f0ce,#53c99b);opacity:.7}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default}
@@ -1438,18 +1440,24 @@ const combinationRounds = [
 {t:"نو",items:[["نور","💡",1],["نوشابه","🥤",1],["نوشیدنی","🧃",1],["نان","🍞",0],["نارنج","🍊",0],["نَمَک","🧂",0]]}
 ];
 const combinationExtraStages=[
- {id:'picture-quiz-ba',title:'شکارچی واژه‌ها',mode:'pictureQuiz'},
- {id:'balloons-ba',title:'بادکنک‌های باهوش',mode:'balloons'}
+ {id:'picture-quiz-ba',title:'شکارچی واژه‌ها · بخش ۱ از ۱۰',mode:'pictureQuiz',questionIndex:0},
+ {id:'balloons-ba',title:'بادکنک‌های باهوش',mode:'balloons'},
+ ...Array.from({length:9},(_,i)=>({id:'picture-quiz-ba-'+(i+2),title:'شکارچی واژه‌ها · بخش '+fa(i+2)+' از ۱۰',mode:'pictureQuiz',questionIndex:i+1}))
 ];
 combinationRounds.push(...combinationExtraStages);
 
-// انتقال شماره‌های قبلی جزیره ترکیب‌ها پس از افزودن دو مرحله در جایگاه‌های ۴ و ۶.
+// انتقال شماره‌های قبلی جزیره ترکیب‌ها پس از افزودن مراحل جدید.
 if((data.combinationStageVersion||0)<2){
  const movedCompleted={},movedAwarded={};
  const moveCombinationIndex=n=>n<3?n:n===3?4:n+2;
  Object.entries(data.combinationCompleted||{}).forEach(([k,v])=>{if(v)movedCompleted[moveCombinationIndex(Number(k))]=true;});
  Object.entries(data.combinationAwarded||{}).forEach(([k,v])=>{if(v)movedAwarded[moveCombinationIndex(Number(k))]=true;});
  data.combinationCompleted=movedCompleted;data.combinationAwarded=movedAwarded;data.combinationStageVersion=2;save();
+}
+if((data.combinationStageVersion||0)<3){
+ if(data.combinationCompleted?.[21])for(let id=23;id<=31;id++)data.combinationCompleted[id]=true;
+ if(data.combinationAwarded?.[21])for(let id=23;id<=31;id++)data.combinationAwarded[id]=true;
+ data.combinationStageVersion=3;save();
 }
 
 let combinationIndex=0,combinationReviewMode=false;
@@ -1477,7 +1485,7 @@ function shuffleCombination(array){
 
 
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
-const combinationStageOrder=Array.from({length:combinationRounds.length},(_,i)=>i);
+const combinationStageOrder=[...Array.from({length:21},(_,i)=>i),21,...Array.from({length:9},(_,i)=>23+i),22];
 function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 // نمایش فهرست آزمایش‌ها
 function renderCombinationStages(){
@@ -1548,6 +1556,7 @@ const combinationBalloonWords=[
 ];
 let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
 function renderCombinationExtraStage(i){
+ $('combinationOptions').classList.add('combination-extra-options');
  const q=combinationRounds[i],displayIndex=combinationStageDisplayIndex(i);
  $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
  $('combinationStageLabel').textContent=q.title;
@@ -1555,7 +1564,7 @@ function renderCombinationExtraStage(i){
  $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی را بترکان که واژه‌شان با «با» شروع می‌شود.';
  $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
  $('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');
- extraQuestionIndex=0;extraFound=new Set();extraAnswered=false;
+ extraQuestionIndex=q.questionIndex||0;extraFound=new Set();extraAnswered=false;
  if(q.mode==='pictureQuiz')renderCombinationPictureQuestion();else renderCombinationBalloons();
 }
 function renderCombinationPictureQuestion(){
@@ -1568,7 +1577,7 @@ function renderCombinationPictureQuestion(){
   if(opt[2]){extraAnswered=true;btn.classList.add('correct');data.stats.attempts++;data.stats.correct++;data.streak++;save();
    $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';
    $('combinationProgressBar').style.width=((extraQuestionIndex+1)/10*100)+'%';
-   setTimeout(()=>{extraQuestionIndex++;if(extraQuestionIndex<10)renderCombinationPictureQuestion();else completeCombinationExtraStage();},650);
+   setTimeout(completeCombinationExtraStage,650);
   }else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
  });
 }
@@ -1592,6 +1601,7 @@ function completeCombinationExtraStage(){
 
 // اجرای مراحل وصل‌کردنی منتقل‌شده از جزیره دانایی
 function startCombinationDaaStage(stageIndex){
+ $('combinationOptions').classList.remove('combination-extra-options');
  const q=combinationRounds[stageIndex],total=q.items.filter(x=>x[2]).length,displayIndex=combinationStageDisplayIndex(stageIndex);
  let selected=0,isDragging=false,activeItem=null,currentLine=null,completing=false;
  const game=$('combinationGame'),board=document.createElement('div');
@@ -1664,7 +1674,7 @@ function startCombinationDaaStage(stageIndex){
 }
 
 function renderCombinationGame(){
-
+  $('combinationOptions').classList.remove('combination-extra-options');
   $('combinationGame').classList.remove('connect-mode');
   $('combinationGame').querySelector('.combination-target').style.display='';
   const round=combinationRounds[combinationIndex];
