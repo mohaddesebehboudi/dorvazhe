@@ -1489,6 +1489,11 @@ function shuffleCombination(array){
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
 const combinationStageOrder=[0,1,21,...Array.from({length:9},(_,i)=>23+i),22,...Array.from({length:19},(_,i)=>i+2)];
 function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
+function updateCombinationStageProgress(stageId){
+ const index=combinationStageDisplayIndex(stageId),lastIndex=combinationStageOrder.length-1;
+ const progress=lastIndex>0&&index>=0?(index/lastIndex)*100:0;
+ $('combinationProgressBar').style.width=progress+'%';
+}
 // نمایش فهرست آزمایش‌ها
 function renderCombinationStages(){
   $('combinationStageList').innerHTML=combinationStageOrder.map((stageId,displayIndex)=>{
@@ -1590,7 +1595,7 @@ function renderCombinationBalloons(){
  $('combinationOptions').innerHTML='<div class="extra-balloon-grid">'+combinationBalloonWords.map((w,i)=>'<button class="extra-balloon" data-balloon="'+i+'"><span>'+w[1]+'</span><b>'+w[0]+'</b></button>').join('')+'</div>';
  document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>{
   const idx=Number(btn.dataset.balloon),w=combinationBalloonWords[idx];if(extraFound.has(idx)||btn.disabled)return;data.stats.attempts++;
-  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';$('combinationProgressBar').style.width=(extraFound.size/5*100)+'%';setTimeout(()=>btn.remove(),180);if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
+  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';setTimeout(()=>btn.remove(),180);if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
   else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
   save();
  });
@@ -1598,7 +1603,7 @@ function renderCombinationBalloons(){
 function completeCombinationExtraStage(){
  if(combinationReviewMode)resolveReviewMistake('combination_'+combinationIndex);
  else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
- combinationSolved=true;save();rainReward();$('combinationProgressBar').style.width='100%';
+ combinationSolved=true;save();rainReward();
  $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';$('combinationNext').classList.remove('hidden');
 }
 // نمایش بازی
