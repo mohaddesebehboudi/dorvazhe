@@ -1487,7 +1487,7 @@ function shuffleCombination(array){
 
 
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
-const combinationStageOrder=[...Array.from({length:21},(_,i)=>i),21,...Array.from({length:9},(_,i)=>23+i),22];
+const combinationStageOrder=[0,1,21,...Array.from({length:9},(_,i)=>23+i),22,...Array.from({length:19},(_,i)=>i+2)];
 function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 // نمایش فهرست آزمایش‌ها
 function renderCombinationStages(){
@@ -1496,7 +1496,7 @@ function renderCombinationStages(){
     let done=!!data.combinationCompleted[stageId];
     let unlocked=displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
     return `<button class="stage ${done?'done':''}" data-combination-stage="${stageId}" ${unlocked?'':'disabled'}>
-      ${done?'🦪':unlocked?'🧪':'🔒'} ${round.title||('آزمایش '+fa(displayIndex+1))}
+      ${done?'🦪':unlocked?'🧪':'🔒'} آزمایش ${fa(displayIndex+1)}
     </button>`;
   }).join('');
 
@@ -1562,7 +1562,7 @@ function renderCombinationExtraStage(i){
  $('combinationOptions').classList.add('combination-extra-options');
  const q=combinationRounds[i],displayIndex=combinationStageDisplayIndex(i);
  $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
- $('combinationStageLabel').textContent=q.title;
+ $('combinationStageLabel').textContent='آزمایش '+fa(displayIndex+1);
  $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
  $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی که ترکیب «با» دارند را بترکان.';
   $('combinationTarget').previousElementSibling.style.display=q.mode==='balloons'?'none':'';
