@@ -1,5 +1,18 @@
-const CACHE_NAME='daryaye-parsi-pwa-v2';
-const APP_SHELL=['./','./index.html','./manifest.json'];
+const CACHE_NAME='daryaye-parsi-pwa-v3';
+const APP_SHELL=[
+ './',
+ './index.html',
+ './manifest.json',
+ './icons/app-icon.svg',
+ './map.png',
+ './audio/ab.mp3',
+ './games/knowledge/bazi-tasavir-vasl-kon.html',
+ './games/knowledge/dars-3-madrese.html',
+ './games/knowledge/mahi-giri.html',
+ './games/knowledge/majarajuyi-kalameha-jaye-khali.html',
+ './games/knowledge/pazl-kalemat-farsi.html',
+ './games/knowledge/shkar-kalameha-bosghab.html'
+];
 
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
