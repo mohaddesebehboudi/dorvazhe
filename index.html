@@ -2947,12 +2947,18 @@ function startKnowledgeAlefQuizStage(){
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
 function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeDisplayIndex+1)/knowledgeStageOrder.length)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
-function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;data.knowledgeScore=(data.knowledgeScore||0)+1;}
-function knowledgeWrong(){if(!knowledgeReviewMode)markPearlFailure('knowledge_'+knowledgeIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('knowledge_'+knowledgeIndex);save();}
+function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;if(!bonusKnowledgeReviewActive)data.knowledgeScore=(data.knowledgeScore||0)+1;}
+function knowledgeWrong(){
+ if(!bonusKnowledgeReviewActive){
+  if(!knowledgeReviewMode)markPearlFailure('knowledge_'+knowledgeIndex);
+  recordReviewMistake('knowledge_'+knowledgeIndex);
+ }
+ data.stats.attempts++;data.stats.wrong++;data.streak=0;save();
+}
 function knowledgeFinishStage(){
  if(knowledgeLocked)return;knowledgeLocked=true;clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);
- if(knowledgeReviewMode){resolveReviewMistake('knowledge_'+knowledgeIndex);}
- else{data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);}
+ if(knowledgeReviewMode&&!bonusKnowledgeReviewActive){resolveReviewMistake('knowledge_'+knowledgeIndex);}
+ else if(!bonusKnowledgeReviewActive){data.knowledgeCompleted[knowledgeIndex]=true;updateKnowledgeIslandProgress();awardStagePearl('knowledge_'+knowledgeIndex,data.knowledgeAwarded,knowledgeIndex);}
  save();rainReward();$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
  $('knowledgeNext').classList.remove('hidden');$('knowledgeRetry').classList.remove('hidden');
  $('knowledgeNext').textContent=bonusKnowledgeReviewActive?'تمرین بعدی ←':knowledgeReviewMode?'بازگشت به مرور اشتباهات':knowledgeDisplayIndex===knowledgeStageOrder.length-1?'پایان جزیره ←':'مرحله بعد ←';
