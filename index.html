@@ -2361,11 +2361,12 @@ function renderReview(){
  $('randomReviewInfo').textContent=unlockedCount?fa(unlockedCount)+' مرحله آماده‌ی مرور است.':'هنوز مرحله‌ای برای مرور باز نشده است.';
 }
 function getUnlockedReviewStages(){
- return Object.keys(data.randomReviewItems||{});
+ const available=Object.keys(data.randomReviewItems||{});
+ bonusReviewQuestions.forEach(question=>available.push('bonus_'+question.id));
+ return available;
 }
 function startRandomReview(){
  const available=getUnlockedReviewStages();
- bonusReviewQuestions.forEach(question=>available.push('bonus_'+question.id));
  if(!available.length){toast('هنوز مرحله‌ای برای مرور باز نشده است.');return;}
  randomReviewQueue=available.slice();
  for(let i=randomReviewQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[randomReviewQueue[i],randomReviewQueue[j]]=[randomReviewQueue[j],randomReviewQueue[i]];}
