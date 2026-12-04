@@ -659,7 +659,7 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 .extra-balloon span{font-size:36px}.extra-balloon.correct{background:transparent;border:0;box-shadow:none;opacity:0;transform:scale(1.45)}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default;pointer-events:none}
 @keyframes extraShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 @media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{width:min(100%,100px);height:128px}.extra-balloon span{font-size:30px}}
-</style>
+\n/* در مرور تصادفی، تمرین‌ها مستقل از شماره‌گذاری و پیشرفت جزیره‌ها نمایش داده می‌شوند. */\nbody.random-review-active #knowledgeGame .progressline,\nbody.random-review-active #combinationGame .progressline{display:none!important;}\n</style>
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2345,6 +2345,7 @@ $('mistakesReviewTab').onclick=()=>setReviewTab('mistakes');
 function renderReview(){
  setReviewTab('mistakes');
  randomReviewMode=false;
+ document.body.classList.remove('random-review-active');
  const keys=Object.keys(data.mistakes||{});
  const labels={sentence_:['جمله‌سازی',sentenceStageOrder],combination_:['ترکیب‌ها',combinationStageOrder],knowledge_:['دانایی',knowledgeStageOrder],spelling_:['املا',spellingStageOrder]};
  function label(key){
@@ -2371,10 +2372,11 @@ function startRandomReview(){
  randomReviewQueue=available.slice();
  for(let i=randomReviewQueue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[randomReviewQueue[i],randomReviewQueue[j]]=[randomReviewQueue[j],randomReviewQueue[i]];}
  randomReviewMode=true;
+ document.body.classList.add('random-review-active');
  startNextRandomReview();
 }
 function startNextRandomReview(){
- if(!randomReviewQueue.length){randomReviewMode=false;renderReview();show('review');toast('مرور تصادفی همه‌ی مرحله‌های بازشده تمام شد!');return;}
+ if(!randomReviewQueue.length){randomReviewMode=false;document.body.classList.remove('random-review-active');renderReview();show('review');toast('مرور تصادفی همه‌ی مرحله‌های بازشده تمام شد!');return;}
  const key=randomReviewQueue.shift();
  startReviewItem(key);
 }
@@ -2383,6 +2385,8 @@ function startBonusReviewQuestion(id){
  if(!q){advanceRandomReview();return;}
  bonusReviewActive=true;bonusReviewCurrentId=id;
  combinationReviewMode=true;combinationSolved=false;combinationAttempts=0;
+ $('combinationGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';
+ $('backCombinationStages').textContent='خروج از مرور';
  $('combinationStudentLabel').textContent='مرور آموخته‌ها 🔬';
  $('combinationStageLabel').textContent='تمرین تکمیلی';
  $('combinationRoundCount').textContent='مرور تصادفی';
@@ -2867,7 +2871,10 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
   if(!unlocked&&!review&&!teacherMode){toast('اول مرحله‌های قبلی را کامل کن.');return;}
   clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const isImportedKnowledgeStage=stageId>=111&&stageId<=125;const isKnowledgeImageHuntStage=stageId>=126&&stageId<=135;const isKnowledgeAlefMatchStage=stageId>=136&&stageId<=145;const isKnowledgeOddOneOutStage=stageId>=146&&stageId<=165;const isKnowledgeExternalStage=stageId>=166&&stageId<knowledgeTotalStages;const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1&&!isImportedKnowledgeStage&&!isKnowledgeImageHuntStage&&!isKnowledgeAlefMatchStage&&!isKnowledgeOddOneOutStage&&!isKnowledgeExternalStage;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
   $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
-  $('knowledgeStageLabel').textContent='مرحله '+fa(review&&knowledgeStageOrder.indexOf(stageId)===-1?stageId+1:i+1);$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
+  $('knowledgeStageLabel').textContent=randomReviewMode?'مرور تصادفی':'';
+ if(randomReviewMode){$('knowledgeGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';$('backKnowledgeStages').textContent='خروج از مرور';$('knowledgeNext').textContent='تمرین بعدی ←';}
+ else{$('knowledgeGame').querySelector('.subhead .title').textContent='🧠 جزیره دانایی';$('backKnowledgeStages').textContent='فهرست مرحله‌ها';$('knowledgeNext').textContent='مرحله بعد ←';}
+ $('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
   if(isKnowledgeExternalStage)startKnowledgeExternalStage(stageId-166);else if(isKnowledgeAlefMatchStage)startKnowledgeAlefMatchStage(stageId-136);else if(isKnowledgeOddOneOutStage)startKnowledgeOddOneOutStage(stageId-146);else if(isKnowledgeImageHuntStage)startKnowledgeImageHuntStage(stageId-126);else if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
   else if(knowledgeBaseIndex===0)startKnowledgeAlefFindStage('آ');
   else if(knowledgeBaseIndex===1)startKnowledgeAlefFindStage('ا');
