@@ -2881,7 +2881,7 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
  if(randomReviewMode){$('knowledgeGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';$('backKnowledgeStages').textContent='خروج از مرور';$('knowledgeNext').textContent='تمرین بعدی ←';}
  else{$('knowledgeGame').querySelector('.subhead .title').textContent='🧠 جزیره دانایی';$('backKnowledgeStages').textContent='فهرست مرحله‌ها';$('knowledgeNext').textContent='مرحله بعد ←';}
  $('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
-  if(isKnowledgeExternalStage)startKnowledgeExternalStage(stageId-166);else if(isKnowledgeAlefMatchStage)startKnowledgeAlefMatchStage(stageId-136);else if(isKnowledgeOddOneOutStage)startKnowledgeOddOneOutStage(stageId-146);else if(isKnowledgeImageHuntStage)startKnowledgeImageHuntStage(stageId-126);else if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(i));
+  if(isKnowledgeExternalStage)startKnowledgeExternalStage(stageId-166);else if(isKnowledgeAlefMatchStage)startKnowledgeAlefMatchStage(stageId-136);else if(isKnowledgeOddOneOutStage)startKnowledgeOddOneOutStage(stageId-146);else if(isKnowledgeImageHuntStage)startKnowledgeImageHuntStage(stageId-126);else if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(stageId));
   else if(knowledgeBaseIndex===0)startKnowledgeAlefFindStage('آ');
   else if(knowledgeBaseIndex===1)startKnowledgeAlefFindStage('ا');
   else if(knowledgeBaseIndex<32)startKnowledgeAlefSingleStage(knowledgeBaseIndex-2);
