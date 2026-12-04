@@ -692,6 +692,8 @@ body.random-review-active #combinationGame .progressline{display:none!important;
     <button type="button" id="teacherModeBtn">🔑 ورود معلم</button>
     <button type="button" id="adventureBtn">📖 دفترچه ماجراجویی</button>
     <button type="button" id="reviewBtn">🧠 مرور آموخته‌ها</button>
+    <button type="button" id="installGameBtn">📲 نصب بازی</button>
+    <button type="button" id="reloadGameBtn">🔄 بارگذاری مجدد</button>
     <button type="button" id="settingsToggleBtn" aria-expanded="false">⚙️ تنظیمات</button>
     <div id="settingsPanel" class="settings-panel" hidden>
       <div class="settings-caption">تنظیمات دریای پارسی</div>
@@ -1016,11 +1018,17 @@ function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
+let deferredInstallPrompt=null;
+const appIsInstalled=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;$('installGameBtn').textContent='✅ بازی نصب شده';$('installGameBtn').disabled=true;});
+$('installGameBtn').onclick=async()=>{closeProfileMenu();if(appIsInstalled())return toast('بازی از قبل نصب شده است.');if(deferredInstallPrompt){deferredInstallPrompt.prompt();const choice=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;if(choice.outcome==='accepted')toast('درخواست نصب بازی پذیرفته شد.');return;}toast('اگر گزینه نصب مستقیم نمایش داده نشد، از منوی مرورگر «افزودن به صفحه اصلی» یا «Install app» را انتخاب کن.');};
+$('reloadGameBtn').onclick=()=>{closeProfileMenu();location.reload();};
 $('profileInfoBtn').onclick=()=>{closeProfileMenu();openProfileInfo();};
 $('profileToggle').onclick=e=>{e.stopPropagation();const open=$('profileMenu').classList.toggle('open');$('profileToggle').setAttribute('aria-expanded',String(open))};
 document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.target.closest('#profileToggle'))closeProfileMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()});
-['adventureBtn','reviewBtn','backupBtn','restoreBtn','resetProgressBtn','deleteAccountBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
+['adventureBtn','reviewBtn','installGameBtn','reloadGameBtn','backupBtn','restoreBtn','resetProgressBtn','deleteAccountBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
 $('settingsToggleBtn').onclick=e=>{e.stopPropagation();const panel=$('settingsPanel');panel.hidden=!panel.hidden;$('settingsToggleBtn').setAttribute('aria-expanded',String(!panel.hidden));};
 $('settingsSoundToggle').onclick=toggleIslandSound;
 
@@ -3361,21 +3369,12 @@ view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;vie
 
 
 <script>
-/* موقتاً غیرفعال‌کردن Service Worker برای رفع تداخل کش با نسخهٔ فعلی بازی */
-(function(){
- if(!('serviceWorker' in navigator)) return;
- window.addEventListener('load',function(){
-   navigator.serviceWorker.getRegistrations().then(function(registrations){
-     registrations.forEach(function(registration){registration.unregister();});
-   });
-   if('caches' in window){
-     caches.keys().then(function(keys){
-       keys.filter(function(key){return key.indexOf('daryaye-parsi-pwa-')===0;})
-           .forEach(function(key){caches.delete(key);});
-     });
-   }
+/* ثبت Service Worker برای فعال‌سازی نصب و قابلیت‌های PWA */
+if('serviceWorker' in navigator){
+ window.addEventListener('load',()=>{
+  navigator.serviceWorker.register('./sw.js').catch(error=>console.warn('ثبت Service Worker انجام نشد:',error));
  });
-})();
+}
 </script>
 
 </body></html>
