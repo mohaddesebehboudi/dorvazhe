@@ -1010,17 +1010,22 @@ const fresh=()=>({
   session:null,
   maxStreak:0
 });
-      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};data.session=null;
+      let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};
+['completed','sentenceCompleted','combinationCompleted','knowledgeCompleted','knowledgeAwarded','spellingCompleted','spellingAwarded','sentenceAwarded','pearlFailed','awarded','combinationAwarded','mistakes'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]={};});
+['attempts','correct','wrong'].forEach(k=>{data.stats[k]=Math.max(0,Number(data.stats[k])||0)});
+data.pearls=Math.max(0,Number(data.pearls)||0);data.streak=Math.max(0,Number(data.streak)||0);data.maxStreak=Math.max(0,Number(data.maxStreak)||0);data.session=null;
 let randomReviewMode=false,randomReviewQueue=[];
 let bonusKnowledgeReviewActive=false;
-if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;Object.keys(data.mistakes||{}).forEach(k=>{const known=['sentence_','combination_','knowledge_','spelling_'].some(p=>k.startsWith(p));data.pearlFailed[known?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
+if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;
+const normalizedMistakes={};Object.entries(data.mistakes||{}).forEach(([rawKey,rawItem])=>{let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\\d+$/.test(key))key='word_'+key;const item=rawItem&&typeof rawItem==='object'?rawItem:{};const prior=normalizedMistakes[key]||{count:0,reviewCorrect:0,last:0};normalizedMistakes[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};data.pearlFailed[key]=true;});data.mistakes=normalizedMistakes;
+Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
 function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);try{localStorage.setItem(KEY,JSON.stringify(data))}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
-function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=(item.count||0)+1;item.last=Date.now();}
-function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=(item.reviewCorrect||0)+1;if(item.reviewCorrect>=(item.count||1)*2)delete data.mistakes[key];}
+function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=Math.max(0,Number(item.count)||0)+1;item.last=Date.now();}
+function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=Math.max(0,Number(item.reviewCorrect)||0)+1;if(item.reviewCorrect>=2)delete data.mistakes[key];}
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
@@ -1377,17 +1382,7 @@ $('checkBtn').onclick=()=>{
       data.completed[current]=true;
     }
 
-    if(reviewMode){
-      let item=data.mistakes[current];
-
-      if(item){
-        item.reviewCorrect=(item.reviewCorrect||0)+1;
-
-        if(item.reviewCorrect >= (item.count||1)*2){
-          delete data.mistakes[current];
-        }
-      }
-    }
+    if(reviewMode)resolveReviewMistake('word_'+current);
 
     data.session=null;
     save();
@@ -1412,7 +1407,7 @@ rainReward();
   data.stats.wrong++;
   data.streak=0;
 
-  if(reviewMode||attempts===1)recordReviewMistake(String(current));
+  if(reviewMode||attempts===1)recordReviewMistake('word_'+current);
 
   save();
 
@@ -1428,8 +1423,8 @@ $('nextBtn').onclick = () => {
 
   if (reviewMode) {
 
-    let keys = Object.keys(data.mistakes);
-    let currentKey = String(current);
+    let keys = Object.keys(data.mistakes||{});
+    let currentKey = 'word_'+current;
 
     let options = keys.filter(key => key !== currentKey);
 
@@ -3282,24 +3277,69 @@ function renderAchievements(){
  $('adventureContent').hidden=true;$('achievementsContent').hidden=false;$('reportTab').classList.remove('primary');$('achievementsTab').classList.add('primary');
 }
 $('reportTab').onclick=renderAdventure;$('achievementsTab').onclick=renderAchievements;
-      $('backupBtn').onclick=()=>{let blob=new Blob([JSON.stringify({app:'DaryayeParsi',schema:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daryaye-parsi-backup.json';a.click();URL.revokeObjectURL(a.href);toast('فایل پشتیبان آماده شد.')};
-$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let incoming=JSON.parse(await f.text());let d=incoming.data||incoming;if(!d||typeof d!=='object'||!d.stats)throw Error();modal(`<h2>بازیابی اطلاعات</h2><p>اطلاعات پشتیبان با اطلاعات فعلی ادغام می‌شوند؛ اطلاعات فعلی پاک نخواهد شد.</p><p class="notice">در صورت وجود مرحله‌های مشترک، تکمیل‌شده‌ها و پاداش‌های قبلی حفظ می‌شوند و تعداد مرواریدها کمتر نخواهد شد.</p><button class="action primary" id="mergeBackup">ادغام و بازیابی</button> <button class="action" id="cancelRestore">انصراف</button>`);$('cancelRestore').onclick=closeModal;$('mergeBackup').onclick=()=>{data.name=data.name||d.name||'';data.avatar=data.avatar||d.avatar||'';data.pearls=Math.max(data.pearls||0,d.pearls||0);data.completed={...(d.completed||{}),...(data.completed||{})};data.sentenceCompleted={...(d.sentenceCompleted||{}),...(data.sentenceCompleted||{})};data.combinationCompleted={
-  ...(d.combinationCompleted||{}),
-  ...(data.combinationCompleted||{})
+      function mergeBooleanMap(current,backup){
+ const merged={...(backup&&typeof backup==='object'&&!Array.isArray(backup)?backup:{}),...(current&&typeof current==='object'&&!Array.isArray(current)?current:{})};
+ Object.keys(merged).forEach(k=>{merged[k]=!!(current?.[k]||backup?.[k]);});
+ return merged;
+}
+function mergeMistakeMaps(current,backup){
+ const merged={};
+ for(const [key,value] of Object.entries(backup||{}).concat(Object.entries(current||{}))){
+  const item=value&&typeof value==='object'?value:{};
+  const prior=merged[key]||{count:0,reviewCorrect:0,last:0};
+  merged[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};
+ }
+ return merged;
+}
+function isValidBackup(payload){
+ if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
+ if(payload.app&&payload.app!=='DaryayeParsi')return false;
+ if(payload.schema!==undefined&&![1,2].includes(Number(payload.schema)))return false;
+ const d=payload.data||payload;
+ return !!(d&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
+}
+$('backupBtn').onclick=()=>{
+ try{
+  const payload={app:'DaryayeParsi',schema:2,exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='daryaye-parsi-backup.json';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  toast('فایل پشتیبان آماده شد.');
+ }catch(error){console.error('Backup export failed:',error);toast('ساخت فایل پشتیبان انجام نشد. فضای ذخیره‌سازی را بررسی کن.');}
 };
-
-data.combinationAwarded={
-  ...(d.combinationAwarded||{}),
-  ...(data.combinationAwarded||{})
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw new Error('backup-too-large');
+  const incoming=JSON.parse(await file.text());
+  if(!isValidBackup(incoming))throw new Error('invalid-backup');
+  const d=incoming.data||incoming;
+  modal(`<h2>بازیابی اطلاعات</h2><p>اطلاعات پشتیبان با اطلاعات فعلی ادغام می‌شوند؛ پیشرفت فعلی پاک نخواهد شد.</p><p class="notice">در صورت وجود اطلاعات مشترک، پیشرفت و امتیازهای بزرگ‌تر حفظ می‌شوند و خطاهای مرور از بین نمی‌روند.</p><button class="action primary" id="mergeBackup">ادغام و بازیابی</button> <button class="action" id="cancelRestore">انصراف</button>`);
+  $('cancelRestore').onclick=closeModal;
+  $('mergeBackup').onclick=()=>{
+   data.name=data.name||String(d.name||'');data.avatar=data.avatar||String(d.avatar||'');
+   data.pearls=Math.max(Number(data.pearls)||0,Number(d.pearls)||0);
+   ['completed','sentenceCompleted','combinationCompleted','knowledgeCompleted','knowledgeAwarded','spellingCompleted','spellingAwarded','sentenceAwarded','pearlFailed','awarded','combinationAwarded'].forEach(k=>{data[k]=mergeBooleanMap(data[k],d[k]);});
+   data.mistakes=mergeMistakeMaps(data.mistakes,d.mistakes);
+   Object.keys(data.mistakes).forEach(k=>{data.pearlFailed[k]=true;});
+   ['knowledgeScore','combinationScore'].forEach(k=>{data[k]=Math.max(Number(data[k])||0,Number(d[k])||0);});
+   data.stats={attempts:Math.max(Number(data.stats.attempts)||0,Number(d.stats?.attempts)||0),correct:Math.max(Number(data.stats.correct)||0,Number(d.stats?.correct)||0),wrong:Math.max(Number(data.stats.wrong)||0,Number(d.stats?.wrong)||0)};
+   data.streak=Math.max(Number(data.streak)||0,Number(d.streak)||0);
+   data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(d.maxStreak)||0,Number(d.streak)||0);
+   if(d.bonusReviewStats&&typeof d.bonusReviewStats==='object'){
+    data.bonusReviewStats={...(data.bonusReviewStats||{})};
+    Object.entries(d.bonusReviewStats).forEach(([key,value])=>{
+     const a=data.bonusReviewStats[key]||{},b=value&&typeof value==='object'?value:{};
+     data.bonusReviewStats[key]={attempts:Math.max(Number(a.attempts)||0,Number(b.attempts)||0),correct:Math.max(Number(a.correct)||0,Number(b.correct)||0),wrong:Math.max(Number(a.wrong)||0,Number(b.wrong)||0)};
+    });
+   }
+   save();closeModal();toast('اطلاعات پشتیبان با موفقیت ادغام شد.');
+  };
+ }catch(error){console.warn('Backup restore rejected:',error);toast('فایل پشتیبان معتبر نیست یا حجم آن بیش از حد مجاز است.');}
+ e.target.value='';
 };
-data.knowledgeCompleted={...(d.knowledgeCompleted||{}),...(data.knowledgeCompleted||{})};
-data.knowledgeAwarded={...(d.knowledgeAwarded||{}),...(data.knowledgeAwarded||{})};data.spellingCompleted={...(d.spellingCompleted||{}),...(data.spellingCompleted||{})};data.spellingAwarded={...(d.spellingAwarded||{}),...(data.spellingAwarded||{})};data.sentenceAwarded={...(d.sentenceAwarded||{}),...(data.sentenceAwarded||{})};data.pearlFailed={...(d.pearlFailed||{}),...(data.pearlFailed||{})};
-data.knowledgeScore=Math.max(data.knowledgeScore||0,d.knowledgeScore||0);
-
-data.combinationScore=Math.max(
-  data.combinationScore||0,
-  d.combinationScore||0
-);data.awarded={...(d.awarded||{}),...(data.awarded||{})};data.mistakes={...(d.mistakes||{}),...(data.mistakes||{})};Object.keys(data.mistakes||{}).forEach(k=>{const known=['sentence_','combination_','knowledge_','spelling_','word_'].some(prefix=>k.startsWith(prefix));data.pearlFailed[known?k:'word_'+k]=true;});Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});data.stats={attempts:Math.max(data.stats.attempts||0,d.stats.attempts||0),correct:Math.max(data.stats.correct||0,d.stats.correct||0),wrong:Math.max(data.stats.wrong||0,d.stats.wrong||0)};data.streak=Math.max(data.streak||0,d.streak||0);data.maxStreak=Math.max(data.maxStreak||0,d.maxStreak||0,d.streak||0);save();closeModal();toast('اطلاعات پشتیبان با اطلاعات فعلی ادغام شد.');};}catch{toast('این فایل پشتیبان معتبر نیست.')}e.target.value=''};
 // پس از بارگذاری مجدد، بازی از نقشه اصلی شروع می‌شود؛ پیشرفت مرحله در حافظه حفظ می‌شود.
 updateHeader();
 // Pan and pinch zoom on the map; wheel zoom is supported on desktop. No +/- controls.
