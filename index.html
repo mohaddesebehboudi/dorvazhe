@@ -1550,6 +1550,8 @@ function renderCombinationStages(){
 
 // شروع آزمایش
 function startCombinationStage(i,review=false){
+  $('combinationGame').querySelector('.subhead .title').textContent='🔬 آزمایشگاه ترکیب‌ها';
+  $('backCombinationStages').textContent='فهرست مرحله‌ها';
   const displayIndex=combinationStageDisplayIndex(i);
   let unlocked=displayIndex===0||(displayIndex>0&&combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]));
 
