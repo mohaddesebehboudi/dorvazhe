@@ -615,6 +615,9 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 .profile-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border-radius:12px;background:transparent;color:#174b65;font-weight:800;font-size:15px}
 .profile-menu button:hover,.profile-menu button:focus-visible{background:#e8f8f6}
 .profile-menu button.danger{color:#b34c43;border-top:1px solid #f1dfd9;margin-top:5px;padding-top:13px}
+.home-quick-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;width:min(100%,620px);margin:14px auto 4px;padding:0 12px}
+.home-quick-actions .action{min-width:160px}
+@media(max-width:420px){.home-quick-actions{gap:8px}.home-quick-actions .action{flex:1;min-width:135px}}
 .settings-panel{margin:5px 3px 2px;padding:7px;background:#eef9f7;border:1px solid #d5eeea;border-radius:14px}
 .settings-panel[hidden]{display:none}
 .settings-caption{padding:5px 10px 7px;color:#648797;font-size:12px;font-weight:900}
@@ -692,8 +695,6 @@ body.random-review-active #combinationGame .progressline{display:none!important;
     <button type="button" id="teacherModeBtn">🔑 ورود معلم</button>
     <button type="button" id="adventureBtn">📖 دفترچه ماجراجویی</button>
     <button type="button" id="reviewBtn">🧠 مرور آموخته‌ها</button>
-    <button type="button" id="installGameBtn">📲 نصب بازی</button>
-    <button type="button" id="reloadGameBtn">🔄 بارگذاری مجدد</button>
     <button type="button" id="settingsToggleBtn" aria-expanded="false">⚙️ تنظیمات</button>
     <div id="settingsPanel" class="settings-panel" hidden>
       <div class="settings-caption">تنظیمات دریای پارسی</div>
@@ -714,7 +715,12 @@ body.random-review-active #combinationGame .progressline{display:none!important;
 
 <button class="island bl" data-island="sentences" aria-label="جزیره جمله‌سازی"><span>🏡</span></button>
 
-<button class="island tl" data-island="soon" aria-label="جزیره املا"><span>🏰</span></button></div></div><input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></section>
+<button class="island tl" data-island="soon" aria-label="جزیره املا"><span>🏰</span></button></div></div>
+<div class="home-quick-actions" aria-label="امکانات صفحه اصلی">
+  <button type="button" class="action primary" id="installGameBtn">📲 نصب بازی</button>
+  <button type="button" class="action" id="reloadGameBtn">🔄 بارگذاری مجدد</button>
+</div>
+<input id="restoreFile" type="file" accept="application/json,.json" class="hidden"></section>
 <section id="stages" class="screen"><div class="subhead"><div><div class="title">🧩 جزیره واژه‌سازی</div></div><button class="action" data-home>نقشه اصلی</button></div><div class="card"><div class="world-banner factory-banner"><div><div class="world-banner-title">⚙️ کارخانه‌ی جادویی واژه‌ها</div><p>حروف در لوله‌های نورانی منتظرند تا کنار هم واژه بسازند.</p></div><div class="world-banner-icon">🏭</div></div><div class="stage-list" id="stageList"></div></div></section>
 <section id="game" class="screen"><div class="subhead"><div class="title">🧩 واژه‌سازی</div><button class="action" data-stages>فهرست مرحله‌ها</button></div><div class="card game-card"><div class="world-banner factory-banner"><div><div class="world-banner-title">✨ کارگاه ساخت واژه</div><p>حروف را پیدا کن و در جای درست قرار بده.</p></div><div class="world-banner-icon">🪄</div></div><div class="subhead"><b id="stageLabel">مرحله ۱ </b><span>🦪 <b id="gamePearls">۰</b></span></div><div class="progressline"><i id="progressBar" style="width:0%"></i></div><p class="prompt">حروف را به ترتیب درست بچین تا کلمه ساخته شود.</p><div class="target" id="target"></div><div class="tiles" id="tiles"></div><div class="feedback" id="feedback" aria-live="polite"></div><div class="game-actions"><button class="action" id="undoBtn">↩️ یکی برگرد</button><button class="action" id="clearBtn">پاک کردن</button><button class="action primary" id="checkBtn">بررسی پاسخ</button></div><div class="game-actions hidden" id="successActions"><button class="action primary" id="nextBtn">مرحله بعد ←</button><button class="action" id="backStages">فهرست مرحله‌ها</button></div></div></section>
 <section id="sentenceStages" class="screen">
@@ -1028,7 +1034,7 @@ $('profileInfoBtn').onclick=()=>{closeProfileMenu();openProfileInfo();};
 $('profileToggle').onclick=e=>{e.stopPropagation();const open=$('profileMenu').classList.toggle('open');$('profileToggle').setAttribute('aria-expanded',String(open))};
 document.addEventListener('click',e=>{if(!e.target.closest('#profileMenu')&&!e.target.closest('#profileToggle'))closeProfileMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeProfileMenu()});
-['adventureBtn','reviewBtn','installGameBtn','reloadGameBtn','backupBtn','restoreBtn','resetProgressBtn','deleteAccountBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
+['adventureBtn','reviewBtn','backupBtn','restoreBtn','resetProgressBtn','deleteAccountBtn'].forEach(id=>$(id).addEventListener('click',closeProfileMenu));
 $('settingsToggleBtn').onclick=e=>{e.stopPropagation();const panel=$('settingsPanel');panel.hidden=!panel.hidden;$('settingsToggleBtn').setAttribute('aria-expanded',String(!panel.hidden));};
 $('settingsSoundToggle').onclick=toggleIslandSound;
 
