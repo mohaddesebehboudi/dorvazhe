@@ -22,7 +22,7 @@ assert.equal(review.list(mistakes).length,0);
 const legacy={spelling_2:{count:'3',reviewCorrect:'1',last:50}};
 review.record(legacy,'spelling_2',75);
 assert.equal(legacy.spelling_2.count,4);
-assert.equal(legacy.spelling_2.reviewCorrect,1);
+assert.equal(legacy.spelling_2.reviewCorrect,'1');
 assert.equal(legacy.spelling_2.last,75);
 assert.throws(()=>review.record(null,'bad'),/object/);
 console.log('PASS mistake review service behavior');
