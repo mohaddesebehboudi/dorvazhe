@@ -412,7 +412,7 @@ function renderGame(){
         put(id,slot);
     });
                 }
-function pick(id){if(success||placed.includes(id))return;let pos=placed.findIndex(v=>v===undefined);if(pos<0)pos=placed.length;put(id,pos)}
+function pick(id){if(success)return;const next=wordBuilding.pickTile(tiles,placed,id);if(next===placed)return;playIslandEffect('tap');placed=next;renderGame();}
 function put(id,pos){if(success)return;const next=wordBuilding.placeTile(tiles,placed,id,pos);if(next===placed)return;playIslandEffect('tap');placed=next;renderGame();}
 function wordNow(){return wordBuilding.buildWord(tiles,placed,current)}
 function normalizeWord(s){return wordBuilding.normalizeWord(s)}
