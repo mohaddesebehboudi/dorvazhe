@@ -35,6 +35,7 @@
       $('combinationStudentLabel').textContent = 'دانشمند ' + (state.data.name || 'کوچولو') + ' 🔬';
       $('combinationStageLabel').textContent = 'آزمایش ' + config.formatNumber(state.displayIndex + 1);
       $('combinationRoundCount').textContent = config.formatNumber(state.displayIndex + 1) + ' از ' + config.formatNumber(state.stageCount);
+      if (config.onProgress) config.onProgress(stageIndex);
       $('combinationTarget').textContent = question.t;
       game.querySelector('.combination-target').style.display = 'none';
       $('combinationFeedback').textContent = 'هر کلمه‌ای را که ترکیبِ وسط را دارد، به آن وصل کن.';
