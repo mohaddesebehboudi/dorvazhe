@@ -6,9 +6,9 @@ const context={module:{exports:{}}};
 vm.runInNewContext(readFileSync('js/islands/sentence-building.js','utf8'),context);
 const api=context.module.exports;
 
-assert.equal(api.sentences.length,46);
+assert.equal(api.sentences.length,47);
 assert.equal(api.getParts(0).join('|'),'بابا|آب|داد|.');
-assert.deepEqual(Array.from(api.createStageOrder()),Array.from({length:46},(_,i)=>i));
+assert.deepEqual(Array.from(api.createStageOrder()),Array.from({length:api.sentences.length},(_,i)=>i));
 assert.equal(api.getDisplayIndex(7,api.createStageOrder()),7);
 assert.equal(api.isCorrectAnswer(7,'او با سام بود .'),true);
 assert.equal(api.isCorrectAnswer(7,'سام با او بود .'),true);
