@@ -893,104 +893,13 @@ $('backCombinationStages').onclick=()=>{if(randomReviewMode){randomReviewMode=fa
 // Sentence Building Island
 // ===============================
 
-const sentences = [
-'بابا آب داد .',
-'بابا آمَد .',
-'بابا بادام داد .',
-'داماد با ما آمَد .',
-'بابا با اَسب آمَد .',
-'سَبا آدامس داد .',
-'سَما با سَبَد آمَد .',
-'او با سام بود .',
-'دود بَدبو بود .',
-'آب مَسموم بود .',
-'بابا تاب بَست .',
-'دوستَم با سوت آمَد .',
-'او با اَسَد دوست اَست .',
-'او با ما دَست داد .',
-'اَبر آمَد .',
-'مادَر آرام آمَد .',
-'سارا بَرادَر دارَد .',
-'مادَر با سارا آمَد .',
-'رود آب دارَد .',
-'سارا توت دارَد .',
-'اَسب رام بود .',
-'داراب روستا اَست .',
-'روستا آباد اَست .',
-'مار سَم دارَد .',
-'راسو بَدبو اَست .',
-'سارا دَر رودسَر اَست .',
-'رودبار دور اَست .',
-'اَرَس رود اَست .',
-'مَن اَنار دارَم .',
-'اَبر دَر آسمان اَست .',
-'آدَم دَندان دارَد .',
-'مَن اَنار دَر دَست دارَم .',
-'باران نَم‌نَم آمَد .',
-'مَن دَرس دارَم .',
-'مادَر دَر دَست نان دارَد .',
-'آن مَرد نان دارَد .',
-'دَر سَبَد اَنار اَست .',
-'مادَرَم تا اَبَد دوستَت دارَم .',
-'ایران آباد باد .',
-'ما ایران را دوست داریم .',
-'مینو سیب دَر دَست دارَد .',
-'آتوسا بیمار بود .',
-'میترا بَستَنی دوست دارَد .',
-'ایمان تَمرین دارَد .',
-'مامان سیما را بوسید .',
-'آسمان آبی اَست .',
-'بی‌بی روسَری دارَد .'
-];
-
-// پاسخ‌های جایگزینِ درست برای جمله‌هایی که بیش از یک ترتیب طبیعی دارند
-const acceptedSentenceAnswers = {
-  7: ['سام با او بود .'],
-  12: ['اَسَد با او دوست اَست .'],
-  17: ['سارا با مادَر آمَد .'],
-  29: ['دَر آسمان اَبر اَست .'],
-  31: ['مَن دَر دَست اَنار دارَم .'],
-  34: ['مادَر نان دَر دَست دارَد .'],
-  36: ['اَنار دَر سَبَد اَست .'],
-  40: ['مینو دَر دَست سیب دارَد .'],
-  44: ['سیما مامان را بوسید .']
-};
-
-let sentenceIndex = 0;
-let sentenceTokens = [];
-let sentencePlaced = [];
-let sentenceDone = false;
-let sentenceReviewMode = false;
-let sentenceAttempts = 0;
-
-
-// جدا کردن کلمه‌ها و نقطه
-function sentenceParts(i) {
-  return sentences[i].trim().split(/\s+/);
-}
-
-
-// مخلوط کردن تصادفی کلمه‌ها
-function shuffleSentence(array) {
-  let result = [...array];
-
-  for (let i = result.length - 1; i > 0; i--) {
-    let j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-
-  // اگر تصادفاً ترتیب اولیه باقی ماند، جابه‌جایی انجام بده
-  if (result.every((v, i) => v.v === array[i].v) && result.length > 1) {
-    [result[0], result[1]] = [result[1], result[0]];
-  }
-
-  return result;
-}
-
+const sentenceBuilding = window.DaryaSentenceBuilding;
+const sentences = sentenceBuilding.sentences;
+const acceptedSentenceAnswers = sentenceBuilding.acceptedSentenceAnswers;
 
 // شناسهٔ جمله از جایگاه نمایشش مستقل است؛ داده‌ها را به انتهای آرایه اضافه کن و ترتیب را اینجا بچین.
-const sentenceStageOrder=Array.from({length:sentences.length},(_,i)=>i);
-function sentenceStageDisplayIndex(stageId){return sentenceStageOrder.indexOf(stageId);}
+const sentenceStageOrder=sentenceBuilding.createStageOrder();
+function sentenceStageDisplayIndex(stageId){return sentenceBuilding.getDisplayIndex(stageId,sentenceStageOrder);}
 // نمایش فهرست جمله‌ها
 function renderSentenceStages(){
     $('sentenceStageList').innerHTML = sentenceStageOrder.map((stageId,displayIndex)=>{
@@ -1025,7 +934,7 @@ function startSentence(i,review=false){
     v:v
   }));
 
-  sentenceTokens=shuffleSentence(parts);
+  sentenceTokens=sentenceBuilding.shuffleTokens(parts);
 
   renderSentenceGame();
   show('sentenceGame');
@@ -1196,7 +1105,7 @@ $('sentenceCheck').onclick=()=>{
 
 data.stats.attempts++;
 
-if([sentences[sentenceIndex],...(acceptedSentenceAnswers[sentenceIndex]||[])].includes(answer)){
+if(sentenceBuilding.isCorrectAnswer(sentenceIndex,answer)){
 
     let earnedPearl=false;
     playIslandEffect('success');
