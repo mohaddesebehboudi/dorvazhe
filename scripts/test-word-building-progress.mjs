@@ -67,10 +67,10 @@ submit({
 assert.equal(reviewMistakes,0,'only first non-review failure is recorded');
 
 data=makeData();
+data.completed[1]=true;
 result=submit({
   data,stageId:0,correct:true,reviewMode:false,attempts:0,stageCount:2,
   callbacks:{awardPearl:()=>false}
 });
-data.completed[1]=true;
 assert.equal(result.islandComplete,true);
 console.log('Word-building progress workflow tests passed.');
