@@ -86,7 +86,7 @@ const combinationBalloonWords=[
 ];
 
     const api = Object.freeze({
-      rounds,
+      rounds: combinationRounds,
       stageOrder: combinationStageOrder,
       getDisplayIndex: combinationStageDisplayIndex,
       shuffle: shuffleCombination,
