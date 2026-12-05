@@ -70,7 +70,39 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 canvas{position:fixed;inset:0;pointer-events:none;z-index:70}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<style id="remove-original-branding">.designer-info,.designer-bar,.designer-name,.designer-id,.social-links,.social-link,.social-btn-eitaa,.social-btn-telegram,.chan,.player{display:none!important}.clay-card>.flex.items-center.gap-2{display:none!important}</style></head>
+<style id="remove-original-branding">.designer-info,.designer-bar,.designer-name,.designer-id,.social-links,.social-link,.social-btn-eitaa,.social-btn-telegram,.chan,.player{display:none!important}.clay-card>.flex.items-center.gap-2{display:none!important}</style><style id="knowledge-unified-skin-v1">
+/* یکپارچه‌سازی بصری مراحل مستقل جزیره دانایی با تم کیهانی بازی */
+:root{color-scheme:dark;--k-bg:#080f2b;--k-panel:#172653;--k-panel2:#101d49;--k-line:#8bdcff88;--k-ink:#eaf7ff;--k-muted:#b9d9f5;--k-accent:#70d5ff;--k-good:#75e8cb}
+html,body{background:radial-gradient(ellipse at 18% 18%,#263d78 0,transparent 36%),radial-gradient(ellipse at 82% 72%,#24376c 0,transparent 38%),linear-gradient(145deg,#070d27 0%,#101a42 48%,#080f2b 100%)!important;color:var(--k-ink)!important}
+body{background-attachment:fixed!important}
+body::before,body::after{background-color:transparent}
+.app,.container,.shell,#game,.game-container{color:var(--k-ink)}
+header,.topbar,.game-head{color:var(--k-ink)!important}
+.title,.welcome-title,.game-head,.column-title{color:#eaf7ff!important;background:linear-gradient(135deg,#263d78,#172653)!important;border:1px solid var(--k-line)!important;box-shadow:0 5px 0 #080f2b,0 0 18px #46bfff25!important;text-shadow:0 0 14px #65caff55}
+.card,.clay-card,.panel,.scene,.cell,.tray,.game-board,.game-card,.instruction,.column,.game-section{
+ color:var(--k-ink)!important;background:linear-gradient(145deg,#172653eF,#0d1738f2)!important;border:1px solid var(--k-line)!important;border-radius:20px!important;box-shadow:0 12px 30px #02071966,inset 0 1px #ffffff18!important
+}
+.word,.final-text,.question,.prompt,.instruction,.subtitle,.description,.feedback,.count,.label{color:var(--k-ink)!important}
+.muted,.hint,.subtext,.help-text{color:var(--k-muted)!important}
+button,.jelly-btn,.clay-pill,.action,.social-link{
+ color:#f2fbff!important;background:linear-gradient(145deg,#31558f,#172c5d)!important;border:1px solid #b5eaff!important;border-radius:15px!important;box-shadow:inset 0 1px #ffffff35,0 5px 0 #09142f,0 0 16px #51caff20!important;text-shadow:0 1px 3px #06112c
+}
+button:disabled{opacity:.72!important}
+button.correct,.correct,button.done,.done{background:linear-gradient(145deg,#176c68,#164e61)!important;border-color:#75e8cb!important}
+button.wrong,.wrong{background:linear-gradient(145deg,#71334d,#63334e)!important;border-color:#ff8da0!important}
+input,textarea,select{color:#eaf7ff!important;background:#101d49!important;border:1px solid #8bdcff88!important;border-radius:12px!important}
+.progress,.bar,.progress-bar{background:#ffffff1c!important;border-color:#8bdcff55!important}
+.progress i,.bar i,.progress-bar i{background:linear-gradient(90deg,#55e4d0,#62cfff,#b7a5ff)!important;box-shadow:0 0 12px #63dfff88}
+.designer-info,.designer-bar,.designer-name,.designer-id,.social-links,.social-link,.social-btn,.social-btn-eitaa,.social-btn-telegram,.designer-credit,[class*="author"],[id*="author"]{display:none!important}
+#game{background:radial-gradient(ellipse at 50% 10%,#263d78 0,transparent 45%),linear-gradient(160deg,#101d49,#172d5c 65%,#102d48)!important}
+#gameCanvas{border-radius:16px}
+.scene .lesson{color:#9eeaff!important}
+.cell.done{border-color:#75e8cb!important;background:linear-gradient(145deg,#176c68,#164e61)!important}
+.teacher{display:none!important}
+.dec{display:none!important}
+@media(max-width:600px){.card,.clay-card,.panel,.scene,.cell,.tray,.game-board{border-radius:16px!important}}
+</style>
+</head>
 <body>
 <div class="app">
   <header>
