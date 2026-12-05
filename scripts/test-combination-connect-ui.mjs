@@ -56,7 +56,7 @@ class MockResizeObserver {
   observe(element){resizeObserved=element;}
   disconnect(){resizeDisconnected++;}
 }
-const context={module:{exports:{}},document,ResizeObserver:MockResizeObserver,Math};
+const context={module:{exports:{}},document,ResizeObserver:MockResizeObserver,Math,setTimeout:()=>0};
 vm.runInNewContext(readFileSync('js/islands/combination-connect-ui.js','utf8'),context);
 const {create}=context.module.exports;
 const state={
