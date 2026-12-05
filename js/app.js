@@ -64,6 +64,7 @@ const stages = [
 ];
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 // سامانه صوتی جزیره‌ها با Web Audio؛ صدای بازی تشخیص صدا در فایل جداگانه دست‌نخورده می‌ماند.
+let currentSoundIsland=null;
 let islandSoundEnabled=localStorage.getItem('daryayeParsiSound')!=='off',knowledgeSoundStageActive=false;
 const islandSoundThemes={active:{entry:[523.25,659.25,783.99],notes:[523.25,659.25,783.99,659.25],wave:'triangle',texture:'gear'},sentences:{entry:[392,493.88,587.33],notes:[392,440,493.88,587.33],wave:'sine',texture:'bird'},combinations:{entry:[440,554.37,659.25,830.61],notes:[440,554.37,659.25,554.37],wave:'sine',texture:'bubble'},knowledge:{entry:[349.23,440,523.25,659.25],notes:[349.23,440,523.25,587.33],wave:'sine',texture:'cosmic'},soon:{entry:[293.66,392,493.88],notes:[293.66,392,440,392],wave:'sine',texture:'page'}};
 function playIslandTexture(texture,delay=0){window.DaryaIslandAudio.texture(texture,delay,islandSoundEnabled);}
