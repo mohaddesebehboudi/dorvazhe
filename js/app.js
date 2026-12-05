@@ -150,8 +150,8 @@ function save(){try{window.DaryaStorage.save(data)}catch{toast('فضای ذخی�
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
-function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=Math.max(0,Number(item.count)||0)+1;item.last=Date.now();}
-function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=Math.max(0,Number(item.reviewCorrect)||0)+1;if(item.reviewCorrect>=2)delete data.mistakes[key];}
+function recordReviewMistake(key){window.DaryaMistakeReview.record(data.mistakes,key);}
+function resolveReviewMistake(key){window.DaryaMistakeReview.resolve(data.mistakes,key);}
 function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
