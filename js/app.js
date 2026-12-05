@@ -286,16 +286,10 @@ $('spellingRepeat').onclick=speakSpellingWord;
 const wordStageOrder=wordBuilding.createStageOrder();
 function wordStageDisplayIndex(stageId){return wordBuilding.getDisplayIndex(stageId,wordStageOrder);}
 function renderStages(){
-    $('stageList').innerHTML = wordStageOrder.map((stageId,displayIndex)=>{
-        let done = !!data.completed[stageId];
-        let unlocked = teacherMode || displayIndex === 0 || wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
-        return `<button class="stage ${done?'done':''}" data-stage="${stageId}" ${unlocked?'':'disabled'}>
-            ${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(displayIndex+1)}
-        </button>`;
-    }).join('');
-
-    document.querySelectorAll('[data-stage]:not(:disabled)').forEach(b=>{
-        b.onclick=()=>startStage(+b.dataset.stage);
+    wordBuildingView.renderStages({
+        stageOrder: wordStageOrder,
+        completed: data.completed,
+        teacherMode
     });
 }
 function shuffle(a){
@@ -323,6 +317,17 @@ let hinted = false;
 let success = false;
 let placed = [];
 let tiles = [];
+const wordBuildingView = window.DaryaWordBuildingUI.create({
+    getState: () => ({current, answerUnits, placed, tiles, success}),
+    onStart: id => startStage(id),
+    onPick: id => pick(id),
+    onPut: (id, position) => put(id, position),
+    onUndo: () => { if(!success){ placed=wordBuilding.undoPlacement(placed); renderGame(); } },
+    onClear: () => { if(!success){ placed=[]; renderGame(); } },
+    formatNumber: fa,
+    escapeHtml: esc
+});
+wordBuildingView.bindControls();
 function targetAnswer(){return wordBuilding.getTargetAnswer(current)}
 function unitsFor(i,word){return wordBuilding.getUnits(i)}
 function tileValue(id){return wordBuilding.getTileValue(tiles,id)}
@@ -336,88 +341,14 @@ function startStage(i,review=false){
     }
 
     current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=wordBuilding.createTiles(i);data.session=null;save();renderGame();show('game')}
-function renderGame(){
-    const displayIndex=wordStageDisplayIndex(current);
-    $('stageLabel').textContent=`مرحله ${fa(displayIndex+1)}`;
-    $('progressBar').style.width=(stages.length?((displayIndex+1)/stages.length*100):0)+'%';
+function renderGame(){wordBuildingView.renderGame();}
 
-    $('target').innerHTML=Array.from({length:answerUnits.length},(_,i)=>
-        `<button class="slot ${placed[i]!==undefined?'filled':''}" data-slot="${i}" style="${current===34&&i===1?'margin-inline-end:18px':''}">${placed[i]!==undefined?esc(tileValue(placed[i])):' '}</button>`
-    ).join('');
-
-    $('tiles').innerHTML=tiles.map(t=>
-        `<button class="tile ${placed.includes(t.id)?'used':''}" draggable="true" data-tile="${t.id}">${esc(t.v)}</button>`
-    ).join('');
-
-    $('feedback').textContent='';
-    $('feedback').className='feedback';
-    $('successActions').classList.toggle('hidden',!success);
-
-
-    document.querySelectorAll('[data-tile]').forEach(el=>{
-        let moved=false,origin=null;
-
-        el.addEventListener('pointerdown',e=>{
-            moved=false;
-            origin={x:e.clientX,y:e.clientY};
-            el.setPointerCapture(e.pointerId);
-        });
-
-        el.addEventListener('pointermove',e=>{
-            if(!origin||success)return;
-            if(Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>9)moved=true;
-        });
-
-        el.addEventListener('pointerup',e=>{
-            if(!origin)return;
-            if(moved){
-                let hit=document.elementFromPoint(e.clientX,e.clientY);
-                let slot=hit&&hit.closest('[data-slot]');
-                if(slot)put(+el.dataset.tile,+slot.dataset.slot);
-                else if($('target').contains(hit)){
-                    let p=placed.findIndex(v=>v===undefined);
-                    put(+el.dataset.tile,p<0?placed.length:p);
-                }
-            }
-            origin=null;
-        });
-
-        el.addEventListener('click',()=>{
-            if(!moved)pick(+el.dataset.tile);
-            moved=false;
-        });
-
-        el.addEventListener('dragstart',e=>{
-            e.dataTransfer.setData('text/plain',el.dataset.tile);
-            el.classList.add('dragging');
-        });
-
-        el.addEventListener('dragend',()=>el.classList.remove('dragging'));
-    });
-
-    document.querySelectorAll('[data-slot]').forEach(el=>{
-        el.addEventListener('dragover',e=>e.preventDefault());
-        el.addEventListener('drop',e=>{
-            e.preventDefault();
-            put(+e.dataTransfer.getData('text/plain'),+el.dataset.slot);
-        });
-    });
-
-    $('target').addEventListener('dragover',e=>e.preventDefault());
-    $('target').addEventListener('drop',e=>{
-        e.preventDefault();
-        let id=+e.dataTransfer.getData('text/plain');
-        let slot=placed.findIndex(x=>x===undefined);
-        if(slot<0)slot=placed.length;
-        put(id,slot);
-    });
-                }
 function pick(id){if(success)return;const next=wordBuilding.pickTile(tiles,placed,id);if(next===placed)return;playIslandEffect('tap');placed=next;renderGame();}
 function put(id,pos){if(success)return;const next=wordBuilding.placeTile(tiles,placed,id,pos);if(next===placed)return;playIslandEffect('tap');placed=next;renderGame();}
 function wordNow(){return wordBuilding.buildWord(tiles,placed,current)}
 function normalizeWord(s){return wordBuilding.normalizeWord(s)}
 
-$('undoBtn').onclick=()=>{if(success)return;placed=wordBuilding.undoPlacement(placed);renderGame();};$('clearBtn').onclick=()=>{if(success)return;placed=[];renderGame();};
+
 
 $('checkBtn').onclick=()=>{
   if(success)return;
