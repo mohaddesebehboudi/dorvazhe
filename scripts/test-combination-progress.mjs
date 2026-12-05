@@ -25,7 +25,7 @@ let result=submit({
 });
 assert.equal(result.correct,true);
 assert.equal(result.attempts,0);
-assert.deepEqual(result.wrongIds,[]);
+assert.deepEqual(Array.from(result.wrongIds),[]);
 assert.equal(data.stats.attempts,1);
 assert.equal(data.stats.correct,1);
 assert.equal(data.stats.wrong,0);
@@ -46,7 +46,7 @@ result=submit({
 });
 assert.equal(result.correct,false);
 assert.equal(result.attempts,1);
-assert.deepEqual(result.wrongIds,[1]);
+assert.deepEqual(Array.from(result.wrongIds),[1]);
 assert.equal(data.stats.attempts,1);
 assert.equal(data.stats.wrong,1);
 assert.equal(data.streak,0);
