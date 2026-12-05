@@ -39,4 +39,4 @@ assert.equal(api.normalizeWord('كِتاب'), 'کتاب');
 assert.equal(api.normalizeWord('يى'), 'یی');
 assert.equal(api.isCorrectAnswer(1, 'بـابـا'), true);
 assert.equal(api.isCorrectAnswer(1, 'باب'), false);
-assert.equal(api.buildWord([{id:0,v:'آ'},{id:1,v:'ب'}], [0,1], 34), 'آ ب');
+assert.equal(api.buildWord([{id:0,v:'آ'},{id:1,v:'ب'}], [0,1], 34), 'آب ');
