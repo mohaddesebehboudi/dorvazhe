@@ -894,6 +894,7 @@ $('backCombinationStages').onclick=()=>{if(randomReviewMode){randomReviewMode=fa
 // ===============================
 
 const sentenceBuilding = window.DaryaSentenceBuilding;
+const sentenceBuildingProgress = window.DaryaSentenceBuildingProgress;
 // شناسهٔ جمله از جایگاه نمایشش مستقل است؛ داده‌ها را به انتهای آرایه اضافه کن و ترتیب را اینجا بچین.
 const sentenceStageOrder=sentenceBuilding.createStageOrder();
 function sentenceStageDisplayIndex(stageId){return sentenceBuilding.getDisplayIndex(stageId,sentenceStageOrder);}
