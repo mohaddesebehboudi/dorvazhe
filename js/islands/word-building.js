@@ -154,7 +154,16 @@ const api = Object.freeze({
   createStageOrder,
   getDisplayIndex,
   getTargetAnswer,
-  getUnits
+  getUnits,
+  getTileValue,
+  createTiles,
+  placeTile,
+  pickTile,
+  undoPlacement,
+  buildWord,
+  normalizeWord,
+  isComplete,
+  isCorrectAnswer
 });
 
 if (typeof window !== 'undefined') window.DaryaWordBuilding = api;
