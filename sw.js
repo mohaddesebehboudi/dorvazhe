@@ -1,10 +1,11 @@
-const CACHE_NAME='daryaye-parsi-pwa-v6';
+const CACHE_NAME='daryaye-parsi-pwa-v7';
 const APP_SHELL=[
  './',
  './index.html',
  './css/app.css',
  './js/systems/island-audio.js',
  './js/systems/backup.js',
+ './js/systems/storage.js',
  './js/app.js',
  './manifest.json',
  './icons/app-icon.svg',
