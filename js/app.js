@@ -324,9 +324,8 @@ let success = false;
 let placed = [];
 let tiles = [];
 function targetAnswer(){return wordBuilding.getTargetAnswer(current)}
-function unitsFor(i,word){return wordBuilding.getUnits(i)}function tileValue(id) {
-    return tiles.find(t => t.id === id)?.v ?? '';
-    }
+function unitsFor(i,word){return wordBuilding.getUnits(i)}
+function tileValue(id){return wordBuilding.getTileValue(tiles,id)}
 function startStage(i,review=false){
     const displayIndex=wordStageDisplayIndex(i);
     let unlocked = displayIndex===0 || (displayIndex>0 && wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]));
@@ -336,7 +335,7 @@ function startStage(i,review=false){
         return;
     }
 
-    current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=shuffle(stages[i].tiles.map((v,id)=>({id,v})));data.session=null;save();renderGame();show('game')}
+    current=i;reviewMode=review;reviewIndex=review?i:null;answer=targetAnswer();answerUnits=unitsFor(i,answer);attempts=0;hinted=false;success=false;placed=[];tiles=wordBuilding.createTiles(i);data.session=null;save();renderGame();show('game')}
 function renderGame(){
     const displayIndex=wordStageDisplayIndex(current);
     $('stageLabel').textContent=`مرحله ${fa(displayIndex+1)}`;
@@ -414,26 +413,18 @@ function renderGame(){
     });
                 }
 function pick(id){if(success||placed.includes(id))return;let pos=placed.findIndex(v=>v===undefined);if(pos<0)pos=placed.length;put(id,pos)}
-function put(id,pos){if(success||!tiles.some(t=>t.id===id)||placed.includes(id))return;playIslandEffect('tap');let next=[...placed];while(next.length<=pos)next.push(undefined);if(next[pos]!==undefined){let empty=next.findIndex(v=>v===undefined);if(empty<0)empty=next.length;pos=empty;while(next.length<=pos)next.push(undefined)}next[pos]=id;placed=next;renderGame();}
-function wordNow(){let values=placed.filter(v=>v!==undefined).map(tileValue);return current===34?values.slice(0,2).join('')+' '+values.slice(2).join(''):values.join('')}
-      function normalizeWord(s) {
-    return String(s)
-        .normalize('NFC')
-        .replace(/\u0640/g, '')
-        .replace(/[\u064B-\u065F\u0670]/g, '')
-        .replace(/[\u200C\u200D]/g, '')
-        .replace(/\s+/g, '')
-        .replace(/[يى]/g, 'ی')
-        .replace(/ك/g, 'ک');
-      }
-$('undoBtn').onclick=()=>{if(success)return;let p=[...placed];for(let i=p.length-1;i>=0;i--)if(p[i]!==undefined){p[i]=undefined;break}placed=p;renderGame();};$('clearBtn').onclick=()=>{if(success)return;placed=[];renderGame();};
+function put(id,pos){if(success)return;const next=wordBuilding.placeTile(tiles,placed,id,pos);if(next===placed)return;playIslandEffect('tap');placed=next;renderGame();}
+function wordNow(){return wordBuilding.buildWord(tiles,placed,current)}
+function normalizeWord(s){return wordBuilding.normalizeWord(s)}
+
+$('undoBtn').onclick=()=>{if(success)return;placed=wordBuilding.undoPlacement(placed);renderGame();};$('clearBtn').onclick=()=>{if(success)return;placed=[];renderGame();};
 
 $('checkBtn').onclick=()=>{
   if(success)return;
 
   let w=wordNow();
 
-  if(placed.filter(v=>v!==undefined).length!==answerUnits.length){
+  if(!wordBuilding.isComplete(placed,answerUnits.length)){
     $('feedback').textContent='همه‌ی حروف رو توی جای خودشون بذار.';
     $('feedback').className='feedback soft';
     return;
@@ -441,7 +432,7 @@ $('checkBtn').onclick=()=>{
 
   data.stats.attempts++;
 
-  if(stages[current].answers.some(a=>normalizeWord(a)===normalizeWord(w))){
+  if(wordBuilding.isCorrectAnswer(current,w)){
 
     success=true;
     playIslandEffect('success');
