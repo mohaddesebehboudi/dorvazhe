@@ -44,7 +44,7 @@ for(const id of ['combinationGame','combinationOptions','combinationStudentLabel
 elements.get('combinationGame').querySelector=()=>new MockElement('target-shell');
 let documentListeners={};
 const document={
-  createElement:()=>new MockElement('board'),
+  createElement:()=>{const board=new MockElement('board');board.parts={'.daa-lines':new MockElement('svg'),'.daa-center-target':new MockElement('target'),'.daa-match-items':new MockElement('items')};return board;},
   createElementNS:()=>new MockElement('line'),
   addEventListener:(name,fn)=>{documentListeners[name]=fn;},
   removeEventListener:name=>{delete documentListeners[name];}
@@ -110,9 +110,13 @@ assert.deepEqual(calls.splice(0),[['correct','بابا',1,1],['complete',0,1,1]]
 assert.equal(elements.get('combinationNext').classList.contains('hidden'),false);
 assert.ok(resizeDisconnected>=1);
 
+ui.start(0);
+let currentBoard=elements.get('combinationOptions').children[0];
+let currentItems=currentBoard.parts['.daa-match-items'].children;
+wrong=currentItems.find(item=>item.dataset.correct==='false');
 startDrag(wrong);
 finishAtTarget();
-assert.deepEqual(calls.splice(0),[['wrong','ماه']]);
+assert.deepEqual(calls.splice(0),[['progress',0],['wrong','ماه']]);
 assert.equal(elements.get('combinationFeedback').className,'feedback soft');
 
 startDrag(wrong);
@@ -121,7 +125,9 @@ assert.deepEqual(calls.splice(0),[]);
 assert.equal(documentListeners.pointerup,undefined);
 
 ui.start(0);
-startDrag(items.find(item=>item.dataset.correct==='false'));
+currentBoard=elements.get('combinationOptions').children[0];
+currentItems=currentBoard.parts['.daa-match-items'].children;
+startDrag(currentItems.find(item=>item.dataset.correct==='false'));
 ui.destroy();
 assert.equal(documentListeners.pointermove,undefined);
 assert.equal(documentListeners.pointerup,undefined);
