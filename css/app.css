@@ -1,0 +1,689 @@
+/* Extracted from index.html: inline style block 1 */
+:root{--deep:#075b91;--blue:#078ac8;--aqua:#55d9df;--cream:#fff8df;--gold:#ffcf54;--ink:#174b65;--shadow:0 8px 24px #06486a38}*{box-sizing:border-box}body{margin:0;font-family:"Koodak",Tahoma,sans-serif;color:var(--ink);background:linear-gradient(180deg,#b9f1f7,#e9fbf5);min-height:100vh}button{font:inherit;border:0;cursor:pointer}button:focus-visible{outline:4px solid #ffbd3e;outline-offset:3px}.app{min-height:100vh;display:flex;flex-direction:column}.topbar{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:linear-gradient(100deg,#087ab7,#12a8c4);color:#fff;box-shadow:0 4px 14px #07577a35}.brand{font-size:clamp(20px,4vw,30px);font-weight:900;text-shadow:0 2px 0 #075b91}.stats{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill{background:#ffffffdf;color:#075b78;padding:8px 12px;border-radius:22px;font-weight:bold;font-size:14px;white-space:nowrap}.iconbtn{background:#ffffff26;color:white;border:1px solid #ffffff66;border-radius:16px;padding:9px 12px;font-weight:bold}.main{width:min(1200px,100%);margin:auto;padding:14px;flex:1}.screen{display:none}.screen.active{display:block}.map-shell{height:min(70vh,680px);min-height:390px;border:6px solid #fff;border-radius:28px;overflow:hidden;position:relative;background:#08a8d7;box-shadow:var(--shadow);touch-action:none}.map-world{position:absolute;width:100%;height:100%;transform-origin:0 0;will-change:transform}.map-world img{width:100%;height:100%;object-fit:fill;display:block;pointer-events:none;user-select:none}.island{position:absolute;transform:translate(-50%,-50%);min-width:120px;max-width:180px;padding:10px 13px;border-radius:20px;border:3px solid #fff;background:linear-gradient(145deg,#fff9d9,#ffe39a);color:#71421a;font-weight:900;font-size:clamp(12px,1.8vw,17px);box-shadow:0 5px 0 #a96a2c,0 8px 18px #003d5a55;text-align:center;line-height:1.35}.island span{display:block;font-size:26px;margin-bottom:2px}.island:active{transform:translate(-50%,-48%)}.island.center{left:50%;top:51%;background:linear-gradient(145deg,#fff5c8,#ffbf55)}.island.tl{left:19%;top:24%}.island.tr{left:79%;top:18%}.island.bl{left:18%;top:70%}.island.br{left:81%;top:75%}.map-hint{text-align:center;color:#fff;text-shadow:0 1px 3px #075b91;font-size:13px;margin:9px 0 0}.home-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:12px 0}.action{border-radius:18px;padding:11px 16px;background:#fff;color:#08739e;box-shadow:0 4px 0 #b8dce2;font-weight:800}.action.primary{background:linear-gradient(135deg,#ffdf79,#ffbd45);color:#71421a;box-shadow:0 4px 0 #d58a26}.subhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.title{font-size:clamp(22px,4vw,32px);font-weight:900;color:#075b91}.card{background:#ffffffed;border:3px solid #fff;border-radius:24px;padding:clamp(14px,3vw,24px);box-shadow:var(--shadow)}.stage-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.stage{background:linear-gradient(145deg,#fff9e8,#ffe4a0);border:2px solid #f4c968;border-radius:17px;padding:14px 8px;color:#754c1a;font-weight:900;min-height:76px}.stage.done{background:linear-gradient(145deg,#d9fff0,#9be8c7);border-color:#65cda5}.stage.current{outline:4px solid #21b7cb}.stage small{display:block;font-size:12px;margin-top:5px}.game-card{max-width:760px;margin:auto;text-align:center}.progressline{height:12px;background:#d7edf0;border-radius:20px;overflow:hidden;margin:12px 0 18px}.progressline>i{height:100%;display:block;background:linear-gradient(90deg,#35c8b3,#ffcf54);border-radius:20px}.prompt{font-size:clamp(17px,3vw,22px);color:#39758a;margin:8px}.target{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:74px;padding:12px;background:#effbfa;border:2px dashed #7ccbd1;border-radius:18px;margin:15px 0}.slot{min-width:54px;height:55px;padding:5px 9px;border-radius:13px;border:2px dashed #8dbac4;background:#fff;display:grid;place-items:center;font-size:28px;font-weight:bold;color:#075b91}.slot.filled{border-style:solid;background:#fff1c8;border-color:#efbb50}.tiles{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;min-height:80px;margin:14px 0}.tile{min-width:62px;min-height:62px;padding:8px 12px;border-radius:17px;background:linear-gradient(145deg,#fff,#d7f6f1);border:2px solid #78c9c7;box-shadow:0 4px 0 #8ebeb9;color:#075b91;font-size:27px;font-weight:900;touch-action:none;user-select:none}.tile.used{opacity:.25;pointer-events:none}.tile.dragging{opacity:.45}.game-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:12px}.feedback{min-height:38px;margin:10px 0;font-weight:800;font-size:17px}.feedback.good{color:#16875f}.feedback.soft{color:#b16b17}.footer{text-align:center;color:#276b80;font-size:12px;padding:13px 8px 16px}.modalback{position:fixed;inset:0;background:#073c5cb8;z-index:20;display:none;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(520px,100%);max-height:85vh;overflow:auto;background:#fffdf1;border:4px solid #fff;border-radius:26px;padding:22px;text-align:center;box-shadow:0 16px 45px #002b4a66}.modal h2{color:#0878a6;margin:0 0 12px}.modal p{line-height:1.9}.field{width:100%;padding:13px;border:2px solid #a9d8da;border-radius:14px;font:inherit;text-align:center;font-size:18px}.notice{font-size:13px;color:#548092;line-height:1.8}.bookgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;text-align:right}.bookitem{padding:10px;border-radius:13px;background:#eff9f6}.hidden{display:none!important}.chest{font-size:70px;animation:bob 1.4s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-8px)}}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#075b91;color:#fff;padding:12px 18px;border-radius:20px;z-index:40;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1}@media(max-width:600px){.main{padding:9px}.map-shell{height:62vh;min-height:400px;border-width:4px;border-radius:20px}.island{min-width:85px;max-width:112px;padding:7px 5px;border-width:2px;border-radius:14px;font-size:11px}.island span{font-size:21px}.pill{padding:7px 9px;font-size:12px}.brand{font-size:20px}.topbar{padding:9px}.slot{min-width:43px;height:49px;font-size:24px}.tile{min-width:55px;min-height:56px;font-size:24px}.bookgrid{grid-template-columns:1fr}}
+/* جزیره‌های بدون آیکون و دکمه */
+.island {
+    width: 20%;
+    height: 24%;
+    min-width: 0;
+    max-width: none;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent !important;
+    color: transparent;
+    box-shadow: none;
+    font-size: 0;
+    line-height: 0;
+}
+
+.island span {
+    display: none;
+          }
+
+/* حرکت آرام حباب‌ها از پایین به بالا */
+.emoji-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 60;
+}
+
+.emoji-rain span {
+  position: absolute;
+  bottom: -60px;
+  animation: bubbleRise 3000ms ease-out forwards;
+  animation-delay: var(--delay);
+  font-size: var(--size);
+  will-change: transform, opacity;
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift), -110vh, 0);
+    opacity: 0.9;
+  }
+}
+.lab-banner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:14px;
+  margin-bottom:15px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#e1f8f6,#fff1c8);
+  border:2px solid #b8e4df;
+}
+
+.lab-title {
+  color:#075b91;
+  font-size:clamp(18px,3vw,24px);
+  font-weight:900;
+}
+
+.lab-scientist {
+  font-size:clamp(35px,7vw,55px);
+  animation:scientistBob 2s ease-in-out infinite;
+}
+
+@keyframes scientistBob {
+  50% {
+    transform:translateY(-6px) rotate(4deg);
+  }
+}
+
+.combination-target {
+  width:min(190px,65%);
+  min-height:135px;
+  margin:18px auto;
+  border-radius:28px;
+  border:4px solid #ffcf54;
+  background:linear-gradient(145deg,#fffdf0,#ffe8a8);
+  box-shadow:0 6px 0 #d9ad43;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+
+.combination-target small {
+  color:#548092;
+  font-size:14px;
+}
+
+.combination-target strong {
+  color:#075b91;
+  font-size:clamp(35px,7vw,48px);
+  font-weight:900;
+}
+
+.combination-options {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:11px;
+  margin:18px auto;
+  max-width:650px;
+}
+
+.combination-option {
+  min-height:112px;
+  padding:10px 5px;
+  border-radius:20px;
+  border:2px solid #a9d8da;
+  background:linear-gradient(145deg,#fff,#e2f8f5);
+  color:#075b91;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  box-shadow:0 4px 0 #b8dce2;
+  transition:.18s;
+}
+
+.combination-option .combo-emoji {
+  font-size:32px;
+  line-height:1.3;
+}
+
+.combination-option .combo-word {
+  font-size:clamp(15px,2.5vw,19px);
+  font-weight:900;
+}
+
+.combination-option.selected {
+  background:#d7efff;
+  border-color:#078ac8;
+  transform:translateY(-2px);
+}
+
+.combination-option.correct {
+  background:#d9fff0;
+  border-color:#42bd8a;
+}
+
+.combination-option.wrong {
+  background:#ffe4df;
+  border-color:#e58b7d;
+}
+
+.combination-option:disabled {
+  cursor:default;
+  opacity:1;
+}
+
+@media(max-width:600px) {
+  .combination-options {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .combination-option {
+    min-height:105px;
+  }
+}
+/* جزیره دانایی */
+.knowledge-ball{position:absolute;border:0;border-radius:50%;width:68px;height:68px;color:#fff;font-size:25px;font-weight:900;box-shadow:0 5px 0 #174b65;cursor:pointer}.knowledge-field{position:relative;height:min(58vh,470px);min-height:300px;overflow:hidden;border-radius:20px;background:linear-gradient(#b8efff,#e7fbff 70%,#b4e8cf);border:2px solid #9edce4}.knowledge-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:620px;margin:18px auto}.knowledge-choice{min-height:105px;border:3px solid #fff;border-radius:22px;color:#fff;font-size:25px;font-weight:900;box-shadow:0 5px 0 #477b91}.knowledge-choice.crown{border-radius:16px 16px 34px 34px;background:linear-gradient(145deg,#ffd86b,#e79b28)}.knowledge-choice.ball{border-radius:50%;aspect-ratio:1/1;max-width:125px;justify-self:center;background:linear-gradient(145deg,#73d8ff,#168acb)}.knowledge-choice:disabled{opacity:.75}.knowledge-dice{font-size:76px;margin:12px auto;animation:knowledgeDice 1s ease-in-out}.knowledge-word{font-size:clamp(35px,8vw,58px);font-weight:900;color:#075b91;margin:12px}.knowledge-answer{min-width:120px;padding:15px 24px;border-radius:18px;background:#e1f8f6;color:#075b91;font-size:20px;font-weight:900;margin:6px}.knowledge-answer:disabled{opacity:.55}@keyframes knowledgeDice{0%{transform:rotate(0) scale(.8)}70%{transform:rotate(720deg) scale(1.2)}100%{transform:rotate(1080deg) scale(1)}}@media(max-width:600px){.knowledge-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.knowledge-choice{min-height:90px;font-size:22px}}
+
+#knowledgeGame.sound-game-mode .game-card > .subhead{display:none!important}
+
+/* تمرین وصل‌کردنی ترکیب‌ها؛ چیدمان حلقه‌ای با هدف در مرکز */
+#knowledgeGame .daa-match-board{
+ position:relative;width:min(100%,560px);height:min(58vh,510px);min-height:390px;margin:8px auto 0;
+ overflow:hidden;border:1px solid #8bdcff88;border-radius:24px;
+ background:radial-gradient(circle at 50% 50%,#ffffff12 0 2px,transparent 3px),radial-gradient(ellipse at 50% 110%,#1b7a8a99,transparent 60%),linear-gradient(160deg,#101d49,#172d5c 65%,#102d48);
+ box-shadow:inset 0 0 35px #60d9ff20,0 8px 25px #02071966;touch-action:none;
+}
+#knowledgeGame .daa-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+#knowledgeGame .daa-center-target{
+ position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ color:#fff;font-size:42px;font-weight:900;border:3px solid #e6fbff;
+ background:radial-gradient(circle at 35% 30%,#ff9da9,#e94e79 68%,#9f285d);
+ box-shadow:0 0 28px #ff82b588,inset 0 0 20px #ffffff44;
+ text-shadow:0 2px 5px #76234b;animation:daaTargetPulse 2s ease-in-out infinite;
+}
+@keyframes daaTargetPulse{50%{box-shadow:0 0 40px #ff82b5cc,inset 0 0 24px #ffffff66;transform:translate(-50%,-50%) scale(1.05)}}
+#knowledgeGame .daa-match-item{
+ position:absolute;z-index:5;width:76px;height:76px;border-radius:50%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ color:#18324f;background:linear-gradient(145deg,#fff,#dceeff);
+ border:2px solid #ffffff;box-shadow:0 5px 15px #02071966,inset 0 2px 5px #fff;
+ cursor:grab;touch-action:none;user-select:none;transition:transform .18s,box-shadow .18s,background .18s;
+}
+#knowledgeGame .daa-match-item.dragging{z-index:8;transform:scale(1.12);box-shadow:0 0 24px #72dcffcc;cursor:grabbing}
+#knowledgeGame .daa-match-item.connected{background:linear-gradient(145deg,#d9fff0,#8de8c5);border-color:#8effdc;box-shadow:0 0 22px #58f0d599;cursor:default}
+#knowledgeGame .daa-item-emoji{font-size:27px;line-height:1.05}
+#knowledgeGame .daa-item-word{font-size:12px;font-weight:900;line-height:1.2;white-space:nowrap}
+#knowledgeGame .daa-match-item svg{width:37px;height:37px}
+@media(max-width:600px){
+ #knowledgeGame .daa-match-board{height:min(58vh,460px);min-height:370px;border-radius:20px}
+ #knowledgeGame .daa-match-item{width:68px;height:68px}
+ #knowledgeGame .daa-item-emoji{font-size:24px}
+ #knowledgeGame .daa-item-word{font-size:11px}
+ #knowledgeGame .daa-center-target{width:98px;height:98px;font-size:36px}
+}
+/* تمرین وصل‌کردنی ترکیب‌ها؛ چیدمان حلقه‌ای با هدف در مرکز */
+#combinationGame .daa-match-board{
+ position:relative;width:min(100%,560px);height:min(58vh,510px);min-height:390px;margin:8px auto 0;
+ overflow:hidden;border:1px solid #8bdcff88;border-radius:24px;
+ background:radial-gradient(circle at 50% 50%,#ffffff12 0 2px,transparent 3px),radial-gradient(ellipse at 50% 110%,#1b7a8a99,transparent 60%),linear-gradient(160deg,#101d49,#172d5c 65%,#102d48);
+ box-shadow:inset 0 0 35px #60d9ff20,0 8px 25px #02071966;touch-action:none;
+}
+#combinationGame .daa-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+#combinationGame .daa-center-target{
+ position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:112px;height:112px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ color:#fff;font-size:42px;font-weight:900;border:3px solid #e6fbff;
+ background:radial-gradient(circle at 35% 30%,#ff9da9,#e94e79 68%,#9f285d);
+ box-shadow:0 0 28px #ff82b588,inset 0 0 20px #ffffff44;
+ text-shadow:0 2px 5px #76234b;animation:daaTargetPulse 2s ease-in-out infinite;
+}
+@keyframes daaTargetPulse{50%{box-shadow:0 0 40px #ff82b5cc,inset 0 0 24px #ffffff66;transform:translate(-50%,-50%) scale(1.05)}}
+#combinationGame .daa-match-item{
+ position:absolute;z-index:5;width:76px;height:76px;border-radius:50%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ color:#18324f;background:linear-gradient(145deg,#fff,#dceeff);
+ border:2px solid #ffffff;box-shadow:0 5px 15px #02071966,inset 0 2px 5px #fff;
+ cursor:grab;touch-action:none;user-select:none;transition:transform .18s,box-shadow .18s,background .18s;
+}
+#combinationGame .daa-match-item.dragging{z-index:8;transform:scale(1.12);box-shadow:0 0 24px #72dcffcc;cursor:grabbing}
+#combinationGame .daa-match-item.connected{background:linear-gradient(145deg,#d9fff0,#8de8c5);border-color:#8effdc;box-shadow:0 0 22px #58f0d599;cursor:default}
+#combinationGame .daa-item-emoji{font-size:27px;line-height:1.05}
+#combinationGame .daa-item-word{font-size:12px;font-weight:900;line-height:1.2;white-space:nowrap}
+#combinationGame .daa-match-item svg{width:37px;height:37px}
+@media(max-width:600px){
+ #combinationGame .daa-match-board{height:min(58vh,460px);min-height:370px;border-radius:20px}
+ #combinationGame .daa-match-item{width:68px;height:68px}
+ #combinationGame .daa-item-emoji{font-size:24px}
+ #combinationGame .daa-item-word{font-size:11px}
+ #combinationGame .daa-center-target{width:98px;height:98px;font-size:36px}
+}
+#combinationGame.connect-mode .combination-options{display:block;max-width:560px;margin:18px auto;padding:0}
+/* دنیای کیهانی جزیره دانایی */
+body.cosmic-knowledge{
+  color:#eaf7ff;
+  background:
+    radial-gradient(ellipse at 18% 18%,#263d78 0,transparent 36%),
+    radial-gradient(ellipse at 82% 72%,#24376c 0,transparent 38%),
+    linear-gradient(145deg,#070d27 0%,#101a42 48%,#080f2b 100%);
+  background-attachment:fixed;
+}
+body.cosmic-knowledge::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(2px 2px at 8% 18%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 19% 73%,#b8eaff 98%,transparent),
+    radial-gradient(2px 2px at 34% 35%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 51% 12%,#d6c9ff 98%,transparent),
+    radial-gradient(2px 2px at 67% 66%,#fff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 82% 28%,#b8eaff 98%,transparent),
+    radial-gradient(2px 2px at 93% 82%,#fff 98%,transparent);
+  background-size:290px 230px;
+  opacity:.75;
+  animation:cosmicTwinkle 7s ease-in-out infinite alternate;
+}
+@keyframes cosmicTwinkle{from{opacity:.42;transform:translateY(0)}to{opacity:.9;transform:translateY(-5px)}}
+body.cosmic-knowledge .app{position:relative;z-index:1}
+body.cosmic-knowledge .topbar{
+  background:linear-gradient(100deg,#111d4aee,#263d78e8);
+  border-bottom:1px solid #8bdcff55;
+  box-shadow:0 5px 28px #02071988;
+  backdrop-filter:blur(14px);
+}
+body.cosmic-knowledge .brand{text-shadow:0 0 16px #75dfff}
+body.cosmic-knowledge .pill{
+  color:#eaf7ff;background:#ffffff16;border:1px solid #a9ddff55;
+  box-shadow:inset 0 0 14px #9ddfff12;
+}
+body.cosmic-knowledge .iconbtn{
+  background:#ffffff12;border-color:#a9ddff66;color:#eaf7ff;
+}
+body.cosmic-knowledge .title{color:#eaf7ff;text-shadow:0 0 18px #65caff88}
+body.cosmic-knowledge .action{
+  color:#eaf7ff;background:linear-gradient(135deg,#263d78,#172653);
+  border:1px solid #8bdcff88;box-shadow:0 4px 0 #080f2b,0 0 18px #46bfff25;
+}
+body.cosmic-knowledge .action.primary{
+  color:#101b42;background:linear-gradient(135deg,#c7f5ff,#66cfff 55%,#a7a0ff);
+  border:1px solid #e6fbff;box-shadow:0 4px 0 #315a9a,0 0 22px #55cfff55;
+}
+body.cosmic-knowledge .card{
+  color:#eaf7ff;background:linear-gradient(145deg,#172653d9,#0d1738e8);
+  border:1px solid #8bdcff66;border-radius:26px;
+  box-shadow:0 18px 50px #02071988,inset 0 1px #ffffff20;
+  backdrop-filter:blur(16px);
+}
+#knowledgeStages .lab-banner{
+  position:relative;overflow:hidden;min-height:112px;padding:20px 22px;
+  border:1px solid #8bdcff77;border-radius:22px;
+  background:linear-gradient(110deg,#21396dcc,#14224ddd 65%,#302b68cc);
+  box-shadow:inset 0 0 28px #67d9ff18,0 8px 26px #02071966;
+}
+#knowledgeStages .lab-banner::after{
+  content:"";position:absolute;width:170px;height:170px;left:-32px;top:-82px;
+  border:1px solid #a8eaff55;border-radius:50%;
+  box-shadow:0 0 0 16px #9be8ff0b,0 0 0 34px #9be8ff09;
+}
+#knowledgeStages .lab-title{color:#dff8ff;font-size:clamp(22px,4vw,29px);text-shadow:0 0 15px #65cfff88}
+#knowledgeStages .lab-banner .notice{color:#b9d9f5;margin:5px 0 0}
+#knowledgeStages .lab-scientist{
+  position:relative;z-index:1;font-size:clamp(48px,9vw,70px);
+  filter:drop-shadow(0 0 16px #69dfffaa);
+  animation:orbitFloat 4s ease-in-out infinite;
+}
+@keyframes orbitFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-9px) rotate(7deg)}}
+#knowledgeStages .knowledge-stage-number{display:block;font-size:16px;line-height:1.6;font-weight:900;white-space:nowrap}#knowledgeStages .knowledge-stage-title{display:block;margin-top:5px;font-size:12px;line-height:1.5;opacity:.9}#knowledgeStages .stage-list{gap:12px}
+#knowledgeStages .stage{
+  position:relative;overflow:hidden;min-height:88px;padding:15px 9px;
+  color:#eaf7ff;border:1px solid #85dfff88;border-radius:19px;
+  background:linear-gradient(145deg,#253d77dd,#172653ee);
+  box-shadow:inset 0 1px #ffffff25,0 5px 0 #080f2b,0 0 16px #45bfff20;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+#knowledgeStages .stage:not(:disabled):hover{
+  transform:translateY(-4px);border-color:#d5f8ff;
+  box-shadow:inset 0 1px #ffffff40,0 7px 0 #080f2b,0 0 24px #55cfff66;
+}
+#knowledgeStages .stage.done{
+  color:#eafff8;border-color:#75e8cb;
+  background:linear-gradient(145deg,#176c78,#174b68);
+  box-shadow:inset 0 1px #ffffff30,0 5px 0 #092d46,0 0 18px #58f0d555;
+}
+#knowledgeStages .stage:disabled{opacity:.58;filter:saturate(.55)}
+#knowledgeStages .stage::before{
+  content:"✦";position:absolute;top:5px;left:9px;color:#b9edff;font-size:13px;opacity:.8;
+}
+#knowledgeGame .game-card{position:relative;overflow:hidden}
+#knowledgeGame:not(.sound-game-mode) .game-card > .subhead:first-child{
+  padding:4px 2px 12px;border-bottom:1px solid #8bdcff33;
+}
+#knowledgeGame:not(.sound-game-mode) #knowledgeStageLabel{color:#dff8ff}
+#knowledgeGame:not(.sound-game-mode) #knowledgePrompt{
+  display:inline-block;margin:12px auto;padding:10px 18px;
+  color:#eaf7ff;background:#ffffff10;border:1px solid #8bdcff55;
+  border-radius:16px;box-shadow:inset 0 0 18px #78dfff10;
+}
+#knowledgeGame:not(.sound-game-mode) .progressline{background:#ffffff1c;border:1px solid #8bdcff33}
+#knowledgeGame:not(.sound-game-mode) .progressline>i{
+  background:linear-gradient(90deg,#55e4d0,#62cfff,#b7a5ff);
+  box-shadow:0 0 14px #63dfff99;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-choice{
+  color:#f2fbff!important;border:1px solid #b5eaff!important;
+  background:linear-gradient(145deg,#31558f,#172c5d)!important;
+  box-shadow:inset 0 1px #ffffff40,0 6px 0 #09142f,0 0 20px #51caff2b!important;
+  text-shadow:0 2px 5px #06112c;
+  transition:transform .18s,filter .18s,box-shadow .18s;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-choice:not(:disabled):hover{
+  transform:translateY(-4px);filter:brightness(1.18);
+  box-shadow:inset 0 1px #ffffff55,0 8px 0 #09142f,0 0 25px #51caff77!important;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-choice.correct{
+  border-color:#8effdc!important;background:linear-gradient(145deg,#1d927f,#17675f)!important;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-choice:disabled:not(.correct){
+  opacity:.72!important;filter:saturate(.55);
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-choice.wrong{
+  border-color:#ff9eae!important;background:linear-gradient(145deg,#a83f69,#672c59)!important;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-field{
+  border:1px solid #8bdcff88;border-radius:22px;
+  background:
+    radial-gradient(circle at 20% 20%,#ffffff13 0 2px,transparent 3px),
+    radial-gradient(ellipse at 50% 110%,#1b7a8a99,transparent 60%),
+    linear-gradient(160deg,#101d49,#172d5c 65%,#102d48);
+  box-shadow:inset 0 0 35px #60d9ff20,0 8px 25px #02071966;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-ball{
+  border:1px solid #e4faff;box-shadow:0 0 18px currentColor,0 5px 0 #07152f;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-word{
+  color:#e7f8ff;text-shadow:0 0 22px #62d7ff88;
+}
+#knowledgeGame:not(.sound-game-mode) .knowledge-dice{filter:drop-shadow(0 0 18px #70dfff)}
+#knowledgeGame:not(.sound-game-mode) .knowledge-answer{
+  color:#eaf7ff;background:linear-gradient(145deg,#294b83,#172653);
+  border:1px solid #8bdcff88;box-shadow:0 5px 0 #09142f,0 0 16px #51caff33;
+}
+#knowledgeGame:not(.sound-game-mode) .feedback{color:#c9eaff}
+#knowledgeGame:not(.sound-game-mode) .feedback.good{color:#83f2c9}
+#knowledgeGame:not(.sound-game-mode) .feedback.soft{color:#ffd58b}
+body.cosmic-knowledge .footer{color:#9bbddd}
+@media(max-width:600px){
+  #knowledgeStages .lab-banner{padding:15px;min-height:100px}
+  #knowledgeStages .stage{min-height:76px;padding:12px 5px}
+  #knowledgeGame:not(.sound-game-mode) .knowledge-field{min-height:290px}
+}
+
+/* کتابخانه‌ی جادویی جزیره املا */
+body.spelling-library-world{color:#f5edff;background:radial-gradient(ellipse at 18% 12%,#563a80 0,transparent 34%),radial-gradient(ellipse at 86% 78%,#174d68 0,transparent 40%),linear-gradient(145deg,#090f2c,#172044 52%,#10182f);background-attachment:fixed}
+body.spelling-library-world::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65;background-image:radial-gradient(2px 2px at 12% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 16%,#9df7ff 98%,transparent),radial-gradient(2px 2px at 88% 73%,#ffe48a 98%,transparent);background-size:190px 170px;animation:cosmicTwinkle 7s ease-in-out infinite alternate}
+body.spelling-library-world .app{position:relative;z-index:1}
+body.spelling-library-world .topbar{background:linear-gradient(100deg,#20163fef,#102d4ced);border-bottom:1px solid #d5b66b77}
+body.spelling-library-world .brand,body.spelling-library-world .title{color:#fff0c1;text-shadow:0 0 15px #e6bd6d88}
+body.spelling-library-world .pill{color:#fff3d4;background:#ffffff16;border:1px solid #e8ce8b55}
+body.spelling-library-world .card{color:#f7efff;background:linear-gradient(145deg,#211b43f2,#101b36f2);border:1px solid #d2b56c88;box-shadow:0 18px 45px #05051f99,inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
+body.spelling-library-world .action{color:#f7efff;background:linear-gradient(135deg,#49376c,#1c3c59);border:1px solid #c5a36d88;box-shadow:0 4px 0 #11132f}
+body.spelling-library-world .action.primary{color:#382744;background:linear-gradient(135deg,#fff0b0,#dca957);border-color:#fff0c4;box-shadow:0 4px 0 #80552d,0 0 20px #ffc45b55}
+body.spelling-library-world .library-banner{background:linear-gradient(110deg,#3b285ddd,#163c56dd 75%,#3b2b51dd);border-color:#e4c47d99;box-shadow:inset 0 0 28px #e6c16b22,0 8px 25px #07091f77}
+body.spelling-library-world .world-banner-title{color:#ffe8a6;text-shadow:0 0 13px #ffc65b88}
+body.spelling-library-world .world-banner p{color:#e0d9ed}
+body.spelling-library-world .world-banner-icon{color:#ffe4a0}
+body.spelling-library-world .stage{color:#fff0c9;background:linear-gradient(145deg,#49366c,#1a3e59);border:1px solid #d9b97999;box-shadow:inset 0 1px #ffffff33,0 5px 0 #11132f,0 0 18px #b58aff22}
+body.spelling-library-world .stage.done{background:linear-gradient(145deg,#176c68,#164b55);border-color:#8be8c7}
+body.spelling-library-world .prompt,body.spelling-library-world .spell-label{color:#f1e7ff}
+body.spelling-library-world .progressline{background:#ffffff1c}
+body.spelling-library-world .progressline>i{background:linear-gradient(90deg,#78e1d1,#f5d276)}
+body.spelling-library-world .feedback{color:#e9ddff}
+body.spelling-library-world .feedback.good{color:#91f0c9}
+body.spelling-library-world .feedback.soft{color:#ffdc9b}
+.library-arch{position:relative;min-height:178px;margin:0 auto 15px;max-width:520px;display:grid;place-items:center;overflow:hidden;border:1px solid #d8bd7d99;border-radius:22px;background:radial-gradient(ellipse at 50% 80%,#b77a3b55,transparent 45%),linear-gradient(180deg,#151b3d,#33234f 65%,#111b36);box-shadow:inset 0 0 35px #d4a75d22,0 8px 25px #03081788}
+.library-arch:before{content:"";position:absolute;inset:12px 18% -45px;border:9px solid #b98a4f;border-bottom:0;border-radius:150px 150px 0 0;box-shadow:inset 0 0 0 3px #f2d69a55,0 0 25px #f3cf7a33}
+.library-orb{position:absolute;top:17px;font-size:30px;color:#ffe7a0;text-shadow:0 0 20px #ffe7a0;animation:worldFloat 3s ease-in-out infinite}
+.library-book{font-size:76px;filter:drop-shadow(0 0 18px #e5bd69aa);z-index:1;margin-top:12px}
+.library-caption{position:absolute;bottom:12px;color:#ffe6ad;font-size:14px;text-shadow:0 0 12px #f5ca72;z-index:2}
+.spell-listen{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(250px,90%);min-height:112px;margin:14px auto 20px;border-radius:22px;color:#fff0bf;background:radial-gradient(circle at 50% 20%,#8262a6,#352858 60%,#192e4a);border:2px solid #e4c57e;box-shadow:0 6px 0 #17152d,0 0 25px #d6b36a44}
+.spell-listen span{font-size:32px}.spell-listen b{font-size:19px}.spell-listen small{font-size:12px;color:#e3d6f1}
+.spell-label{display:block;margin:10px 0 8px;font-weight:bold}
+body.spelling-library-world .spelling-input{max-width:420px;color:#fff0c1;background:#111b38;border-color:#c5a36d;font-size:26px}
+body.spelling-library-world .footer{color:#b9b3d5}
+@media(max-width:600px){.library-arch{min-height:150px}.library-book{font-size:65px}.spell-listen{min-height:100px}}
+/* چهار دنیای تازه برای جزیره‌ها */
+.world-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:108px;padding:17px 20px;margin:0 0 18px;border-radius:22px;position:relative;overflow:hidden;border:1px solid #ffffff66}
+.world-banner-title{font-size:clamp(20px,3.8vw,27px);font-weight:900}.world-banner p{margin:5px 0 0;font-size:14px;line-height:1.8}
+.world-banner-icon{font-size:clamp(45px,8vw,68px);flex:none;filter:drop-shadow(0 0 13px currentColor);animation:worldFloat 3.6s ease-in-out infinite}
+@keyframes worldFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(6deg)}}
+/* کارخانه جادویی واژه‌ها */
+body.word-factory-world{color:#f2f7ff;background:radial-gradient(ellipse at 18% 15%,#4a2d83 0,transparent 36%),radial-gradient(ellipse at 85% 78%,#075b79 0,transparent 40%),linear-gradient(145deg,#10102f,#17204b 55%,#101b38);background-attachment:fixed}
+body.word-factory-world::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(2px 2px at 12% 25%,#fff 98%,transparent),radial-gradient(2px 2px at 72% 16%,#9df7ff 98%,transparent),radial-gradient(2px 2px at 88% 73%,#ffe48a 98%,transparent);background-size:190px 170px;animation:cosmicTwinkle 8s ease-in-out infinite alternate}
+body.word-factory-world .app{position:relative;z-index:1}body.word-factory-world .topbar{background:linear-gradient(100deg,#29194fef,#075b79ed);border-bottom:1px solid #b78aff66}
+body.word-factory-world .brand,body.word-factory-world .title{color:#f3eaff;text-shadow:0 0 15px #b58aff99}body.word-factory-world .pill{color:#f5edff;background:#ffffff16;border:1px solid #d5b8ff55}
+body.word-factory-world .card{color:#f4efff;background:linear-gradient(145deg,#241d4fef,#111d3eee);border:1px solid #b58aff77;box-shadow:0 18px 45px #05051f99,inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
+body.word-factory-world .action{color:#f5edff;background:linear-gradient(135deg,#493276,#1d315d);border:1px solid #c8a7ff88;box-shadow:0 4px 0 #11132f}
+body.word-factory-world .action.primary{color:#33204f;background:linear-gradient(135deg,#ffe7a0,#ffbd55);border-color:#fff0c4;box-shadow:0 4px 0 #9e642f,0 0 20px #ffc45b66}
+body.word-factory-world .factory-banner{background:linear-gradient(110deg,#3b286cdd,#164c68dd 75%,#1d315ddd);border-color:#c4a0ff88;box-shadow:inset 0 0 28px #c99aff22,0 8px 25px #07091f77}
+body.word-factory-world .world-banner-title{color:#ffe7a0;text-shadow:0 0 13px #ffc65b88}body.word-factory-world .world-banner p{color:#d9d4f7}body.word-factory-world .world-banner-icon{color:#e1b8ff}
+body.word-factory-world .stage{color:#f5edff;background:linear-gradient(145deg,#45306f,#1c3e61);border:1px solid #c5a5ff88;box-shadow:inset 0 1px #ffffff33,0 5px 0 #11132f,0 0 18px #b58aff22}
+body.word-factory-world .stage.done{background:linear-gradient(145deg,#176c70,#164b5b);border-color:#74ebc9}body.word-factory-world .stage.current{outline-color:#ffdc76}
+body.word-factory-world .prompt{color:#e5dcff}body.word-factory-world .target{background:#ffffff0e;border-color:#c7a6ff77}body.word-factory-world .slot{color:#fff1c4;background:#24234c;border-color:#a88bdf}body.word-factory-world .slot.filled{background:#684b37;border-color:#ffd36c;color:#fff0b0}
+body.word-factory-world .tile{color:#fff1c4;background:linear-gradient(145deg,#4c3a78,#174d65);border-color:#c4a2ff;box-shadow:0 4px 0 #11132f}body.word-factory-world .feedback{color:#e8dcff}body.word-factory-world .feedback.good{color:#8ff2c9}
+/* شهر قصه‌های زنده */
+body.storybook-world{color:#543b66;background:radial-gradient(ellipse at 15% 15%,#fff1c7 0,transparent 32%),radial-gradient(ellipse at 85% 75%,#b4f1e0 0,transparent 38%),linear-gradient(145deg,#f9cde2,#c7eaff 52%,#d5f3d4);background-attachment:fixed}
+body.storybook-world .topbar{background:linear-gradient(100deg,#9b5794,#4d9fb8);box-shadow:0 5px 20px #754a8055}body.storybook-world .brand{color:#fff7ff;text-shadow:0 2px 8px #693f79}body.storybook-world .title{color:#714b85}
+body.storybook-world .card{background:linear-gradient(145deg,#fffdf4f2,#fff1f7f2);border:2px solid #fff;box-shadow:0 14px 35px #76517a33}
+body.storybook-world .action{color:#714b85;background:linear-gradient(135deg,#fff,#f8d9ef);box-shadow:0 4px 0 #d9b4d2}body.storybook-world .action.primary{color:#65421f;background:linear-gradient(135deg,#ffe79a,#ffbd67);box-shadow:0 4px 0 #d89a4e}
+body.storybook-world .story-banner{background:linear-gradient(110deg,#f8cce4,#c8e9ff 55%,#d9f4c9);border-color:#fff;box-shadow:inset 0 0 25px #ffffff99,0 8px 20px #8e679633}
+body.storybook-world .world-banner-title{color:#744a82;text-shadow:0 1px #fff}body.storybook-world .world-banner p{color:#705c7c}body.storybook-world .world-banner-icon{color:#e28bb5}
+body.storybook-world .stage{color:#704b79;background:linear-gradient(145deg,#fff7d9,#f7d8ed);border:2px solid #e8b8d7;box-shadow:0 4px 0 #d6b1cc}body.storybook-world .stage.done{background:linear-gradient(145deg,#d9ffea,#a8e7c9);border-color:#75cba2}body.storybook-world .stage.current{outline-color:#e6a8d1}
+body.storybook-world .prompt{color:#76577f}body.storybook-world .target{background:#fff8e9;border-color:#e5b6d5}body.storybook-world .slot{color:#674b82;background:#fff;border-color:#d9b2d8}body.storybook-world .slot.filled{background:#fff0b8;border-color:#e5bd60}body.storybook-world .tile{color:#654d83;background:linear-gradient(145deg,#fff,#e8dafa);border-color:#c6a9dc;box-shadow:0 4px 0 #c9b2d8}body.storybook-world .feedback{color:#795c7c}
+/* آزمایشگاه کیمیاگری */
+body.alchemy-world{color:#f4fff5;background:radial-gradient(ellipse at 15% 20%,#326d58 0,transparent 36%),radial-gradient(ellipse at 85% 75%,#743c68 0,transparent 38%),linear-gradient(145deg,#102d32,#173e3b 52%,#202c48);background-attachment:fixed}
+body.alchemy-world .topbar{background:linear-gradient(100deg,#174c42,#35476b);border-bottom:1px solid #a7e8c477}body.alchemy-world .brand,body.alchemy-world .title{color:#effff2;text-shadow:0 0 14px #9ff0c288}body.alchemy-world .pill{color:#edfff3;background:#ffffff16;border:1px solid #b8efcf55}
+body.alchemy-world .card{color:#effff2;background:linear-gradient(145deg,#1d4943ed,#172c3bee);border:1px solid #a6e8c477;box-shadow:0 18px 45px #061b1b99,inset 0 1px #ffffff22;backdrop-filter:blur(14px)}
+body.alchemy-world .action{color:#effff2;background:linear-gradient(135deg,#35695a,#263b55);border:1px solid #a6e8c477;box-shadow:0 4px 0 #102b2b}body.alchemy-world .action.primary{color:#3d3020;background:linear-gradient(135deg,#ffe5a0,#ffb86b);border-color:#fff0c4;box-shadow:0 4px 0 #94603d}
+body.alchemy-world .lab-banner{background:linear-gradient(110deg,#245d50dd,#25415ddd 65%,#68405ddd);border:1px solid #b0f0ca88;box-shadow:inset 0 0 28px #a0ffca18,0 8px 25px #061b1b77}body.alchemy-world .lab-title{color:#e3ffba;text-shadow:0 0 14px #b9f08b77}body.alchemy-world .lab-banner .notice{color:#c6e8d2}body.alchemy-world .lab-scientist{filter:drop-shadow(0 0 16px #9fffc0aa)}
+body.alchemy-world .stage{color:#effff2;background:linear-gradient(145deg,#356858,#29465b);border:1px solid #a6e8c477;box-shadow:inset 0 1px #ffffff33,0 5px 0 #102b2b}body.alchemy-world .stage.done{background:linear-gradient(145deg,#187c69,#1a5557);border-color:#8ff0c6}body.alchemy-world .stage.current{outline-color:#ffcf77}
+body.alchemy-world .combination-target{background:radial-gradient(circle at 50% 25%,#fff7c9,#c4e7a5 70%,#7dbb91);border-color:#f6d57d;box-shadow:0 6px 0 #8e7040,0 0 22px #b8f58b44}body.alchemy-world .combination-target small{color:#536b52}body.alchemy-world .combination-target strong{color:#395d4b;text-shadow:0 1px #fff}
+body.alchemy-world .combination-option{color:#f5fff6;background:linear-gradient(145deg,#356d5b,#304b65);border-color:#a7e8c4;box-shadow:0 4px 0 #102b2b}body.alchemy-world .combination-option.selected{background:linear-gradient(145deg,#6a548d,#315e75);border-color:#f6d57d}body.alchemy-world .combination-option.correct{background:linear-gradient(145deg,#1a967b,#17685f);border-color:#9bffd4}body.alchemy-world .combination-option.wrong{background:linear-gradient(145deg,#a84f68,#70384f);border-color:#ffb0bd}
+body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progressline>i{background:linear-gradient(90deg,#8fe5ae,#f5d276,#f39cba)}body.alchemy-world .feedback{color:#d9f5df}body.alchemy-world .feedback.good{color:#9ff0c6}
+@media(max-width:600px){.world-banner{padding:14px;min-height:94px}.world-banner p{font-size:12px}.world-banner-icon{font-size:44px}}
+
+
+/* نقشه‌ی سینمایی دریای پارسی */
+#home.active .map-shell{
+  isolation:isolate;
+  border:5px solid #fff;
+  border-radius:28px;
+  background:linear-gradient(145deg,#35d9ed,#079bd1);
+  box-shadow:0 0 0 2px #8cecff,0 16px 38px #087ca744;
+  perspective:1100px;
+}
+#home.active .map-world{
+  transform-style:preserve-3d;
+}
+#home.active .map-world img{
+  filter:saturate(1.12) contrast(1.02) brightness(1.08);
+  transform:scale(1.012);
+}
+#home.active .map-world::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,#ffffff08,transparent 35%,#006d8a08);
+  mix-blend-mode:screen;
+}
+#home.active .map-world::after{
+  content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+  border:1px solid #ffffff66;box-shadow:inset 0 0 28px #d5ffff22;
+}
+@keyframes mapAurora{
+  from{opacity:.48;filter:hue-rotate(0deg);transform:translate3d(-.4%,0,0)}
+  to{opacity:.9;filter:hue-rotate(24deg);transform:translate3d(.4%,-.5%,0)}
+}
+
+/* نقاط لمس جزیره‌ها کاملاً نامرئی‌اند؛ خود تصویر نقشه جزیره‌ها را نشان می‌دهد. */
+#home.active .island{
+  z-index:4;
+  min-width:0;
+  padding:0;
+  border:0!important;
+  border-radius:50%;
+  background:transparent!important;
+  box-shadow:none!important;
+  color:transparent!important;
+  opacity:0;
+  -webkit-tap-highlight-color:transparent;
+}
+#home.active .island span,
+#home.active .island::before,
+#home.active .island::after{
+  display:none!important;
+  content:none!important;
+}
+#home.active .map-hint{
+  width:fit-content;
+  max-width:100%;
+  margin:12px auto 0;
+  padding:8px 15px;
+  color:#e7f8ff;
+  background:linear-gradient(100deg,#10264ddd,#183c5ddd);
+  border:1px solid #9deaff66;
+  border-radius:30px;
+  box-shadow:0 5px 18px #06142c55,inset 0 1px #ffffff22;
+  text-shadow:0 1px 5px #06142c;
+}
+#home.active .home-actions .action{
+  color:#e9faff;
+  border:1px solid #a6eaff66;
+  background:linear-gradient(145deg,#254a72,#142b4b);
+  box-shadow:0 4px 0 #07162b,0 0 15px #59dfff22;
+}
+#home.active .home-actions .action.primary{
+  color:#17233e;
+  background:linear-gradient(135deg,#fff0a8,#ffc85b);
+  border-color:#fff5c9;
+  box-shadow:0 4px 0 #a96d27,0 0 18px #ffdb7b55;
+}
+@media(max-width:600px){
+  #home.active .map-shell{border-radius:21px;box-shadow:0 0 0 3px #142b4c,0 0 0 5px #7ceaff55,0 15px 35px #02081799,inset 0 0 25px #6deaff33}
+  #home.active .island::before{inset:13% 2%;padding:3px 1px;font-size:clamp(9px,2.55vw,11px);line-height:1.5;border-radius:14px}
+  #home.active .island::after{width:6px;height:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  #home.active .map-world::before,#home.active .island::before,#home.active .island::after{animation:none!important}
+}
+
+
+
+
+#knowledgeGame.hide-knowledge-progress .progressline{display:none!important}
+/* دو مرحلهٔ آغازین جزیره دانایی: بازی آ و ا با ظاهر کیهانی */
+#knowledgeGame .alef-hunt,#knowledgeGame .alef-quiz{max-width:560px;margin:10px auto;padding:12px}
+#knowledgeGame .alef-hunt-target{text-align:center;font-size:clamp(20px,4vw,27px);font-weight:900;margin:5px 0 18px;color:#eaf7ff}
+#knowledgeGame .alef-hunt-target strong{font-size:2.1em;text-shadow:0 0 20px currentColor}
+#knowledgeGame .alef-hunt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#knowledgeGame .alef-hunt-cell{aspect-ratio:1;border-radius:18px;border:2px solid #9edfff88;background:linear-gradient(145deg,#253b70,#14244e);box-shadow:0 5px 0 #080f2b,0 0 16px #60cfff20;color:#fff;font-size:clamp(28px,7vw,43px);font-weight:900;transition:transform .15s,background .2s}
+#knowledgeGame .alef-hunt-cell:active{transform:translateY(3px)}
+#knowledgeGame .alef-hunt-cell.found{background:linear-gradient(145deg,#145d65,#138d82);border-color:#6bffe0;color:#fff;box-shadow:0 0 20px #38e6c688}
+#knowledgeGame .alef-hunt-cell.miss{background:#71334d;border-color:#ff8da0;animation:alefMiss .35s}
+#knowledgeGame .alef-hunt-count{text-align:center;margin:15px 0 0;color:#d9f3ff;font-size:18px;font-weight:900}
+#knowledgeGame .alef-quiz-progress{text-align:center;color:#a9dfff;font-weight:900;margin-bottom:12px}
+#knowledgeGame .alef-quiz-question{text-align:center;color:#f0f8ff;font-size:clamp(21px,4vw,29px);font-weight:900;margin:12px 0 20px}
+#knowledgeGame .alef-quiz-question strong{font-size:1.55em}
+#knowledgeGame .alef-a{color:#55bdff!important;text-shadow:0 0 12px #39aaff88}
+#knowledgeGame .alef-e{color:#ff6876!important;text-shadow:0 0 12px #ff526888}
+#knowledgeGame .alef-quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#knowledgeGame .alef-quiz-option{min-height:130px;padding:12px 8px;border:2px solid #8bdcff88;border-radius:20px;background:linear-gradient(145deg,#253b70,#14244e);color:#f4fbff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-family:inherit;font-weight:900;font-size:clamp(17px,3vw,23px);box-shadow:0 5px 0 #080f2b,0 0 18px #60cfff18;transition:.18s}
+#knowledgeGame .alef-quiz-emoji{font-size:clamp(32px,7vw,48px)}
+#knowledgeGame .alef-quiz-option.correct{background:linear-gradient(145deg,#176c68,#164e61);border-color:#6bffe0;box-shadow:0 0 22px #38e6c688}
+#knowledgeGame .alef-quiz-option.wrong{border-color:#ff7188;background:#63334e;animation:alefMiss .35s}
+#knowledgeGame .alef-quiz-option:disabled{opacity:1}
+#knowledgeGame .alef-quiz-result{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#eaf7ff;font-size:30px}
+#knowledgeGame .alef-quiz-result strong{font-size:42px;color:#70d5ff}
+@keyframes alefMiss{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:600px){#knowledgeGame .alef-hunt-grid{gap:7px}#knowledgeGame .alef-hunt-cell{border-radius:13px}#knowledgeGame .alef-quiz-option{min-height:112px}}
+
+/* نوار بالایی خلوت و منوی پروفایل */
+.topbar{min-height:64px;justify-content:center;padding:10px 76px}
+.topbar .brand{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+.topbar .stats{position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.profile-avatar{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;padding:0;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fff,#d5f7f5);border:3px solid #fff;box-shadow:0 3px 10px #003d5a55;color:#075b91;font-size:25px;z-index:7}
+.profile-avatar img{width:100%;height:100%;object-fit:cover}
+.profile-menu{position:absolute;left:12px;top:calc(100% + 9px);width:min(270px,calc(100vw - 24px));padding:9px;background:#fffdf1;border:2px solid #fff;border-radius:20px;box-shadow:0 12px 32px #00334f55;display:none;z-index:30;color:#174b65}
+.profile-menu.open{display:block;animation:profileMenuIn .16s ease-out}
+@keyframes profileMenuIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.profile-menu-heading{padding:9px 12px 12px;border-bottom:1px solid #d9eeee;margin-bottom:6px;text-align:right}
+.profile-menu-heading span{display:block;font-weight:900;color:#075b91;font-size:17px}
+.profile-menu-heading small{color:#648797;font-size:12px}
+.profile-menu button{display:block;width:100%;text-align:right;padding:10px 12px;border-radius:12px;background:transparent;color:#174b65;font-weight:800;font-size:15px}
+.profile-menu button:hover,.profile-menu button:focus-visible{background:#e8f8f6}
+.profile-menu button.danger{color:#b34c43;border-top:1px solid #f1dfd9;margin-top:5px;padding-top:13px}
+.home-quick-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;width:min(100%,620px);margin:14px auto 4px;padding:0 12px}
+.home-quick-actions .action{min-width:160px}
+@media(max-width:420px){.home-quick-actions{gap:8px}.home-quick-actions .action{flex:1;min-width:135px}}
+.settings-panel{margin:5px 3px 2px;padding:7px;background:#eef9f7;border:1px solid #d5eeea;border-radius:14px}
+.settings-panel[hidden]{display:none}
+.settings-caption{padding:5px 10px 7px;color:#648797;font-size:12px;font-weight:900}
+.adventure-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.achievement-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.achievement-card{padding:13px 9px;border-radius:16px;background:#f2f8f6;border:2px solid #d8e9e5;text-align:center;color:#537080}
+.achievement-card.earned{background:#fff8d9;border-color:#f1ce68;color:#75520b}
+.achievement-card .badge-icon{font-size:30px;display:block;margin-bottom:5px}
+.achievement-card b{display:block;font-size:13px}
+.achievement-card small{display:block;margin-top:4px;font-size:11px}
+.avatar-choice-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.avatar-choice{padding:9px 3px;border:2px solid #d8ece8;border-radius:14px;background:#f4fbf9;font-size:27px}
+.avatar-choice.selected{border-color:#0b8d9c;background:#dff7f2}
+.avatar-choice small{display:block;font-size:10px;font-weight:800}
+@media(max-width:600px){.topbar{min-height:58px;padding:8px 62px}.topbar .brand{font-size:18px}.topbar .stats{right:7px;gap:4px}.topbar .pill{padding:6px 7px;font-size:11px}.profile-avatar{left:8px;width:40px;height:40px;font-size:22px}}
+
+#knowledgeGame.knowledge-alef-mode #knowledgePrompt,#knowledgeGame.knowledge-alef-mode #knowledgeFeedback{display:none!important}
+#knowledgeGame .knowledge-alef-lab{display:flex;flex-direction:column;align-items:center;gap:18px;padding:14px 4px 22px}
+#knowledgeGame .knowledge-alef-art{width:clamp(142px,39vw,184px);height:clamp(142px,39vw,184px);display:grid;place-items:center;overflow:hidden;padding:12px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#527aa1 0,#243d69 48%,#101d3c 100%);border:2px solid #8ceaff;box-shadow:0 0 0 5px #57c9ed20,0 0 28px #48dfff55,inset 0 0 24px #9eeaff35}
+#knowledgeGame .knowledge-alef-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 5px 8px #06132b88)}
+#knowledgeGame .knowledge-alef-art svg{width:100%!important;height:100%!important;max-width:100%;max-height:100%}
+#knowledgeGame .knowledge-alef-word{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;min-height:70px;padding:8px 14px;border-radius:22px;background:linear-gradient(145deg,#182e53cc,#0c1b39dd);border:1px solid #7edcf477;box-shadow:inset 0 0 20px #4bdcff17,0 7px 20px #02081755;color:#fff;font-size:clamp(32px,8vw,48px);font-weight:900}
+#knowledgeGame .knowledge-alef-fixed{padding:3px 1px;color:#fff4c2}
+#knowledgeGame .knowledge-alef-slot{min-width:55px;min-height:60px;padding:2px 8px;border:2px dashed #79dcf5;border-radius:15px;background:linear-gradient(145deg,#18385d,#101e40);color:#eafaff;font-size:clamp(29px,7vw,39px)}
+#knowledgeGame .knowledge-alef-slot.filled{border-style:solid;border-color:#ffe28b;background:linear-gradient(145deg,#395b85,#182e55);color:#fff3b0}
+#knowledgeGame .knowledge-alef-slot.wrong{border-color:#ff8297;background:linear-gradient(145deg,#873d60,#512747)}
+#knowledgeGame .knowledge-alef-crystals{display:flex;justify-content:center;gap:28px}
+#knowledgeGame .knowledge-alef-crystal{width:88px;height:88px;clip-path:polygon(50% 0,94% 25%,100% 72%,50% 100%,0 72%,6% 25%);border:0;background:linear-gradient(145deg,#315b89,#15264d);color:#f4fcff;font-size:40px;font-weight:900;filter:drop-shadow(0 0 9px #48dfff66);transition:.18s}
+#knowledgeGame .knowledge-alef-crystal.selected{background:linear-gradient(145deg,#a28a48,#594331);color:#fff3b2;filter:drop-shadow(0 0 13px #ffdf78);transform:scale(1.08)}
+
+#knowledgeGame .knowledge-alef-crystal{clip-path:none!important;border:2px solid #8ceaff!important;border-radius:50%!important;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 0 0 4px #57c9ed20,0 0 22px #48dfff55,inset 0 0 18px #9eeaff35}
+#knowledgeGame .knowledge-alef-crystal.dragging{opacity:.35;cursor:grabbing}
+.knowledge-alef-drag-ghost{position:fixed!important;z-index:99999!important;left:0;top:0;width:88px!important;height:88px!important;margin:0!important;pointer-events:none!important;transform:translate(-50%,-50%) scale(1.08);border-radius:50%!important;clip-path:none!important;opacity:.96;box-shadow:0 8px 28px #02081799,0 0 24px #48dfff99}
+
+.extra-combo-grid,.extra-balloon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:650px;margin:12px auto}
+.combination-options.combination-extra-options{display:block;width:100%;max-width:650px;margin:18px auto}
+.extra-combo-grid{direction:rtl;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:stretch}
+.extra-picture-option{min-height:110px!important}
+.extra-balloon{position:relative;width:min(100%,116px);height:150px;min-height:0;justify-self:center;aspect-ratio:0.77;border-radius:50% 50% 48% 48% / 43% 43% 57% 57%;background:radial-gradient(ellipse at 32% 22%,#ffffffd9 0 4%,#fff7 8%,transparent 25%),radial-gradient(ellipse at 68% 72%,#d94d6b30,transparent 55%),linear-gradient(145deg,#ffdf72 5%,#ff9bb5 72%,#f4779b);border:2px solid #fff;box-shadow:inset -9px -12px 18px #d94d6b35,inset 5px 5px 12px #fff6,0 6px 13px #075b9130;color:#174b65;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 5px 14px;font-size:clamp(18px,4vw,25px);transition:transform .18s,opacity .18s}
+.extra-balloon:before{content:'';position:absolute;bottom:-8px;left:calc(50% - 6px);width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:10px solid #f59bb0;filter:drop-shadow(0 1px 1px #b84d6b66)}
+.extra-balloon:after{content:'';position:absolute;bottom:-29px;left:50%;height:22px;border-left:1.5px solid #9aa8b4;transform:rotate(3deg)}
+.extra-balloon span{font-size:36px}.extra-balloon.correct{background:transparent;border:0;box-shadow:none;opacity:0;transform:scale(1.45)}.extra-balloon.wrong{animation:extraShake .25s}.extra-balloon:disabled{cursor:default;pointer-events:none}
+@keyframes extraShake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media(max-width:420px){.extra-combo-grid,.extra-balloon-grid{gap:8px}.extra-balloon{width:min(100%,100px);height:128px}.extra-balloon span{font-size:30px}}
+
+/* مرور تصادفی فقط تمرین‌های مستقل را نمایش می‌دهد. */
+body.random-review-active #knowledgeGame .progressline,body.random-review-active #combinationGame .progressline{display:none!important;}
+
+/* Extracted from index.html: inline style block 2 id="knowledge-external-games-style" */
+.knowledge-external-wrap{width:100%;display:flex;flex-direction:column;gap:12px}
+.knowledge-external-title{font-size:clamp(18px,3vw,24px);font-weight:900;color:#dff8ff;text-align:center}
+.knowledge-external-frame{display:block;width:100%;height:min(68vh,760px);min-height:480px;border:1px solid #8bdcff88;border-radius:20px;background:#fff;box-shadow:0 8px 26px #02071966}
+.knowledge-external-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;color:#b9d9f5;font-size:14px}
+#knowledgeStages .stage small{display:block;line-height:1.35;margin-top:7px;font-size:12px}
+@media(max-width:600px){.knowledge-external-frame{height:68vh;min-height:420px}}
+
+/* Extracted from index.html: inline style block 3 */
+/* بهینه‌سازی نمایشگرهای موبایل و ناحیه امن دستگاه */
+html{-webkit-text-size-adjust:100%;min-height:100%}
+body{min-height:100svh;padding-bottom:env(safe-area-inset-bottom)}
+.app{min-height:100svh}
+button,input{touch-action:manipulation}
+@media(max-width:600px){
+ .topbar{padding-top:calc(9px + env(safe-area-inset-top))}
+ .map-shell{height:62dvh;min-height:min(400px,calc(100svh - 210px))}
+}
+@media(max-width:380px){
+ .main{padding:7px}
+ .game-actions{gap:7px}
+ .game-actions .action{padding:10px 12px}
+ .knowledge-choice-grid{gap:7px}
+}
+
+/* Extracted from index.html: inline style block 4 */
+'+":host{display:block;width:100%;}\n\n\n  * {\n    margin: 0;\n    padding: 0;\n    box-sizing: border-box;\n    -webkit-tap-highlight-color: transparent;\n    user-select: none;\n  }\n\n  body {\n    font-family: 'Vazirmatn', sans-serif;\n    overflow: hidden;\n    touch-action: manipulation;\n    background: #0a0e2a;\n  }\n\n  .game-container{width:100%;height:min(760px,calc(100dvh - 190px));min-height:440px;max-width:500px;margin:0 auto;position:relative;overflow:hidden;background:linear-gradient(180deg,#0a0e2a 0%,#1a1a4e 30%,#0d1b3e 60%,#162447 100%);}\n\n  /* === NIGHT SKY === */\n  .sky {\n    position: absolute;\n    width: 100%;\n    height: 100%;\n    z-index: 0;\n  }\n\n  .star {\n    position: absolute;\n    border-radius: 50%;\n    background: #fff;\n    animation: twinkle var(--dur) ease-in-out infinite alternate;\n  }\n\n  @keyframes twinkle {\n    0% { opacity: 0.2; transform: scale(0.8); }\n    100% { opacity: 1; transform: scale(1.2); }\n  }\n\n  .moon {\n    position: absolute;\n    top: 5%;\n    left: 10%;\n    width: 60px;\n    height: 60px;\n    border-radius: 50%;\n    background: radial-gradient(circle at 35% 35%, #fff9c4, #ffe082, #ffcc02);\n    box-shadow: 0 0 30px 10px rgba(255, 235, 59, 0.3), 0 0 60px 20px rgba(255, 235, 59, 0.15);\n    z-index: 1;\n  }\n\n  .moon::after {\n    content: '';\n    position: absolute;\n    top: 8px;\n    left: 15px;\n    width: 45px;\n    height: 45px;\n    border-radius: 50%;\n    background: radial-gradient(circle at 50% 50%, rgba(255,248,180,0.3), transparent);\n  }\n\n  .cloud {\n    position: absolute;\n    background: rgba(255,255,255,0.08);\n    border-radius: 50px;\n    z-index: 1;\n    animation: floatCloud linear infinite;\n  }\n\n  @keyframes floatCloud {\n    0% { transform: translateX(0); }\n    100% { transform: translateX(-120%); }\n  }\n\n  .planet {\n    position: absolute;\n    border-radius: 50%;\n    z-index: 1;\n  }\n\n  .planet-1 {\n    width: 25px; height: 25px;\n    top: 12%; right: 15%;\n    background: radial-gradient(circle at 30% 30%, #62cfff, #315a9a);\n    box-shadow: 0 0 15px rgba(255,112,67,0.4);\n    animation: floatPlanet 6s ease-in-out infinite;\n  }\n\n  .planet-2 {\n    width: 18px; height: 18px;\n    top: 20%; right: 40%;\n    background: radial-gradient(circle at 30% 30%, #a7a0ff, #6556a8);\n    box-shadow: 0 0 12px rgba(171,71,188,0.4);\n    animation: floatPlanet 8s ease-in-out infinite reverse;\n  }\n\n  @keyframes floatPlanet {\n    0%, 100% { transform: translateY(0); }\n    50% { transform: translateY(-10px); }\n  }\n\n  /* فضای شفاف بالای بازی؛ جای نوار قبلی حفظ می‌شود و آسمان از پشت آن دیده می‌شود */\n  .top-clear-space {\n    height: 76px;\n    width: 100%;\n    flex: 0 0 76px;\n    position: relative;\n    z-index: 2;\n    background: transparent !important;\n    pointer-events: none;\n  }\n\n  /* === BUS === */\n  .bus-area {\n    position: relative;\n    z-index: 5;\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    padding: 10px 20px;\n    flex: 0 0 auto;\n  }\n\n  .bus-wrapper {\n    position: relative;\n    width: 90%;\n    max-width: 360px;\n    perspective: 800px;\n  }\n\n  .bus {\n    position: relative;\n    width: 100%;\n    height: 160px;\n    transform: rotateX(5deg);\n    transform-style: preserve-3d;\n    transition: transform 0.5s;\n  }\n\n  .bus-body {\n    position: absolute;\n    width: 100%;\n    height: 120px;\n    bottom: 20px;\n    background: linear-gradient(180deg, \n      rgba(100, 200, 255, 0.4) 0%, \n      rgba(60, 150, 255, 0.3) 30%,\n      rgba(40, 120, 220, 0.5) 70%,\n      rgba(30, 80, 180, 0.6) 100%\n    );\n    border-radius: 20px 20px 15px 15px;\n    border: 2px solid rgba(255,255,255,0.3);\n    backdrop-filter: blur(10px);\n    box-shadow: \n      0 10px 40px rgba(0,100,255,0.3),\n      inset 0 2px 0 rgba(255,255,255,0.3),\n      inset 0 -5px 15px rgba(0,50,150,0.3),\n      0 0 60px rgba(100,200,255,0.15);\n    overflow: hidden;\n  }\n\n  .bus-body::before {\n    content: '';\n    position: absolute;\n    top: 0;\n    left: 0;\n    right: 0;\n    height: 40%;\n    background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);\n    border-radius: 20px 20px 0 0;\n  }\n\n  .bus-body::after {\n    content: '';\n    position: absolute;\n    top: 10px;\n    left: 15px;\n    width: 40%;\n    height: 20px;\n    background: rgba(255,255,255,0.15);\n    border-radius: 10px;\n    transform: skewX(-15deg);\n  }\n\n  .bus-roof {\n    position: absolute;\n    width: 85%;\n    height: 30px;\n    top: 0;\n    left: 7.5%;\n    background: linear-gradient(180deg, rgba(120,220,255,0.5), rgba(80,180,255,0.4));\n    border-radius: 15px 15px 0 0;\n    border: 2px solid rgba(255,255,255,0.25);\n    border-bottom: none;\n    box-shadow: 0 -5px 20px rgba(100,200,255,0.2);\n  }\n\n  .bus-window {\n    position: absolute;\n    top: 15px;\n    height: 45px;\n    background: linear-gradient(180deg, rgba(200,240,255,0.3), rgba(100,200,255,0.15));\n    border: 2px solid rgba(255,255,255,0.25);\n    border-radius: 10px;\n    box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);\n  }\n\n  .bus-window-1 { left: 8%; width: 22%; }\n  .bus-window-2 { left: 34%; width: 22%; }\n  .bus-window-3 { left: 60%; width: 22%; }\n\n  .bus-word {\n    position: absolute;\n    bottom: 15px;\n    left: 50%;\n    transform: translateX(-50%);\n    font-size: 36px;\n    font-weight: 900;\n    color: #fff;\n    text-shadow: \n      0 0 10px rgba(255,255,255,0.8),\n      0 0 20px rgba(100,200,255,0.6),\n      0 2px 4px rgba(0,0,0,0.3);\n    letter-spacing: 4px;\n    white-space: nowrap;\n  }\n\n  .bus-wheel {\n    position: absolute;\n    bottom: 0;\n    width: 40px;\n    height: 40px;\n    border-radius: 50%;\n    background: radial-gradient(circle at 40% 40%, #555, #222);\n    border: 3px solid #666;\n    box-shadow: 0 3px 10px rgba(0,0,0,0.5);\n  }\n\n  .bus-wheel::after {\n    content: '';\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    transform: translate(-50%, -50%);\n    width: 16px;\n    height: 16px;\n    border-radius: 50%;\n    background: radial-gradient(circle at 40% 40%, #999, #555);\n  }\n\n  .bus-wheel-1 { left: 15%; }\n  .bus-wheel-2 { right: 15%; }\n\n  .bus-headlight {\n    position: absolute;\n    bottom: 35px;\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: radial-gradient(circle, #fff9c4, #ffeb3b);\n    box-shadow: 0 0 15px 5px rgba(255,235,59,0.5);\n    animation: headlightPulse 2s ease-in-out infinite;\n  }\n\n  .bus-headlight-l { left: 5px; }\n  .bus-headlight-r { right: 5px; }\n\n  @keyframes headlightPulse {\n    0%, 100% { box-shadow: 0 0 15px 5px rgba(255,235,59,0.5); }\n    50% { box-shadow: 0 0 25px 10px rgba(255,235,59,0.7); }\n  }\n\n  .bus-glow {\n    position: absolute;\n    bottom: -10px;\n    left: 5%;\n    width: 90%;\n    height: 30px;\n    background: radial-gradient(ellipse, rgba(100,200,255,0.3), transparent);\n    filter: blur(10px);\n  }\n\n  /* === CIRCLES (Sound Slots) === */\n  .circles-area {\n    position: relative;\n    z-index: 10;\n    display: flex;\n    flex-wrap: nowrap;\n    justify-content: space-evenly;\n    align-items: center;\n    gap: clamp(3px, 1vw, 8px);\n    padding: 15px 4px 8px;\n    width: 100%;\n  }\n\n  .sound-circle {\n    flex: 0 1 56px;\n    width: clamp(36px, 10vw, 56px);\n    min-width: 0;\n    height: auto;\n    aspect-ratio: 1;\n    border-radius: 50%;\n    background: radial-gradient(circle at 40% 35%, rgba(255,255,255,0.15), rgba(100,200,255,0.08));\n    border: 3px solid rgba(255,255,255,0.3);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 22px;\n    font-weight: 900;\n    color: #fff;\n    position: relative;\n    cursor: pointer;\n    transition: all 0.3s;\n    box-shadow: \n      0 0 15px rgba(100,200,255,0.2),\n      inset 0 0 15px rgba(100,200,255,0.1);\n    animation: circlePulse 2s ease-in-out infinite;\n  }\n\n  .sound-circle::before {\n    content: '';\n    position: absolute;\n    top: -3px;\n    left: -3px;\n    right: -3px;\n    bottom: -3px;\n    border-radius: 50%;\n    border: 2px solid transparent;\n    background: conic-gradient(from 0deg, transparent, rgba(100,200,255,0.3), transparent, rgba(100,200,255,0.3), transparent) border-box;\n    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);\n    -webkit-mask-composite: xor;\n    mask-composite: exclude;\n    animation: rotateBorder 4s linear infinite;\n  }\n\n  @keyframes circlePulse {\n    0%, 100% { box-shadow: 0 0 15px rgba(100,200,255,0.2), inset 0 0 15px rgba(100,200,255,0.1); }\n    50% { box-shadow: 0 0 25px rgba(100,200,255,0.4), inset 0 0 20px rgba(100,200,255,0.2); }\n  }\n\n  @keyframes rotateBorder {\n    0% { transform: rotate(0deg); }\n    100% { transform: rotate(360deg); }\n  }\n\n  .sound-circle.filled {\n    background: radial-gradient(circle at 40% 35%, rgba(0,230,118,0.3), rgba(0,200,100,0.15));\n    border-color: rgba(0,230,118,0.6);\n    box-shadow: 0 0 20px rgba(0,230,118,0.4), inset 0 0 15px rgba(0,230,118,0.2);\n    animation: none;\n  }\n\n  .sound-circle.filled::before {\n    display: none;\n  }\n\n  .sound-circle.highlight {\n    border-color: rgba(255,235,59,0.8);\n    box-shadow: 0 0 30px rgba(255,235,59,0.5), inset 0 0 20px rgba(255,235,59,0.2);\n    transform: scale(1.1);\n  }\n\n  .sound-circle.wrong {\n    animation: shake 0.5s ease-in-out;\n    border-color: rgba(255,82,82,0.8);\n    box-shadow: 0 0 20px rgba(255,82,82,0.5);\n  }\n\n  .sound-circle.correct-glow {\n    background: radial-gradient(circle at 40% 35%, rgba(255,235,59,0.5), rgba(255,200,0,0.3));\n    border-color: rgba(255,235,59,0.9);\n    box-shadow: 0 0 30px rgba(255,235,59,0.7), inset 0 0 20px rgba(255,235,59,0.3);\n    transform: scale(1.15);\n    animation: celebrateGlow 0.6s ease-in-out;\n  }\n\n  @keyframes celebrateGlow {\n    0% { transform: scale(1); }\n    50% { transform: scale(1.25); }\n    100% { transform: scale(1.15); }\n  }\n\n  @keyframes shake {\n    0%, 100% { transform: translateX(0); }\n    20% { transform: translateX(-8px); }\n    40% { transform: translateX(8px); }\n    60% { transform: translateX(-5px); }\n    80% { transform: translateX(5px); }\n  }\n\n  /* === SOUND CARDS === */\n  .cards-area {\n    position: relative;\n    z-index: 10;\n    flex: 1;\n    display: flex;\n    flex-wrap: nowrap;\n    justify-content: space-evenly;\n    align-items: center;\n    gap: clamp(4px, 1.5vw, 10px);\n    padding: 10px 6px;\n    min-height: 110px;\n    width: 100%;\n    overflow: visible;\n  }\n\n  .sound-card {\n    flex: 0 1 62px;\n    width: clamp(42px, 12vw, 62px);\n    min-width: 0;\n    max-width: 62px;\n    height: auto;\n    aspect-ratio: 1;\n    border-radius: 50%;\n    background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));\n    border: 2px solid rgba(255,255,255,0.35);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 24px;\n    font-weight: 900;\n    color: #fff;\n    cursor: grab;\n    position: relative;\n    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);\n    backdrop-filter: blur(5px);\n    box-shadow: \n      0 5px 20px rgba(0,0,0,0.3),\n      0 0 15px rgba(100,200,255,0.2),\n      inset 0 1px 0 rgba(255,255,255,0.3);\n    animation: floatCard var(--float-dur, 3s) ease-in-out infinite;\n    animation-delay: var(--float-delay, 0s);\n  }\n\n  .sound-card::before {\n    content: '';\n    position: absolute;\n    top: 5px;\n    left: 10px;\n    width: 20px;\n    height: 10px;\n    background: rgba(255,255,255,0.2);\n    border-radius: 50%;\n    transform: rotate(-20deg);\n  }\n\n  @keyframes floatCard {\n    0%, 100% { transform: translateY(0) rotate(0deg); }\n    25% { transform: translateY(-5px) rotate(2deg); }\n    75% { transform: translateY(3px) rotate(-1deg); }\n  }\n\n  .sound-card:active, .sound-card.dragging {\n    cursor: grabbing;\n    transform: scale(1.2) !important;\n    box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 30px rgba(100,200,255,0.4);\n    z-index: 100;\n    animation: none;\n  }\n\n  .sound-card.selected {\n    border-color: rgba(255,235,59,0.9);\n    box-shadow: 0 0 25px rgba(255,235,59,0.5), 0 5px 20px rgba(0,0,0,0.3);\n    transform: scale(1.15);\n    animation: none;\n  }\n\n  .sound-card.used {\n    opacity: 0;\n    transform: scale(0) !important;\n    pointer-events: none;\n    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);\n  }\n\n  /* === MESSAGE === */\n  .message-overlay {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 100%;\n    z-index: 50;\n    display: none;\n    align-items: center;\n    justify-content: center;\n    background: rgba(0,0,0,0.5);\n    backdrop-filter: blur(5px);\n  }\n\n  .message-overlay.show {\n    display: flex;\n    animation: fadeIn 0.3s ease;\n  }\n\n  @keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n  }\n\n  .message-box {\n    background: linear-gradient(135deg, #1a237e, #283593);\n    border: 3px solid rgba(255,255,255,0.3);\n    border-radius: 25px;\n    padding: 30px 40px;\n    text-align: center;\n    box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(100,200,255,0.2);\n    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);\n  }\n\n  @keyframes popIn {\n    0% { transform: scale(0.5); opacity: 0; }\n    100% { transform: scale(1); opacity: 1; }\n  }\n\n  .message-box .emoji {\n    font-size: 50px;\n    margin-bottom: 10px;\n  }\n\n  .message-box .text {\n    font-size: 22px;\n    font-weight: 900;\n    color: #fff;\n    text-shadow: 0 2px 10px rgba(0,0,0,0.3);\n    line-height: 1.6;\n  }\n\n  /* === BUS ANIMATION === */\n  .bus-wrapper.driving {\n    animation: busDrive 1.5s ease-in-out forwards;\n  }\n\n  @keyframes busDrive {\n    0% { transform: translateX(0) scale(1); opacity: 1; }\n    50% { transform: translateX(-30px) scale(0.95); opacity: 0.8; }\n    100% { transform: translateX(120%) scale(0.8); opacity: 0; }\n  }\n\n  .bus-wrapper.arrive {\n    animation: busArrive 0.8s ease-out forwards;\n  }\n\n  @keyframes busArrive {\n    0% { transform: translateX(-120%) scale(0.8); opacity: 0; }\n    100% { transform: translateX(0) scale(1); opacity: 1; }\n  }\n\n  /* === RESPONSIVE === */\n  @media (max-height: 700px) {\n    .bus { height: 130px; }\n    .bus-body { height: 100px; }\n    .bus-word { font-size: 28px; bottom: 10px; }\n    .sound-circle { width: 48px; height: 48px; font-size: 18px; }\n    .sound-card { width: 54px; height: 54px; font-size: 20px; }\n    .circles-area { padding: 10px 10px 5px; gap: 10px; }\n    .cards-area { padding: 8px 15px; gap: 10px; min-height: 90px; }\n  }\n\n  @media (max-height: 600px) {\n    .bus { height: 110px; }\n    .bus-body { height: 85px; }\n    .bus-word { font-size: 24px; }\n\n  }\n\n  /* Drag ghost */\n  .drag-ghost {\n    position: fixed;\n    pointer-events: none;\n    z-index: 1000;\n    width: 62px;\n    height: 62px;\n    border-radius: 50%;\n    background: linear-gradient(135deg, rgba(255,255,255,0.3), rgba(255,255,255,0.1));\n    border: 2px solid rgba(255,235,59,0.8);\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    font-size: 24px;\n    font-weight: 900;\n    color: #fff;\n    box-shadow: 0 10px 40px rgba(0,0,0,0.4), 0 0 30px rgba(255,235,59,0.4);\n    transform: translate(-50%, -50%) scale(1.2);\n    font-family: 'Vazirmatn', sans-serif;\n  }\n\n  .instruction-text {\n    position: relative;\n    z-index: 10;\n    text-align: center;\n    color: rgba(255,255,255,0.7);\n    font-size: 13px;\n    font-weight: 700;\n    padding: 2px 0;\n  }\n\n\n.top-clear-space{display:none!important;}"+'\n
