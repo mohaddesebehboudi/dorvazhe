@@ -22,7 +22,7 @@
         const unlocked = state.teacherMode || displayIndex === 0 ||
           state.stageOrder.slice(0, displayIndex).every(id => !!state.data.combinationCompleted[id]);
         return `<button class="stage ${done ? 'done' : ''}" data-combination-stage="${stageId}" ${unlocked ? '' : 'disabled'}>
-          ${done ? '🦪' : unlocked ? '🧪' : '🔒'} آزمایش ${state.formatNumber(displayIndex + 1)}
+          ${done ? '🦪' : unlocked ? '🧪' : '🔒'} آزمایش ${config.formatNumber(displayIndex + 1)}
         </button>`;
       }).join('');
 
@@ -37,8 +37,8 @@
       const displayIndex = state.stageOrder.indexOf(stageId);
       $('combinationOptions').classList.add('combination-extra-options');
       $('combinationStudentLabel').textContent = 'دانشمند ' + (state.data.name || 'کوچولو') + ' 🔬';
-      $('combinationStageLabel').textContent = 'آزمایش ' + state.formatNumber(displayIndex + 1);
-      $('combinationRoundCount').textContent = state.formatNumber(displayIndex + 1) + ' از ' + state.formatNumber(state.stageOrder.length);
+      $('combinationStageLabel').textContent = 'آزمایش ' + config.formatNumber(displayIndex + 1);
+      $('combinationRoundCount').textContent = config.formatNumber(displayIndex + 1) + ' از ' + config.formatNumber(state.stageOrder.length);
       $('combinationTarget').textContent = question.mode === 'pictureQuiz'
         ? 'کلمه‌ای را که می‌بینی پیدا کن.'
         : 'بادکنک‌هایی که ترکیب «با» دارند را بترکان.';
@@ -101,8 +101,8 @@
       const round = state.rounds[state.index];
       $('combinationStudentLabel').textContent = 'دانشمند ' + (state.data.name || 'کوچولو') + ' 🔬';
       const displayIndex = state.stageOrder.indexOf(state.index);
-      $('combinationStageLabel').textContent = 'آزمایش ' + state.formatNumber(displayIndex + 1);
-      $('combinationRoundCount').textContent = state.formatNumber(displayIndex + 1) + ' از ' + state.formatNumber(state.stageOrder.length);
+      $('combinationStageLabel').textContent = 'آزمایش ' + config.formatNumber(displayIndex + 1);
+      $('combinationRoundCount').textContent = config.formatNumber(displayIndex + 1) + ' از ' + config.formatNumber(state.stageOrder.length);
       updateProgress(state.index);
       $('combinationTarget').textContent = round.t;
       $('combinationFeedback').textContent = '';
