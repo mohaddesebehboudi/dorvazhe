@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check js/systems/island-audio.js && node --check js/systems/backup.js && node --check js/systems/storage.js && node --check js/systems/mistake-review.js && node --check js/systems/review-model.js && node --check js/systems/statistics.js && node --check js/islands/word-building.js && node --check js/islands/word-building-ui.js && node --check js/islands/word-building-progress.js && node --check js/islands/sentence-building.js && node --check js/islands/sentence-building-ui.js && node --check js/app.js
+        run: node --check js/systems/island-audio.js && node --check js/systems/backup.js && node --check js/systems/storage.js && node --check js/systems/mistake-review.js && node --check js/systems/review-model.js && node --check js/systems/statistics.js && node --check js/islands/word-building.js && node --check js/islands/word-building-ui.js && node --check js/islands/word-building-progress.js && node --check js/islands/sentence-building.js && node --check js/islands/sentence-building-ui.js && node --check js/islands/sentence-building-progress.js && node --check js/app.js
       - name: Test backup service behavior
         run: node scripts/test-backup.mjs
       - name: Test storage service behavior
@@ -37,3 +37,5 @@ jobs:
         run: node scripts/test-sentence-building.mjs
       - name: Test sentence-building UI interactions
         run: node scripts/test-sentence-building-ui.mjs
+      - name: Test sentence-building progress workflow
+        run: node scripts/test-sentence-building-progress.mjs
