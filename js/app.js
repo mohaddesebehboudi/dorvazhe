@@ -8,6 +8,7 @@ function playerLogMetrics(){return {totalProgress:Object.values(data.completed||
 async function sendPlayerLog(action){if(!PLAYER_LOG_API||!data?.name)return {ok:false,disabled:true};try{const r=await fetch(PLAYER_LOG_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,username:data.name,metrics:playerLogMetrics()})});const result=await r.json();return {...result,status:r.status}}catch(error){return {ok:false,error:'ارتباط با سامانه ثبت اطلاعات برقرار نشد.'}}}
 function queuePlayerLog(){if(!PLAYER_LOG_API||!data?.name)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(async()=>{const r=await sendPlayerLog('sync');if(!r.ok&&!r.disabled)console.warn('Player log sync failed:',r.error||r.status)},1200)}
 const wordBuilding = window.DaryaWordBuilding;
+const wordBuildingProgress = window.DaryaWordBuildingProgress;
 const stages = wordBuilding.stages;
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 // سامانه صوتی جزیره‌ها با Web Audio؛ صدای بازی تشخیص صدا در فایل جداگانه دست‌نخورده می‌ماند.
