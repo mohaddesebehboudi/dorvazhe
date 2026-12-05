@@ -6,6 +6,7 @@ const sw = readFileSync('sw.js', 'utf8');
 const checks = [
   ['main stylesheet is linked', /<link[^>]+href=["']\.\/css\/app\.css["']/i.test(html)],
   ['audio system is linked before main script', html.indexOf('./js/systems/island-audio.js') >= 0 && html.indexOf('./js/systems/island-audio.js') < html.indexOf('./js/app.js')],
+  ['mistake review system is linked before main script', html.indexOf('./js/systems/mistake-review.js') >= 0 && html.indexOf('./js/systems/mistake-review.js') < html.indexOf('./js/app.js')],
   ['storage system is linked before main script', html.indexOf('./js/systems/storage.js') >= 0 && html.indexOf('./js/systems/storage.js') < html.indexOf('./js/app.js')],
   ['backup system is linked before main script', html.indexOf('./js/systems/backup.js') >= 0 && html.indexOf('./js/systems/backup.js') < html.indexOf('./js/app.js')],
   ['main script is linked', /<script[^>]+src=["']\.\/js\/app\.js["']/i.test(html)],
@@ -14,11 +15,13 @@ const checks = [
   ['audio system exists', existsSync('js/systems/island-audio.js')],
   ['backup system exists', existsSync('js/systems/backup.js')],
   ['storage system exists', existsSync('js/systems/storage.js')],
+  ['mistake review system exists', existsSync('js/systems/mistake-review.js')],
   ['stylesheet is cached by service worker', /['"]\.\/css\/app\.css['"]/.test(sw)],
   ['main script is cached by service worker', /['"]\.\/js\/app\.js['"]/.test(sw)],
   ['audio system is cached by service worker', /['"]\.\/js\/systems\/island-audio\.js['"]/.test(sw)],
   ['backup system is cached by service worker', /['"]\.\/js\/systems\/backup\.js['"]/.test(sw)],
   ['storage system is cached by service worker', /['"]\.\/js\/systems\/storage\.js['"]/.test(sw)],
+  ['mistake review system is cached by service worker', /['"]\.\/js\/systems\/mistake-review\.js['"]/.test(sw)],
   ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],
 ];
 
