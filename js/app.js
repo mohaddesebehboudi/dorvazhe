@@ -443,6 +443,7 @@ $('backStages').onclick = () => {if(reviewMode){renderReview();show('review');}e
 // ===============================
 
 const combinationData = window.DaryaCombination.create({formatNumber: fa});
+const combinationProgress = window.DaryaCombinationProgress;
 const combinationRounds = combinationData.rounds;
 const combinationStageOrder = combinationData.stageOrder;
 const combinationStageDisplayIndex = combinationData.getDisplayIndex;
@@ -659,87 +660,54 @@ function renderCombinationGame(){ combinationUI.renderGame(); }
 
 // بررسی پاسخ
 function checkCombination(){
-
   if(combinationSolved)return;
 
   const round=combinationRounds[combinationIndex];
+  const correctIds=round.items.map((item,index)=>item[2]?index:null).filter(id=>id!==null);
+  const result=combinationProgress.submit({
+    data,
+    stageId:combinationIndex,
+    chosenIds:combinationChosen,
+    correctIds,
+    attempts:combinationAttempts,
+    reviewMode:combinationReviewMode,
+    callbacks:{
+      markPearlFailure:key=>markPearlFailure(key),
+      recordReviewMistake:key=>recordReviewMistake(key),
+      playSuccess:()=>playIslandEffect('success'),
+      resolveReview:key=>resolveReviewMistake(key),
+      awardPearl:(key,awarded,stageId)=>awardStagePearl(key,awarded,stageId),
+      save
+    }
+  });
+  combinationAttempts=result.attempts;
 
-  const correctIds=new Set(
-    round.items.map((item,i)=>item[2]?i:null).filter(id=>id!==null)
-  );
-
-  data.stats.attempts++;
-
-  let isCorrect=
-    combinationChosen.size===correctIds.size&&
-    [...correctIds].every(id=>combinationChosen.has(id));
-
-  if(!isCorrect){
-
-    markPearlFailure('combination_'+combinationIndex);
-    if(combinationChosen.size)recordReviewMistake('combination_'+combinationIndex);
-    combinationAttempts++;
-    data.stats.wrong++;
-    data.streak=0;
-
+  if(!result.correct){
     document.querySelectorAll('[data-combination-option]').forEach(button=>{
-
       const id=Number(button.dataset.combinationOption);
-
-      // فقط انتخاب‌های اشتباه خود دانش‌آموز مشخص می‌شوند؛ پاسخ درست افشا نمی‌شود.
-      if(combinationChosen.has(id)){
-        const item=combinationItems.find(x=>x.id===id);
-        if(item && !item.correct)button.classList.add('wrong');
-      }
-
+      if(result.wrongIds.includes(id))button.classList.add('wrong');
     });
-
     $('combinationFeedback').textContent=combinationChosen.size===0
       ?'هنوز گزینه‌ای انتخاب نکردی. دوباره تلاش کن.'
       :'هنوز درست نشده! دوباره به ترکیب نگاه کن.';
-
     $('combinationFeedback').className='feedback soft';
-
-    save();
     return;
   }
 
-
-  // پاسخ صحیح
   combinationSolved=true;
-  playIslandEffect('success');
-
-  data.stats.correct++;
-  data.streak++;
-
-  if(combinationReviewMode){resolveReviewMistake('combination_'+combinationIndex);}
-  else{let wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
-
-  save();
-
   $('combinationFeedback').textContent='';
   $('combinationFeedback').className='feedback';
-
   document.querySelectorAll('[data-combination-option]').forEach(button=>{
-
-    let id=Number(button.dataset.combinationOption);
-    let item=combinationItems.find(x=>x.id===id);
-
+    const id=Number(button.dataset.combinationOption);
+    const item=combinationItems.find(x=>x.id===id);
     button.classList.remove('selected');
-
-    if(item.correct){
-      button.classList.add('correct');
-    }
-
+    if(item.correct)button.classList.add('correct');
     button.disabled=true;
   });
-
   rainReward();
-
   $('combinationCheck').classList.add('hidden');
   $('combinationNext').classList.remove('hidden');
 }
-
 
 // آزمایش بعدی
 function nextCombinationStage(){
