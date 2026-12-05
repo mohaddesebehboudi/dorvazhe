@@ -5,7 +5,7 @@ const sw = readFileSync('sw.js', 'utf8');
 
 const checks = [
   ['main stylesheet is linked', /<link[^>]+href=["']\.\/css\/app\.css["']/i.test(html)],
-  ['audio system is linked before main script', /<script[^>]+src=["']\.\/js\/systems\/island-audio\.js["'][^>]*>\s*<\/script>\s*<script[^>]+src=["']\.\/js\/app\.js["']/i.test(html)],
+  ['audio system is linked before main script', html.indexOf('./js/systems/island-audio.js') >= 0 && html.indexOf('./js/systems/island-audio.js') < html.indexOf('./js/app.js')],
   ['backup system is linked before main script', /<script[^>]+src=["']\.\/js\/systems\/backup\.js["'][^>]*>\s*<\/script>\s*<script[^>]+src=["']\.\/js\/app\.js["']/i.test(html)],
   ['main script is linked', /<script[^>]+src=["']\.\/js\/app\.js["']/i.test(html)],
   ['stylesheet exists', existsSync('css/app.css')],
