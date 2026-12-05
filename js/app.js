@@ -1477,18 +1477,8 @@ function setReviewTab(tab){const random=tab==='random';$('randomReviewPanel').hi
 $('randomReviewTab').onclick=()=>setReviewTab('random');$('mistakesReviewTab').onclick=()=>setReviewTab('mistakes');
 function renderReview(){
  setReviewTab('mistakes');randomReviewMode=false;document.body.classList.remove('random-review-active');
- const keys=Object.keys(data.mistakes||{});
- const labels={sentence_:['جمله‌سازی',sentenceStageOrder],combination_:['ترکیب‌ها',combinationStageOrder],knowledge_:['دانایی',knowledgeStageOrder],spelling_:['املا',spellingStageOrder]};
- function label(key){
-  const prefix=Object.keys(labels).find(p=>key.startsWith(p));
-  const stageId=Number(prefix?key.slice(prefix.length):key.replace(/^word_/,'')); 
-  const order=prefix?labels[prefix][1]:wordStageOrder;
-  const title=prefix?labels[prefix][0]:'واژه‌سازی';
-  const displayIndex=order.indexOf(stageId);
-  return title+' · مرحله '+fa(displayIndex>=0?displayIndex+1:stageId+1);
- }
- $('reviewList').innerHTML=keys.length?'<div class="stage-list">'+keys.map(k=>'<button class="stage" type="button" data-review="'+esc(k)+'">🔁 '+esc(label(k))+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
- document.querySelectorAll('[data-review]').forEach(b=>b.onclick=()=>startReviewItem(b.dataset.review));
+ const reviewItems=window.DaryaReviewModel.buildItems(data.mistakes,{word:wordStageOrder,sentence:sentenceStageOrder,combination:combinationStageOrder,knowledge:knowledgeStageOrder,spelling:spellingStageOrder});
+ $('reviewList').innerHTML=reviewItems.length?'<div class="stage-list">'+reviewItems.map(item=>'<button class="stage" type="button" data-review="'+esc(item.key)+'">🔁 '+esc(item.label)+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
  const n=getUnlockedReviewStages().length;$('randomReviewInfo').textContent=n?fa(n)+' تمرین مستقل برای مرور آماده است.':'هنوز تمرین مستقلی برای مرور تصادفی تعریف نشده است.';
 }
 function getUnlockedReviewStages(){return bonusReviewQuestions.map(q=>'bonus_'+q.id).concat(bonusKnowledgeQuestions.map(q=>'bonus_'+q.id));}
@@ -2356,19 +2346,13 @@ $('knowledgeRetry').onclick=()=>{if(bonusKnowledgeReviewActive){startBonusKnowle
 $('backKnowledgeStages').onclick=()=>{stopKnowledgeSoundGame();clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);if(bonusKnowledgeReviewActive){bonusKnowledgeReviewActive=false;randomReviewMode=false;randomReviewQueue=[];document.body.classList.remove('random-review-active');renderReview();show('review');}else if(knowledgeReviewMode){renderReview();show('review');}else{renderKnowledgeStages();show('knowledgeStages');}};
 
 function renderAdventure(){
- const islandCounts={
-  word:Object.values(data.completed).filter(Boolean).length,
-  sentence:Object.values(data.sentenceCompleted).filter(Boolean).length,
-  combination:Object.values(data.combinationCompleted).filter(Boolean).length,
-  knowledge:Object.values(data.knowledgeCompleted).filter(Boolean).length,
-  spelling:Object.values(data.spellingCompleted||{}).filter(Boolean).length
- };
- const done=Object.values(islandCounts).reduce((sum,n)=>sum+n,0);
+ const report=window.DaryaStatistics.buildReport(data,{word:stages.length,sentence:sentences.length,combination:combinationRounds.length,knowledge:knowledgeStageOrder.length,spelling:spellingWords.length},knowledgeStageOrder);
+ const islandCounts=report.islandCounts,done=report.completedStages;
  const islands=[
   {label:'جزیره واژه‌سازی',icon:'🏭',completed:islandCounts.word,total:stages.length},
   {label:'جزیره جمله‌سازی',icon:'📚',completed:islandCounts.sentence,total:sentences.length},
   {label:'جزیره ترکیب‌ها',icon:'⚗️',completed:islandCounts.combination,total:combinationRounds.length},
-  {label:'جزیره دانایی',icon:'🔭',completed:knowledgeStageOrder.filter(id=>!!data.knowledgeCompleted[id]).length,total:knowledgeStageOrder.length},
+  {label:'جزیره دانایی',icon:'🔭',completed:report.knowledgeOrderedCompleted,total:knowledgeStageOrder.length},
   {label:'جزیره املا',icon:'📜',completed:islandCounts.spelling,total:spellingWords.length}
  ].map(x=>{const p=x.total?Math.round(Math.min(x.completed,x.total)/x.total*100):0;return '<h3>'+x.icon+' '+x.label+'</h3><div class="progressline"><i style="width:'+p+'%"></i></div><p class="notice">'+fa(p)+'٪ پیشرفت · '+fa(x.completed)+' از '+fa(x.total)+' مرحله</p>';}).join('');
  $('adventureContent').innerHTML='<h2>'+esc(data.name||'دانش‌آموز')+'، گزارش ماجراجویی تو</h2><div class="bookgrid">'+
