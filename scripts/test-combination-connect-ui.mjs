@@ -42,6 +42,7 @@ for(const id of ['combinationGame','combinationOptions','combinationStudentLabel
   elements.set(id,new MockElement(id));
 }
 elements.get('combinationGame').querySelector=()=>new MockElement('target-shell');
+elements.get('combinationNext').classList.add('hidden');
 let documentListeners={};
 const document={
   createElement:()=>{const board=new MockElement('board');board.parts={'.daa-lines':new MockElement('svg'),'.daa-center-target':new MockElement('target'),'.daa-match-items':new MockElement('items')};return board;},
@@ -77,7 +78,7 @@ const ui=create({
   onProgress:id=>calls.push(['progress',id]),
   onCorrectConnection:payload=>calls.push(['correct',payload.item,payload.selected,payload.total]),
   onWrongConnection:payload=>calls.push(['wrong',payload.item]),
-  onComplete:payload=>calls.push(['complete',payload.stageIndex,payload.selected,payload.total])
+  onComplete:payload=>{calls.push(['complete',payload.stageIndex,payload.selected,payload.total]);elements.get('combinationNext').classList.remove('hidden');}
 });
 
 ui.start(0);
