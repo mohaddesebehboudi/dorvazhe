@@ -142,14 +142,10 @@ const fresh=()=>({
   lastStage:0,
   session:null,
   maxStreak:0
+});
 let data=window.DaryaStorage.load(fresh);
 let randomReviewMode=false,randomReviewQueue=[];
-let randomReviewMode=false,randomReviewQueue=[];
 let bonusKnowledgeReviewActive=false;
-if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;
-const normalizedMistakes={};Object.entries(data.mistakes||{}).forEach(([rawKey,rawItem])=>{let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\\d+$/.test(key))key='word_'+key;const item=rawItem&&typeof rawItem==='object'?rawItem:{};const prior=normalizedMistakes[key]||{count:0,reviewCorrect:0,last:0};normalizedMistakes[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};data.pearlFailed[key]=true;});data.mistakes=normalizedMistakes;
-Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
-data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
 function save(){try{window.DaryaStorage.save(data)}catch{toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.')}updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
