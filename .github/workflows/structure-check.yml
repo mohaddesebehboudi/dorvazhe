@@ -15,10 +15,12 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check js/systems/island-audio.js && node --check js/systems/backup.js && node --check js/systems/storage.js && node --check js/app.js
+        run: node --check js/systems/island-audio.js && node --check js/systems/backup.js && node --check js/systems/storage.js && node --check js/systems/mistake-review.js && node --check js/app.js
       - name: Test backup service behavior
         run: node scripts/test-backup.mjs
       - name: Test storage service behavior
         run: node scripts/test-storage.mjs
+      - name: Test mistake review service behavior
+        run: node scripts/test-mistake-review.mjs
       - name: Check extracted asset references
         run: node scripts/check-structure.mjs
