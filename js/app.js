@@ -595,6 +595,53 @@ const combinationUI = window.DaryaCombinationUI.create({
   }
 });
 
+
+const combinationConnectUI = window.DaryaCombinationConnectUI.create({
+  getElement: id => $(id),
+  document,
+  escapeHtml: esc,
+  formatNumber: fa,
+  shuffle: shuffleCombination,
+  getState: () => ({
+    data,
+    rounds: combinationRounds,
+    displayIndex: combinationStageDisplayIndex(combinationIndex),
+    stageCount: combinationStageOrder.length
+  }),
+  onProgress: stageId => updateCombinationStageProgress(stageId),
+  onCorrectConnection: () => {
+    data.stats.attempts++;
+    data.stats.correct++;
+    data.streak++;
+    save();
+  },
+  onWrongConnection: () => {
+    markPearlFailure('combination_'+combinationIndex);
+    combinationAttempts++;
+    data.stats.attempts++;
+    data.stats.wrong++;
+    data.streak=0;
+    recordReviewMistake('combination_'+combinationIndex);
+    save();
+  },
+  onComplete: () => {
+    combinationSolved=true;
+    if(combinationReviewMode){
+      resolveReviewMistake('combination_'+combinationIndex);
+    }else{
+      const wasCompleted=!!data.combinationCompleted[combinationIndex];
+      if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;
+      awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);
+      data.combinationCompleted[combinationIndex]=true;
+    }
+    save();
+    rainReward();
+    $('combinationFeedback').textContent='';
+    $('combinationFeedback').className='feedback';
+    $('combinationNext').classList.remove('hidden');
+  }
+});
+
 function renderCombinationExtraStage(i){
   const question=combinationRounds[i];
   extraQuestionIndex=question.questionIndex||0;
@@ -606,77 +653,7 @@ function renderCombinationExtraStage(i){
 // نمایش بازی
 
 // اجرای مراحل وصل‌کردنی منتقل‌شده از جزیره دانایی
-function startCombinationDaaStage(stageIndex){
- $('combinationOptions').classList.remove('combination-extra-options');
- const q=combinationRounds[stageIndex],total=q.items.filter(x=>x[2]).length,displayIndex=combinationStageDisplayIndex(stageIndex);
- let selected=0,isDragging=false,activeItem=null,currentLine=null,completing=false;
- const game=$('combinationGame'),board=document.createElement('div');
- game.classList.add('connect-mode');
- $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
- $('combinationStageLabel').textContent='آزمایش '+fa(displayIndex+1);
- $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
- updateCombinationStageProgress(stageIndex);
- $('combinationTarget').textContent=q.t;
- game.querySelector('.combination-target').style.display='none';
- $('combinationFeedback').textContent='هر کلمه‌ای را که ترکیبِ وسط را دارد، به آن وصل کن.';
- $('combinationFeedback').className='feedback';
- $('combinationCheck').classList.add('hidden');
- $('combinationNext').classList.add('hidden');
- board.className='daa-match-board';
- board.innerHTML='<svg class="daa-lines" aria-hidden="true"><defs><filter id="comboDaaGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg><div class="daa-center-target">'+esc(q.t)+'</div><div class="daa-match-items"></div>';
- $('combinationOptions').replaceChildren(board);
- const lines=board.querySelector('.daa-lines'),target=board.querySelector('.daa-center-target'),itemsBox=board.querySelector('.daa-match-items');
- const birdSvg='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="55" rx="25" ry="30" fill="#1a1a1a"/><ellipse cx="45" cy="50" rx="8" ry="12" fill="#fff"/><ellipse cx="55" cy="60" rx="6" ry="10" fill="#fff"/><circle cx="50" cy="30" r="18" fill="#1a1a1a"/><path d="M40 20 Q45 10 50 15 Q55 10 60 20" fill="#e74c3c"/><ellipse cx="50" cy="18" rx="12" ry="6" fill="#e74c3c"/><circle cx="45" cy="28" r="4" fill="#fff"/><circle cx="45" cy="28" r="2.5" fill="#000"/><path d="M55 30 L75 28 L75 32 Z" fill="#f39c12"/><line x1="45" y1="80" x2="45" y2="90" stroke="#7f8c8d" stroke-width="2"/><line x1="55" y1="80" x2="55" y2="90" stroke="#7f8c8d" stroke-width="2"/><path d="M45 90 L42 93 M45 90 L45 93 M45 90 L48 93 M55 90 L52 93 M55 90 L55 93 M55 90 L58 93" stroke="#7f8c8d" stroke-width="1.5"/></svg>';
- const shuffled=shuffleCombination(q.items.map((x,index)=>({word:x[0],emoji:x[1],correct:!!x[2],id:index})));
- const placed=[],rotationOffset=Math.random()*360,radiusFactor=.38;
- shuffled.forEach((item,index)=>{
-  const el=document.createElement('div');el.className='daa-match-item';el.dataset.correct=String(item.correct);el.dataset.word=item.word;
-  el.innerHTML=(item.word==='دارکوب'?birdSvg:'<span class="daa-item-emoji">'+item.emoji+'</span>')+'<span class="daa-item-word">'+esc(item.word)+'</span>';
-  el.dataset.angle=String((index*(360/shuffled.length)-90+rotationOffset)*(Math.PI/180));
-  itemsBox.append(el);placed.push(el);
- });
- function positionItems(){
-  const rect=board.getBoundingClientRect(),radius=Math.min(rect.width,rect.height)*radiusFactor,cx=rect.width/2,cy=rect.height/2;
-  placed.forEach(el=>{const a=Number(el.dataset.angle);el.style.left=(cx+radius*Math.cos(a)-el.offsetWidth/2)+'px';el.style.top=(cy+radius*Math.sin(a)-el.offsetHeight/2)+'px';});
-  lines.setAttribute('viewBox','0 0 '+rect.width+' '+rect.height);lines.setAttribute('width',rect.width);lines.setAttribute('height',rect.height);
- }
- positionItems();
- const resizeObserver=new ResizeObserver(positionItems);resizeObserver.observe(board);
- function makeLine(item){
-  const br=board.getBoundingClientRect(),ir=item.getBoundingClientRect(),line=document.createElementNS('http://www.w3.org/2000/svg','line');
-  line.setAttribute('x1',ir.left+ir.width/2-br.left);line.setAttribute('y1',ir.top+ir.height/2-br.top);line.setAttribute('x2',ir.left+ir.width/2-br.left);line.setAttribute('y2',ir.top+ir.height/2-br.top);
-  line.setAttribute('stroke','rgba(255,255,255,.9)');line.setAttribute('stroke-width','5');line.setAttribute('stroke-linecap','round');line.setAttribute('stroke-dasharray','9 8');lines.append(line);return line;
- }
- function pointerPos(e){const r=board.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};}
- function onMove(e){if(!isDragging||!currentLine)return;const p=pointerPos(e);currentLine.setAttribute('x2',p.x);currentLine.setAttribute('y2',p.y);}
- function onUp(e){
-  if(!isDragging)return;isDragging=false;document.removeEventListener('pointermove',onMove);document.removeEventListener('pointerup',onUp);activeItem.classList.remove('dragging');
-  const p=pointerPos(e),tr=target.getBoundingClientRect(),br=board.getBoundingClientRect(),tx=tr.left+tr.width/2-br.left,ty=tr.top+tr.height/2-br.top;
-  if(Math.hypot(p.x-tx,p.y-ty)<Math.max(58,tr.width*.58)){
-   if(activeItem.dataset.correct==='true'){
-    currentLine.setAttribute('x2',tx);currentLine.setAttribute('y2',ty);currentLine.setAttribute('stroke','#42e6a4');currentLine.setAttribute('stroke-width','7');currentLine.setAttribute('stroke-dasharray','none');currentLine.setAttribute('filter','url(#comboDaaGlow)');
-    activeItem.classList.add('connected');activeItem.style.pointerEvents='none';selected++;data.stats.attempts++;data.stats.correct++;data.streak++;save();
-    $('combinationFeedback').textContent='آفرین! درست وصل کردی.';$('combinationFeedback').className='feedback good';
-    if(selected===total){
-     completing=true;resizeObserver.disconnect();combinationSolved=true;
-     if(combinationReviewMode){resolveReviewMistake('combination_'+combinationIndex);}
-     else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
-     save();rainReward();
-     $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
-     $('combinationNext').classList.remove('hidden');
-    }
-   }else{
-    markPearlFailure('combination_'+combinationIndex);combinationAttempts++;data.stats.attempts++;data.stats.wrong++;data.streak=0;recordReviewMistake('combination_'+combinationIndex);save();
-    const failedLine=currentLine;failedLine.style.transition='opacity .35s';failedLine.style.opacity='0';setTimeout(()=>failedLine.remove(),380);
-    $('combinationFeedback').textContent='این کلمه ترکیبِ وسط را ندارد؛ دوباره با دقت امتحان کن.';$('combinationFeedback').className='feedback soft';
-   }
-  }else{const cancelledLine=currentLine;cancelledLine.style.transition='opacity .25s';cancelledLine.style.opacity='0';setTimeout(()=>cancelledLine.remove(),280);}
-  activeItem=null;currentLine=null;
- }
- placed.forEach(el=>el.addEventListener('pointerdown',e=>{
-  if(completing||el.classList.contains('connected'))return;e.preventDefault();isDragging=true;activeItem=el;el.classList.add('dragging');currentLine=makeLine(el);document.addEventListener('pointermove',onMove);document.addEventListener('pointerup',onUp);
- }));
-}
+function startCombinationDaaStage(stageIndex){ combinationConnectUI.start(stageIndex); }
 
 function renderCombinationGame(){ combinationUI.renderGame(); }
 
@@ -766,6 +743,7 @@ function checkCombination(){
 
 // آزمایش بعدی
 function nextCombinationStage(){
+  combinationConnectUI.destroy();
   if(randomReviewMode&&bonusReviewActive){advanceRandomReview();return;}
   
   if(combinationReviewMode){renderReview();show('review');return;}
@@ -788,7 +766,7 @@ $('combinationCheck').onclick=checkCombination;
 
 $('combinationNext').onclick=nextCombinationStage;
 
-$('backCombinationStages').onclick=()=>{if(randomReviewMode){randomReviewMode=false;bonusReviewActive=false;randomReviewQueue=[];document.body.classList.remove('random-review-active');renderReview();show('review');}else if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
+$('backCombinationStages').onclick=()=>{combinationConnectUI.destroy();if(randomReviewMode){randomReviewMode=false;bonusReviewActive=false;randomReviewQueue=[];document.body.classList.remove('random-review-active');renderReview();show('review');}else if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
       // ===============================
 // Sentence Building Island
 // ===============================
