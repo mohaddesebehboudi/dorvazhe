@@ -356,62 +356,46 @@ function normalizeWord(s){return wordBuilding.normalizeWord(s)}
 $('checkBtn').onclick=()=>{
   if(success)return;
 
-  let w=wordNow();
-
+  const word=wordNow();
   if(!wordBuilding.isComplete(placed,answerUnits.length)){
     $('feedback').textContent='همه‌ی حروف رو توی جای خودشون بذار.';
     $('feedback').className='feedback soft';
     return;
   }
 
-  data.stats.attempts++;
+  const result=wordBuildingProgress.submit({
+    data,
+    stageId:current,
+    correct:wordBuilding.isCorrectAnswer(current,word),
+    reviewMode,
+    attempts,
+    stageCount:stages.length,
+    callbacks:{
+      awardPearl:(key,awarded,stageId)=>awardStagePearl(key,awarded,stageId),
+      resolveReview:key=>resolveReviewMistake(key),
+      markPearlFailure:key=>markPearlFailure(key),
+      recordReviewMistake:key=>recordReviewMistake(key),
+      save
+    }
+  });
+  attempts=result.attempts;
 
-  if(wordBuilding.isCorrectAnswer(current,w)){
-
+  if(result.correct){
     success=true;
     playIslandEffect('success');
-    let earnedPearl=false;
-    data.stats.correct++;
-    data.streak++;
-
-    if(!reviewMode){
-      earnedPearl=awardStagePearl('word_'+current,data.awarded,current);
-      data.completed[current]=true;
-    }
-
-    if(reviewMode)resolveReviewMistake('word_'+current);
-
     data.session=null;
-    save();
-
-$('feedback').textContent = '';
-$('feedback').className = 'feedback';
-rainReward();
+    $('feedback').textContent='';
+    $('feedback').className='feedback';
+    rainReward();
     $('successActions').classList.remove('hidden');
-
     $('tiles').innerHTML='';
-    $('target').innerHTML=`<div style="font-size:36px;font-weight:900;color:#ffe36e;text-shadow:0 0 14px #ffc94a88;padding:5px">${esc(w)} ✨</div>`;
-
-    if(!reviewMode&&stages.length>0&&stages.every((_,i)=>!!data.completed[i])){
-      setTimeout(showIslandCelebration,900);
-    }
-
+    $('target').innerHTML=`<div style="font-size:36px;font-weight:900;color:#ffe36e;text-shadow:0 0 14px #ffc94a88;padding:5px">${esc(word)} ✨</div>`;
+    if(result.islandComplete)setTimeout(showIslandCelebration,900);
     return;
   }
 
-  attempts++;
-  markPearlFailure('word_'+current);
-  data.stats.wrong++;
-  data.streak=0;
-
-  if(reviewMode||attempts===1)recordReviewMistake('word_'+current);
-
-  save();
-
   $('feedback').textContent='اشکالی نداره! دوباره حروف رو مرتب کن.';
   $('feedback').className='feedback soft';
-
-  
 };
 function showIslandCelebration(){modal(`<div class="chest">🎁</div><h2>جزیره واژه‌سازی رو به پایان رسوندی!</h2><p>آفرین ${esc(data.name)}! همه‌ی مراحل این جزیره رو انجام دادی.</p><p>🦪 مرواریدهای این جزیره: ${fa(Object.keys(data.awarded).length)}</p><p><button class="action primary" id="celebrateClose">ادامه ماجراجویی</button></p>`);$('celebrateClose').onclick=closeModal}
 $('nextBtn').onclick = () => {
