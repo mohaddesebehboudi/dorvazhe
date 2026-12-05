@@ -48,7 +48,7 @@ function shuffleCombination(array, random = Math.random){
     [result[i],result[j]]=[result[j],result[i]];
   }
 
-  if(result.length>1&&result.every((item,i)=>item.id===array[i].id)){
+  if(result.length>1&&result.every((item,i)=>item===array[i])){
     [result[0],result[1]]=[result[1],result[0]];
   }
 
