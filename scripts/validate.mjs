@@ -14,9 +14,9 @@ function walk(directory) {
       continue;
     }
 
-    if (!/\\.(?:js|mjs)$/.test(entry.name)) continue;
+    if (!/\.(?:js|mjs)$/.test(entry.name)) continue;
     sourceFiles.push(path);
-    if (/^test-.+\\.mjs$/.test(entry.name)) testFiles.push(path);
+    if (/^test-.+\.mjs$/.test(entry.name)) testFiles.push(path);
   }
 }
 
