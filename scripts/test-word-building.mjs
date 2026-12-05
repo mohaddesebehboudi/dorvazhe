@@ -29,7 +29,7 @@ assert.equal(api.getTileValue(tileSet, 2), 'بـ');
 let placement = api.placeTile(tileSet, [], 2, 0);
 placement = api.placeTile(tileSet, placement, 1, 1);
 assert.deepEqual(Array.from(placement), [2, 1]);
-assert.equal(api.buildWord(tileSet, placement, 1), 'ابـ');
+assert.equal(api.buildWord(tileSet, placement, 1), 'بـا');
 assert.deepEqual(Array.from(api.pickTile(tileSet, placement, 0)), [2, 1, 0]);
 assert.deepEqual(Array.from(api.undoPlacement([0, 1, undefined, 2])), [0, 1, undefined, undefined]);
 assert.deepEqual(Array.from(api.undoPlacement([])), []);
