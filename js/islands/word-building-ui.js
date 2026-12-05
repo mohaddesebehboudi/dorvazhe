@@ -82,14 +82,14 @@
           config.onPut(Number(event.dataTransfer.getData('text/plain')),Number(element.dataset.slot));
         });
       });
-      get('target').addEventListener('dragover', event => event.preventDefault());
-      get('target').addEventListener('drop', event => {
+      get('target').ondragover = event => event.preventDefault();
+      get('target').ondrop = event => {
         event.preventDefault();
         const latest = state();
         const id = Number(event.dataTransfer.getData('text/plain'));
         let position = latest.placed.findIndex(value => value===undefined);
         config.onPut(id,position<0?latest.placed.length:position);
-      });
+      };
     }
 
     function bindControls() {
