@@ -7,60 +7,8 @@ let cloudSyncTimer=null;
 function playerLogMetrics(){return {totalProgress:Object.values(data.completed||{}).filter(Boolean).length+Object.values(data.sentenceCompleted||{}).filter(Boolean).length+Object.values(data.combinationCompleted||{}).filter(Boolean).length+Object.values(data.knowledgeCompleted||{}).filter(Boolean).length+Object.values(data.spellingCompleted||{}).filter(Boolean).length,wrongAnswers:Number(data.stats?.wrong)||0}}
 async function sendPlayerLog(action){if(!PLAYER_LOG_API||!data?.name)return {ok:false,disabled:true};try{const r=await fetch(PLAYER_LOG_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,username:data.name,metrics:playerLogMetrics()})});const result=await r.json();return {...result,status:r.status}}catch(error){return {ok:false,error:'ارتباط با سامانه ثبت اطلاعات برقرار نشد.'}}}
 function queuePlayerLog(){if(!PLAYER_LOG_API||!data?.name)return;clearTimeout(cloudSyncTimer);cloudSyncTimer=setTimeout(async()=>{const r=await sendPlayerLog('sync');if(!r.ok&&!r.disabled)console.warn('Player log sync failed:',r.error||r.status)},1200)}
-const stages = [
- {tiles:['آ','ب'],answers:['آب']},
- {tiles:['بـ','ا','بـ','ا'],answers:['بابا']},
- {tiles:['بـ','ا','د'],answers:['باد']},
- {tiles:['د','ا','د'],answers:['داد']},
- {tiles:['بـ','ا','م'],answers:['بام']},
- {tiles:['د','ا','م'],answers:['دام']},
- {tiles:['بـ','ا','د','ا','م'],answers:['بادام']},
- {tiles:['آ','دَ','م'],answers:['آدَم']},
- {tiles:['آ','مَـ','د'],answers:['آمَد']},
- {tiles:['اَ','سـ','ب'],answers:['اَسب']},
- {tiles:['سَـ','بَـ','د'],answers:['سَبَد']},
- {tiles:['سـ','ا','م'],answers:['سام']},
- {tiles:['سـ','و','د'],answers:['سود']},
- {tiles:['د','و','د'],answers:['دود']},
- {tiles:['بـ','و','دَ','م'],answers:['بودَم']},
- {tiles:['تـ','ا','ب'],answers:['تاب']},
- {tiles:['تـ','و','ت'],answers:['توت']},
- {tiles:['دَ','سـ','ت'],answers:['دَست']},
- {tiles:['د','و','سـ','ت'],answers:['دوست']},
- {tiles:['مـ','ا','سـ','ت'],answers:['ماست']},
- {tiles:['اَ','سـ','ت'],answers:['اَست']},
- {tiles:['بَـ','سـ','ت'],answers:['بَست']},
- {tiles:['آ','ر','ا','م'],answers:['آرام']},
- {tiles:['اَ','بـ','ر'],answers:['اَبر']},
- {tiles:['اَ','بـ','ر','و'],answers:['اَبرو']},
- {tiles:['بَـ','ر','ا','دَ','ر'],answers:['بَرادَر']},
- {tiles:['دَ','ر','س'],answers:['دَرس']},
- {tiles:['ر','و','د'],answers:['رود','دور']},
- {tiles:['سـ','ا','ر','ا'],answers:['سارا']},
- {tiles:['سَـ','ر','د'],answers:['سَرد']},
- {tiles:['سَـ','ر','مـ','ا'],answers:['سَرما']},
- {tiles:['مـ','ا','دَ','ر'],answers:['مادَر']},
- {tiles:['د','ا','رَ','د'],answers:['دارَد']},
- {tiles:['نـ','ا','ن'],answers:['نان']},
- {tiles:['نَـ','م','نَـ','م'],answers:['نَم نَم']},
- {tiles:['بـ','ا','ر','ا','ن'],answers:['باران']},
- {tiles:['آ','سـ','مـ','ا','ن'],answers:['آسمان']},
- {tiles:['آ','بـ','ا','د','ا','ن'],answers:['آبادان']},
- {tiles:['دَ','نـ','د','ا','ن'],answers:['دَندان']},
- {tiles:['اَ','نـ','ا','ر'],answers:['اَنار']},
- {tiles:['آ','بـ','ا','ن'],answers:['آبان']},
- {tiles:['مَـ','ن'],answers:['مَن']},
- {tiles:['آ','ن'],answers:['آن']},
- {tiles:['سـ','یـ','ب'],answers:['سیب']},
- {tiles:['بـ','یـ','د','ا','ر'],answers:['بیدار']},
- {tiles:['ایـ','ر','ا','ن'],answers:['ایران']},
- {tiles:['آ','بـ','ی'],answers:['آبی']},
- {tiles:['سـ','یـ','نـ','ی'],answers:['سینی']},
- {tiles:['اَ','مـ','یـ','ر'],answers:['اَمیر']},
- {tiles:['ایـ','سـ','تـ','ا','د'],answers:['ایستاد']},
- {tiles:['بـ','یـ','مـ','ا','ر'],answers:['بیمار']},
- {tiles:['سـ','یـ','ر'],answers:['سیر']}
-];
+const wordBuilding = window.DaryaWordBuilding;
+const stages = wordBuilding.stages;
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 // سامانه صوتی جزیره‌ها با Web Audio؛ صدای بازی تشخیص صدا در فایل جداگانه دست‌نخورده می‌ماند.
 let currentSoundIsland=null;
@@ -335,8 +283,8 @@ $('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellin
 $('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
-const wordStageOrder=Array.from({length:stages.length},(_,i)=>i);
-function wordStageDisplayIndex(stageId){return wordStageOrder.indexOf(stageId);}
+const wordStageOrder=wordBuilding.createStageOrder();
+function wordStageDisplayIndex(stageId){return wordBuilding.getDisplayIndex(stageId,wordStageOrder);}
 function renderStages(){
     $('stageList').innerHTML = wordStageOrder.map((stageId,displayIndex)=>{
         let done = !!data.completed[stageId];
@@ -375,10 +323,8 @@ let hinted = false;
 let success = false;
 let placed = [];
 let tiles = [];
-function targetAnswer(){let s=stages[current];return s.answers[0]}
-function unitsFor(i,word){
-    return [...stages[i].tiles];
-    }function tileValue(id) {
+function targetAnswer(){return wordBuilding.getTargetAnswer(current)}
+function unitsFor(i,word){return wordBuilding.getUnits(i)}function tileValue(id) {
     return tiles.find(t => t.id === id)?.v ?? '';
     }
 function startStage(i,review=false){
