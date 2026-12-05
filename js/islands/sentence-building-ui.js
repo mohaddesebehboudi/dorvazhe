@@ -10,8 +10,7 @@
       escapeHtml,
       onStart,
       onPlace,
-      onRemove,
-      onTap
+      onRemove
     } = config;
 
     function renderStages() {
