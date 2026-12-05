@@ -93,7 +93,7 @@ assert.equal(resizeObserved,board);
 const items=board.parts['.daa-match-items'].children;
 assert.equal(items.length,2);
 const correct=items.find(item=>item.dataset.correct==='true');
-const wrong=items.find(item=>item.dataset.correct==='false');
+let wrong=items.find(item=>item.dataset.correct==='false');
 const startDrag=(item)=>{
   item.listeners.pointerdown({preventDefault(){},clientX:30,clientY:30});
   assert.equal(typeof documentListeners.pointermove,'function');
