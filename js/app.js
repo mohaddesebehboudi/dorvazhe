@@ -919,8 +919,7 @@ const sentenceBuildingUI = window.DaryaSentenceBuildingUI.create({
     if (sentenceDone) return;
     sentencePlaced[position] = undefined;
     renderSentenceGame();
-  },
-  onTap: () => playIslandEffect('tap')
+  }
 });
 
 function renderSentenceStages() {
