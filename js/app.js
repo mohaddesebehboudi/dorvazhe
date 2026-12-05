@@ -898,169 +898,37 @@ const sentenceBuilding = window.DaryaSentenceBuilding;
 const sentenceStageOrder=sentenceBuilding.createStageOrder();
 function sentenceStageDisplayIndex(stageId){return sentenceBuilding.getDisplayIndex(stageId,sentenceStageOrder);}
 // نمایش فهرست جمله‌ها
-function renderSentenceStages(){
-    $('sentenceStageList').innerHTML = sentenceStageOrder.map((stageId,displayIndex)=>{
-        let done = !!data.sentenceCompleted[stageId];
-        let unlocked = teacherMode || displayIndex===0 || sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]);
-        return `<button class="stage ${done?'done':''}" data-sentence-stage="${stageId}" ${unlocked?'':'disabled'}>
-            ${done?'🦪':unlocked?'🐚':'🔒'} جمله ${fa(displayIndex+1)}
-        </button>`;
-    }).join('');
+const sentenceBuildingUI = window.DaryaSentenceBuildingUI.create({
+  document,
+  getState: () => ({
+    stageOrder: sentenceStageOrder,
+    completed: data.sentenceCompleted,
+    teacherMode,
+    parts: sentenceBuilding.getParts(sentenceIndex),
+    displayIndex: sentenceStageDisplayIndex(sentenceIndex),
+    stageCount: sentenceStageOrder.length,
+    placed: sentencePlaced,
+    tokens: sentenceTokens,
+    done: sentenceDone
+  }),
+  formatNumber: fa,
+  escapeHtml: esc,
+  onStart: stageId => startSentence(stageId),
+  onPlace: (id, position) => putSentence(id, position),
+  onRemove: position => {
+    if (sentenceDone) return;
+    sentencePlaced[position] = undefined;
+    renderSentenceGame();
+  },
+  onTap: () => playIslandEffect('tap')
+});
 
-    document.querySelectorAll('[data-sentence-stage]:not(:disabled)').forEach(b=>{
-        b.onclick=()=>startSentence(+b.dataset.sentenceStage);
-    });
-}
-function startSentence(i,review=false){
-  const displayIndex=sentenceStageDisplayIndex(i);
-  let unlocked = teacherMode || displayIndex===0 || (displayIndex>0 && sentenceStageOrder.slice(0,displayIndex).every(id=>!!data.sentenceCompleted[id]));
-
-  if(!unlocked&&!review&&!teacherMode){
-    toast('برای باز شدن این جمله، اول جمله‌های قبلی را کامل کن.');
-    return;
-  }
-
-  sentenceIndex=i;
-  sentenceReviewMode=review;
-  sentenceAttempts=0;
-  sentenceDone=false;
-  sentencePlaced=[];
-
-  let parts=sentenceBuilding.getParts(i).map((v,id)=>({
-    id:id,
-    v:v
-  }));
-
-  sentenceTokens=sentenceBuilding.shuffleTokens(parts);
-
-  renderSentenceGame();
-  show('sentenceGame');
+function renderSentenceStages() {
+  sentenceBuildingUI.renderStages();
 }
 
-
-// نمایش بازی
 function renderSentenceGame() {
-
-  let parts = sentenceBuilding.getParts(sentenceIndex);
-
-  const displayIndex=sentenceStageDisplayIndex(sentenceIndex);
-  $('sentenceStageLabel').textContent =
-'جمله ' + fa(displayIndex + 1);
-
-  $('sentenceProgressLabel').textContent =
-    '';
-
-  $('sentenceProgressBar').style.width =
-    ((displayIndex + 1) / sentenceStageOrder.length * 100) + '%';
-
-
-  // خانه‌های پاسخ
-  $('sentenceTarget').innerHTML = parts.map((v, i) => {
-
-    let id = sentencePlaced[i];
-
-    let value = id !== undefined
-      ? sentenceTokens.find(t => t.id === id).v
-      : '+';
-
-    return `
-      <button class="slot ${id !== undefined ? 'filled' : 'empty-slot'}"
-        data-sentence-slot="${i}">
-        ${esc(value)}
-      </button>
-    `;
-
-  }).join('');
-
-
-  // کلمه‌های درهم‌ریخته
-  $('sentenceTiles').innerHTML = sentenceTokens.map(t => `
-
-    <button class="tile ${sentencePlaced.includes(t.id) ? 'used' : ''}"
-      draggable="true"
-      data-sentence-tile="${t.id}">
-      ${esc(t.v)}
-    </button>
-
-  `).join('');
-
-
-  $('sentenceFeedback').textContent = '';
-  $('sentenceFeedback').className = 'feedback';
-
-  $('sentenceSuccessActions').classList.toggle('hidden', !sentenceDone);
-
-
-
-  // لمس و کشیدن کلمه‌ها
-  document.querySelectorAll('[data-sentence-tile]').forEach(el => {
-
-    el.onclick = () => {
-
-      if (sentenceDone) return;
-
-      let id = +el.dataset.sentenceTile;
-
-      if (sentencePlaced.includes(id)) return;
-
-      let pos = sentencePlaced.findIndex(v => v === undefined);
-
-      if (pos < 0) pos = sentencePlaced.length;
-
-      putSentence(id, pos);
-    };
-
-
-    el.ondragstart = e => {
-      e.dataTransfer.setData('text/plain', el.dataset.sentenceTile);
-    };
-
-  });
-
-
-  // خانه‌های پاسخ
-  document.querySelectorAll('[data-sentence-slot]').forEach(el => {
-
-    el.onclick = () => {
-
-      if (sentenceDone) return;
-
-      sentencePlaced[+el.dataset.sentenceSlot] = undefined;
-
-      renderSentenceGame();
-    };
-
-
-    el.ondragover = e => e.preventDefault();
-
-    el.ondrop = e => {
-
-      e.preventDefault();
-
-      putSentence(
-        +e.dataTransfer.getData('text/plain'),
-        +el.dataset.sentenceSlot
-      );
-
-    };
-
-  });
-
-
-  $('sentenceTarget').ondragover = e => e.preventDefault();
-
-  $('sentenceTarget').ondrop = e => {
-
-    e.preventDefault();
-
-    let id = +e.dataTransfer.getData('text/plain');
-
-    let pos = sentencePlaced.findIndex(v => v === undefined);
-
-    putSentence(id, pos < 0 ? sentencePlaced.length : pos);
-
-  };
-
+  sentenceBuildingUI.renderGame();
 }
 
 
