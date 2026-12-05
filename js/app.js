@@ -965,31 +965,31 @@ $('sentenceCheck').onclick=()=>{
     sentenceTokens.find(t=>t.id===id).v
   ).join(' ');
 
-  let reviewKey='sentence_'+sentenceIndex;
-
-data.stats.attempts++;
-
-if(sentenceBuilding.isCorrectAnswer(sentenceIndex,answer)){
-
-    let earnedPearl=false;
-    playIslandEffect('success');
-    sentenceDone=true;data.stats.correct++;
-data.streak++;
-
-    if(sentenceReviewMode){resolveReviewMistake(reviewKey);
-    }else{
-      earnedPearl=awardStagePearl(reviewKey,data.sentenceAwarded,sentenceIndex);
-      data.sentenceCompleted[sentenceIndex]=true;
+  const result = sentenceBuildingProgress.submit({
+    data,
+    stageId: sentenceIndex,
+    correct: sentenceBuilding.isCorrectAnswer(sentenceIndex, answer),
+    reviewMode: sentenceReviewMode,
+    attempts: sentenceAttempts,
+    callbacks: {
+      playSuccess: () => playIslandEffect('success'),
+      awardPearl: (key, awarded, stageId) => awardStagePearl(key, awarded, stageId),
+      resolveReview: key => resolveReviewMistake(key),
+      markPearlFailure: key => markPearlFailure(key),
+      recordReviewMistake: key => recordReviewMistake(key),
+      save: () => save()
     }
+  });
 
-    save();
+  sentenceAttempts = result.attempts;
 
+  if(result.correct){
+    sentenceDone=true;
     $('sentenceFeedback').textContent = '';
-$('sentenceFeedback').className = 'feedback';
-rainReward();
+    $('sentenceFeedback').className = 'feedback';
+    rainReward();
 
     $('sentenceSuccessActions').classList.remove('hidden');
-
     $('sentenceTiles').innerHTML='';
 
     $('sentenceTarget').innerHTML=`
@@ -998,15 +998,7 @@ rainReward();
         ${esc(answer)} ✨
       </div>
     `;
-
-  }else{markPearlFailure(reviewKey);data.stats.wrong++;
-data.streak=0;
-
-    if(sentenceReviewMode||sentenceAttempts===0)recordReviewMistake(reviewKey);
-
-    sentenceAttempts++;
-    save();
-
+  }else{
     $('sentenceFeedback').textContent='ترتیب جمله هنوز درست نیست؛ دوباره امتحان کن.';
     $('sentenceFeedback').className='feedback soft';
   }
@@ -1014,8 +1006,8 @@ data.streak=0;
 };
 
 
-
 // برگرداندن آخرین کلمه
+
 $('sentenceUndo').onclick = () => {
 
   if (sentenceDone) return;
