@@ -1478,7 +1478,7 @@ $('randomReviewTab').onclick=()=>setReviewTab('random');$('mistakesReviewTab').o
 function renderReview(){
  setReviewTab('mistakes');randomReviewMode=false;document.body.classList.remove('random-review-active');
  const reviewItems=window.DaryaReviewModel.buildItems(data.mistakes,{word:wordStageOrder,sentence:sentenceStageOrder,combination:combinationStageOrder,knowledge:knowledgeStageOrder,spelling:spellingStageOrder});
- $('reviewList').innerHTML=reviewItems.length?'<div class="stage-list">'+reviewItems.map(item=>'<button class="stage" type="button" data-review="'+esc(item.key)+'">🔁 '+esc(item.label)+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
+ $('reviewList').innerHTML=reviewItems.length?'<div class="stage-list">'+reviewItems.map(item=>'<button class="stage" type="button" data-review="'+esc(item.key)+'">🔁 '+esc(item.title+' · مرحله '+fa(item.stageNumber))+'</button>').join('')+'</div>':'<p class="notice">فعلاً تمرینی برای مرور نداری.</p>';
  const n=getUnlockedReviewStages().length;$('randomReviewInfo').textContent=n?fa(n)+' تمرین مستقل برای مرور آماده است.':'هنوز تمرین مستقلی برای مرور تصادفی تعریف نشده است.';
 }
 function getUnlockedReviewStages(){return bonusReviewQuestions.map(q=>'bonus_'+q.id).concat(bonusKnowledgeQuestions.map(q=>'bonus_'+q.id));}
