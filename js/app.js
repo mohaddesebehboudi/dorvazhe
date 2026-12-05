@@ -894,9 +894,6 @@ $('backCombinationStages').onclick=()=>{if(randomReviewMode){randomReviewMode=fa
 // ===============================
 
 const sentenceBuilding = window.DaryaSentenceBuilding;
-const sentences = sentenceBuilding.sentences;
-const acceptedSentenceAnswers = sentenceBuilding.acceptedSentenceAnswers;
-
 // شناسهٔ جمله از جایگاه نمایشش مستقل است؛ داده‌ها را به انتهای آرایه اضافه کن و ترتیب را اینجا بچین.
 const sentenceStageOrder=sentenceBuilding.createStageOrder();
 function sentenceStageDisplayIndex(stageId){return sentenceBuilding.getDisplayIndex(stageId,sentenceStageOrder);}
@@ -929,7 +926,7 @@ function startSentence(i,review=false){
   sentenceDone=false;
   sentencePlaced=[];
 
-  let parts=sentenceParts(i).map((v,id)=>({
+  let parts=sentenceBuilding.getParts(i).map((v,id)=>({
     id:id,
     v:v
   }));
@@ -944,7 +941,7 @@ function startSentence(i,review=false){
 // نمایش بازی
 function renderSentenceGame() {
 
-  let parts = sentenceParts(sentenceIndex);
+  let parts = sentenceBuilding.getParts(sentenceIndex);
 
   const displayIndex=sentenceStageDisplayIndex(sentenceIndex);
   $('sentenceStageLabel').textContent =
@@ -1075,7 +1072,7 @@ function putSentence(id, pos) {
 
   if (sentencePlaced.includes(id)) return;
 
-  if (pos < 0 || pos >= sentenceParts(sentenceIndex).length) return;
+  if (pos < 0 || pos >= sentenceBuilding.getParts(sentenceIndex).length) return;
 
   sentencePlaced[pos] = id;
 
@@ -1089,7 +1086,7 @@ $('sentenceCheck').onclick=()=>{
 
   if(sentenceDone)return;
 
-  let total=sentenceParts(sentenceIndex).length;
+  let total=sentenceBuilding.getParts(sentenceIndex).length;
 
   if(sentencePlaced.filter(v=>v!==undefined).length!==total){
     $('sentenceFeedback').textContent='همه‌ی کلمه‌ها و نقطه را در جای خود قرار بده.';
