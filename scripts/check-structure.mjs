@@ -16,6 +16,7 @@ const checks = [
   ['main script is linked', /<script[^>]+src=["']\.\/js\/app\.js["']/i.test(html)],
   ['stylesheet exists', existsSync('css/app.css')],
   ['word-building UI module exists', existsSync('js/islands/word-building-ui.js')],
+  ['word-building UI factory is exported', /DaryaWordBuildingUI[\\s\\S]*create/.test(readFileSync('js/islands/word-building-ui.js', 'utf8'))],
   ['word-building island module exists', existsSync('js/islands/word-building.js')],
   ['word-building interaction helpers are exported', /placeTile[\s\S]*isCorrectAnswer/.test(readFileSync('js/islands/word-building.js', 'utf8'))],
   ['main script exists', existsSync('js/app.js')],
