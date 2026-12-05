@@ -6,6 +6,8 @@ const sw = readFileSync('sw.js', 'utf8');
 const checks = [
   ['main stylesheet is linked', /<link[^>]+href=["']\.\/css\/app\.css["']/i.test(html)],
   ['audio system is linked before main script', html.indexOf('./js/systems/island-audio.js') >= 0 && html.indexOf('./js/systems/island-audio.js') < html.indexOf('./js/app.js')],
+  ['review model is linked before main script', html.indexOf('./js/systems/review-model.js') >= 0 && html.indexOf('./js/systems/review-model.js') < html.indexOf('./js/app.js')],
+  ['statistics system is linked before main script', html.indexOf('./js/systems/statistics.js') >= 0 && html.indexOf('./js/systems/statistics.js') < html.indexOf('./js/app.js')],
   ['mistake review system is linked before main script', html.indexOf('./js/systems/mistake-review.js') >= 0 && html.indexOf('./js/systems/mistake-review.js') < html.indexOf('./js/app.js')],
   ['storage system is linked before main script', html.indexOf('./js/systems/storage.js') >= 0 && html.indexOf('./js/systems/storage.js') < html.indexOf('./js/app.js')],
   ['backup system is linked before main script', html.indexOf('./js/systems/backup.js') >= 0 && html.indexOf('./js/systems/backup.js') < html.indexOf('./js/app.js')],
@@ -16,12 +18,16 @@ const checks = [
   ['backup system exists', existsSync('js/systems/backup.js')],
   ['storage system exists', existsSync('js/systems/storage.js')],
   ['mistake review system exists', existsSync('js/systems/mistake-review.js')],
+  ['review model exists', existsSync('js/systems/review-model.js')],
+  ['statistics system exists', existsSync('js/systems/statistics.js')],
   ['stylesheet is cached by service worker', /['"]\.\/css\/app\.css['"]/.test(sw)],
   ['main script is cached by service worker', /['"]\.\/js\/app\.js['"]/.test(sw)],
   ['audio system is cached by service worker', /['"]\.\/js\/systems\/island-audio\.js['"]/.test(sw)],
   ['backup system is cached by service worker', /['"]\.\/js\/systems\/backup\.js['"]/.test(sw)],
   ['storage system is cached by service worker', /['"]\.\/js\/systems\/storage\.js['"]/.test(sw)],
   ['mistake review system is cached by service worker', /['"]\.\/js\/systems\/mistake-review\.js['"]/.test(sw)],
+  ['review model is cached by service worker', /['"]\.\/js\/systems\/review-model\.js['"]/.test(sw)],
+  ['statistics system is cached by service worker', /['"]\.\/js\/systems\/statistics\.js['"]/.test(sw)],
   ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],
 ];
 
