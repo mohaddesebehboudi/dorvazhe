@@ -42,6 +42,6 @@ const before=input.map(item=>item.id);
 const shuffled=data.shuffle(input,()=>0.4);
 assert.deepEqual(input.map(item=>item.id),before,'shuffle must not mutate source array');
 assert.deepEqual([...shuffled].sort((a,b)=>a.id-b.id).map(item=>item.id),before);
-const unchanged=data.shuffle(input,()=>1);
+const unchanged=data.shuffle(input,()=>0.999999);
 assert.notDeepEqual(unchanged.map(item=>item.id),before,'unchanged shuffle must force a swap');
 console.log('Combination island data and helpers tests passed.');
