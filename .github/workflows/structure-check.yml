@@ -16,5 +16,7 @@ jobs:
           node-version: 22
       - name: Check JavaScript syntax
         run: node --check js/systems/island-audio.js && node --check js/systems/backup.js && node --check js/app.js
+      - name: Test backup service behavior
+        run: node scripts/test-backup.mjs
       - name: Check extracted asset references
         run: node scripts/check-structure.mjs
