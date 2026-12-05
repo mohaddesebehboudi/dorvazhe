@@ -26,7 +26,7 @@ sourceFiles.sort();
 testFiles.sort();
 
 function run(label, args) {
-  console.log('\\n' + label);
+  console.log(label);
   const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
   if (result.error) throw result.error;
   if (result.status !== 0) {
@@ -43,10 +43,10 @@ if (testFiles.length === 0) {
   process.exit(1);
 }
 
-console.log('\\nDiscovered ' + testFiles.length + ' test files.');
+console.log('Discovered ' + testFiles.length + ' test files.');
 for (const file of testFiles) {
   run('Test: ' + relative(process.cwd(), file), [file]);
 }
 
 run('Repository structure checks', ['scripts/check-structure.mjs']);
-console.log('\\nAll validation checks passed.');
+console.log('All validation checks passed.');
