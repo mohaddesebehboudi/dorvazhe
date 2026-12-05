@@ -474,27 +474,9 @@ let combinationAttempts=0;
 let combinationSolved=false;
 
 
-function updateCombinationStageProgress(stageId){
- const index=combinationStageDisplayIndex(stageId),lastIndex=combinationStageOrder.length-1;
- const progress=lastIndex>0&&index>=0?(index/lastIndex)*100:0;
- $('combinationProgressBar').style.width=progress+'%';
-}
+function updateCombinationStageProgress(stageId){ combinationUI.updateProgress(stageId); }
 // نمایش فهرست آزمایش‌ها
-function renderCombinationStages(){
-  $('combinationStageList').innerHTML=combinationStageOrder.map((stageId,displayIndex)=>{
-    const round=combinationRounds[stageId];
-    let done=!!data.combinationCompleted[stageId];
-    let unlocked=teacherMode||displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
-    return `<button class="stage ${done?'done':''}" data-combination-stage="${stageId}" ${unlocked?'':'disabled'}>
-      ${done?'🦪':unlocked?'🧪':'🔒'} آزمایش ${fa(displayIndex+1)}
-    </button>`;
-  }).join('');
-
-  document.querySelectorAll('[data-combination-stage]:not(:disabled)').forEach(button=>{
-    button.onclick=()=>startCombinationStage(Number(button.dataset.combinationStage));
-  });
-}
-
+function renderCombinationStages(){ combinationUI.renderStages(); }
 
 // شروع آزمایش
 function startCombinationStage(i,review=false){
@@ -533,47 +515,96 @@ function startCombinationStage(i,review=false){
 
 let bonusReviewActive=false,bonusReviewCurrentId='';
 let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
+let bonusReviewActive=false,bonusReviewCurrentId='';
+let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
+
+const combinationUI = window.DaryaCombinationUI.create({
+  getElement: id => $(id),
+  document,
+  escapeHtml: esc,
+  formatNumber: fa,
+  getState: () => ({
+    data,
+    teacherMode,
+    stageOrder: combinationStageOrder,
+    rounds: combinationRounds,
+    index: combinationIndex,
+    chosen: combinationChosen,
+    items: combinationItems,
+    solved: combinationSolved,
+    extraQuestionIndex,
+    extraFound,
+    extraAnswered,
+    pictureTargets: combinationPictureTargets,
+    pictureQuestions: combinationPictureQuestions,
+    balloonWords: combinationBalloonWords
+  }),
+  onStartStage: stageId => startCombinationStage(stageId),
+  onPictureOption: ({option, button}) => {
+    if(option[2]){
+      extraAnswered=true;
+      button.classList.add('correct');
+      data.stats.attempts++;
+      data.stats.correct++;
+      data.streak++;
+      save();
+      $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';
+      $('combinationFeedback').className='feedback good';
+      setTimeout(completeCombinationExtraStage,650);
+    }else{
+      button.classList.add('wrong');
+      markPearlFailure('combination_'+combinationIndex);
+      data.stats.attempts++;
+      data.stats.wrong++;
+      data.streak=0;
+      if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);
+      combinationAttempts++;
+      save();
+      $('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';
+      $('combinationFeedback').className='feedback soft';
+      setTimeout(()=>button.classList.remove('wrong'),650);
+    }
+  },
+  onBalloonClick: ({index, word, button}) => {
+    data.stats.attempts++;
+    if(word[3]){
+      extraFound.add(index);
+      button.classList.add('correct');
+      button.disabled=true;
+      data.stats.correct++;
+      data.streak++;
+      playIslandEffect('success');
+      $('combinationFeedback').textContent='آفرین! «'+word[0]+'» ← '+word[2];
+      $('combinationFeedback').className='feedback good';
+      setTimeout(()=>button.remove(),180);
+      if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);
+    }else{
+      button.classList.add('wrong');
+      markPearlFailure('combination_'+combinationIndex);
+      data.stats.wrong++;
+      data.streak=0;
+      if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);
+      combinationAttempts++;
+      $('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';
+      $('combinationFeedback').className='feedback soft';
+      setTimeout(()=>button.classList.remove('wrong'),600);
+    }
+    save();
+  },
+  onOptionSelectionChanged: () => {
+    $('combinationFeedback').textContent='';
+    $('combinationFeedback').className='feedback';
+  }
+});
+
 function renderCombinationExtraStage(i){
- $('combinationOptions').classList.add('combination-extra-options');
- const q=combinationRounds[i],displayIndex=combinationStageDisplayIndex(i);
- $('combinationStudentLabel').textContent='دانشمند '+(data.name||'کوچولو')+' 🔬';
- $('combinationStageLabel').textContent='آزمایش '+fa(displayIndex+1);
- $('combinationRoundCount').textContent=fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
- $('combinationTarget').textContent=q.mode==='pictureQuiz'?'کلمه‌ای را که می‌بینی پیدا کن.':'بادکنک‌هایی که ترکیب «با» دارند را بترکان.';
-  $('combinationTarget').previousElementSibling.style.display=q.mode==='balloons'?'none':'';
- $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';
- $('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');
- extraQuestionIndex=q.questionIndex||0;extraFound=new Set();extraAnswered=false;
- if(q.mode==='pictureQuiz')renderCombinationPictureQuestion();else renderCombinationBalloons();
+  const question=combinationRounds[i];
+  extraQuestionIndex=question.questionIndex||0;
+  extraFound=new Set();
+  extraAnswered=false;
+  combinationUI.renderExtraStage(i);
 }
-function renderCombinationPictureQuestion(){
- const q=combinationPictureQuestions[extraQuestionIndex];
- updateCombinationStageProgress(combinationIndex);
- $('combinationTarget').innerHTML='<strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+combinationPictureTargets[extraQuestionIndex]+'</strong>';
- $('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,j)=>'<button class="combination-option extra-picture-option" data-extra-answer="'+j+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+o[0]+'</span></button>').join('')+'</div>';
- document.querySelectorAll('[data-extra-answer]').forEach(btn=>btn.onclick=()=>{
-  if(extraAnswered)return;const opt=q.options[Number(btn.dataset.extraAnswer)];
-  if(opt[2]){extraAnswered=true;btn.classList.add('correct');data.stats.attempts++;data.stats.correct++;data.streak++;save();
-   $('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';
-   setTimeout(completeCombinationExtraStage,650);
-  }else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.attempts++;data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;save();$('combinationFeedback').textContent='این تصویر با کلمه یکی نیست؛ دوباره تلاش کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),650);}
- });
-}
-function renderCombinationBalloons(){
- $('combinationOptions').innerHTML='<div class="extra-balloon-grid">'+combinationBalloonWords.map((w,i)=>'<button class="extra-balloon" data-balloon="'+i+'"><span>'+w[1]+'</span><b>'+w[0]+'</b></button>').join('')+'</div>';
- document.querySelectorAll('[data-balloon]').forEach(btn=>btn.onclick=()=>{
-  const idx=Number(btn.dataset.balloon),w=combinationBalloonWords[idx];if(extraFound.has(idx)||btn.disabled)return;data.stats.attempts++;
-  if(w[3]){extraFound.add(idx);btn.classList.add('correct');btn.disabled=true;data.stats.correct++;data.streak++;playIslandEffect('success');$('combinationFeedback').textContent='آفرین! «'+w[0]+'» ← '+w[2];$('combinationFeedback').className='feedback good';setTimeout(()=>btn.remove(),180);if(extraFound.size===5)setTimeout(completeCombinationExtraStage,700);}
-  else{btn.classList.add('wrong');markPearlFailure('combination_'+combinationIndex);data.stats.wrong++;data.streak=0;if(combinationReviewMode||combinationAttempts===0)recordReviewMistake('combination_'+combinationIndex);combinationAttempts++;$('combinationFeedback').textContent='این واژه با «با» شروع نمی‌شود. دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>btn.classList.remove('wrong'),600);}
-  save();
- });
-}
-function completeCombinationExtraStage(){
- if(combinationReviewMode)resolveReviewMistake('combination_'+combinationIndex);
- else{const wasCompleted=!!data.combinationCompleted[combinationIndex];if(!wasCompleted&&combinationAttempts===0)data.combinationScore++;awardStagePearl('combination_'+combinationIndex,data.combinationAwarded,combinationIndex);data.combinationCompleted[combinationIndex]=true;}
- combinationSolved=true;save();rainReward();
- $('combinationFeedback').textContent='';$('combinationFeedback').className='feedback';$('combinationNext').classList.remove('hidden');
-}
+
 // نمایش بازی
 
 // اجرای مراحل وصل‌کردنی منتقل‌شده از جزیره دانایی
@@ -649,68 +680,7 @@ function startCombinationDaaStage(stageIndex){
  }));
 }
 
-function renderCombinationGame(){
-  $('combinationOptions').classList.remove('combination-extra-options');
-  $('combinationGame').classList.remove('connect-mode');
-  $('combinationGame').querySelector('.combination-target').style.display='';
-  const round=combinationRounds[combinationIndex];
-
-  $('combinationStudentLabel').textContent=
-    'دانشمند '+(data.name||'کوچولو')+' 🔬';
-
-  const displayIndex=combinationStageDisplayIndex(combinationIndex);
-  $('combinationStageLabel').textContent=
-    'آزمایش '+fa(displayIndex+1);
-
-  $('combinationRoundCount').textContent=
-    fa(displayIndex+1)+' از '+fa(combinationStageOrder.length);
-
-  updateCombinationStageProgress(combinationIndex);
-
-  $('combinationTarget').textContent=round.t;
-
-  $('combinationFeedback').textContent='';
-  $('combinationFeedback').className='feedback';
-
-  $('combinationCheck').classList.remove('hidden');
-  $('combinationNext').classList.add('hidden');
-
-  $('combinationOptions').innerHTML=combinationItems.map(item=>`
-    <button class="combination-option" data-combination-option="${item.id}">
-      <span class="combo-emoji">${item.emoji}</span>
-      <span class="combo-word">${esc(item.word)}</span>
-    </button>
-  `).join('');
-
-  document.querySelectorAll('[data-combination-option]').forEach(button=>{
-
-    button.onclick=()=>{
-
-      if(combinationSolved)return;
-
-      let id=Number(button.dataset.combinationOption);
-
-      if(combinationChosen.has(id)){
-        combinationChosen.delete(id);
-      }else{
-        combinationChosen.add(id);
-      }
-
-      document.querySelectorAll('[data-combination-option]').forEach(el=>{
-        el.classList.remove('correct','wrong');
-        el.classList.toggle(
-          'selected',
-          combinationChosen.has(Number(el.dataset.combinationOption))
-        );
-      });
-
-      $('combinationFeedback').textContent='';
-      $('combinationFeedback').className='feedback';
-    };
-
-  });
-}
-
+function renderCombinationGame(){ combinationUI.renderGame(); }
 
 // بررسی پاسخ
 function checkCombination(){
