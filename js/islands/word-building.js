@@ -72,6 +72,80 @@ function getUnits(stageId) {
   return stages[stageId] ? [...stages[stageId].tiles] : [];
 }
 
+function getTileValue(tiles, id) {
+  return tiles.find(tile => tile.id === id)?.v ?? '';
+}
+
+function createTiles(stageId, random = Math.random) {
+  const shuffled = stages[stageId].tiles.map((value, id) => ({ id, v: value }));
+  for (let index = shuffled.length - 1; index > 0; index--) {
+    const swapIndex = Math.floor(random() * (index + 1));
+    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
+  }
+  if (shuffled.length > 1 && shuffled.every((tile, index) => tile.id === index)) {
+    [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+  }
+  return shuffled;
+}
+
+function placeTile(tiles, placed, id, position) {
+  if (!tiles.some(tile => tile.id === id) || placed.includes(id)) return placed;
+  let next = [...placed];
+  while (next.length <= position) next.push(undefined);
+  if (next[position] !== undefined) {
+    let empty = next.findIndex(value => value === undefined);
+    if (empty < 0) empty = next.length;
+    position = empty;
+    while (next.length <= position) next.push(undefined);
+  }
+  next[position] = id;
+  return next;
+}
+
+function pickTile(tiles, placed, id) {
+  if (placed.includes(id)) return placed;
+  let position = placed.findIndex(value => value === undefined);
+  if (position < 0) position = placed.length;
+  return placeTile(tiles, placed, id, position);
+}
+
+function undoPlacement(placed) {
+  const next = [...placed];
+  for (let index = next.length - 1; index >= 0; index--) {
+    if (next[index] !== undefined) {
+      next[index] = undefined;
+      break;
+    }
+  }
+  return next;
+}
+
+function buildWord(tiles, placed, stageId) {
+  const values = placed.filter(value => value !== undefined).map(id => getTileValue(tiles, id));
+  return stageId === 34
+    ? values.slice(0, 2).join('') + ' ' + values.slice(2).join('')
+    : values.join('');
+}
+
+function normalizeWord(value) {
+  return String(value)
+    .normalize('NFC')
+    .replace(/\\u0640/g, '')
+    .replace(/[\\u064B-\\u065F\\u0670]/g, '')
+    .replace(/[\\u200C\\u200D]/g, '')
+    .replace(/\\s+/g, '')
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک');
+}
+
+function isComplete(placed, expectedLength) {
+  return placed.filter(value => value !== undefined).length === expectedLength;
+}
+
+function isCorrectAnswer(stageId, value) {
+  return stages[stageId].answers.some(answer => normalizeWord(answer) === normalizeWord(value));
+}
+
 const api = Object.freeze({
   stages: Object.freeze(stages.map(stage => Object.freeze({
     tiles: Object.freeze([...stage.tiles]),
