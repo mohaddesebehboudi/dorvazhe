@@ -319,6 +319,9 @@ let placed = [];
 let tiles = [];
 const wordBuildingView = window.DaryaWordBuildingUI.create({
     getState: () => ({current, answerUnits, placed, tiles, success}),
+    getDisplayIndex: wordStageDisplayIndex,
+    getTileValue: wordBuilding.getTileValue,
+    stageCount: stages.length,
     onStart: id => startStage(id),
     onPick: id => pick(id),
     onPut: (id, position) => put(id, position),
