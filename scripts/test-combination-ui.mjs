@@ -86,11 +86,11 @@ stageButtons[0].onclick();
 stageButtons[1].onclick();
 assert.deepEqual(calls.splice(0),[['start',0],['start',1]]);
 
+optionButtons=[new MockElement({combinationOption:'0'}),new MockElement({combinationOption:'1'})];
 ui.renderGame();
 assert.equal(elements.get('combinationStageLabel').textContent,'آزمایش FA1');
 assert.equal(elements.get('combinationRoundCount').textContent,'FA1 از FA3');
 assert.equal(elements.get('combinationProgressBar').style.width,'0%');
-optionButtons=[new MockElement({combinationOption:'0'}),new MockElement({combinationOption:'1'})];
 optionButtons[0].onclick();
 assert.equal(state.chosen.has(0),true);
 assert.equal(optionButtons[0].classList.contains('selected'),true);
@@ -99,17 +99,17 @@ assert.equal(state.chosen.has(0),false);
 assert.deepEqual(calls.splice(0),[['selection'],['selection']]);
 
 state.index=2;
+pictureButtons=[new MockElement({extraAnswer:'0'}),new MockElement({extraAnswer:'1'})];
 ui.renderExtraStage(2);
 assert.equal(elements.get('combinationTarget').textContent,'کلمه‌ای را که می‌بینی پیدا کن.');
 assert.match(elements.get('combinationTarget').innerHTML,/بابا/);
-pictureButtons=[new MockElement({extraAnswer:'0'}),new MockElement({extraAnswer:'1'})];
 pictureButtons[0].onclick();
 assert.deepEqual(calls.splice(0),[['picture','بابا']]);
 
 state.rounds[2]={mode:'balloons'};
+balloonButtons=[new MockElement({balloon:'0'}),new MockElement({balloon:'1'})];
 ui.renderExtraStage(2);
 assert.equal(elements.get('combinationTarget').previousElementSibling.style.display,'none');
-balloonButtons=[new MockElement({balloon:'0'}),new MockElement({balloon:'1'})];
 balloonButtons[0].onclick();
 assert.deepEqual(calls.splice(0),[['balloon','باران']]);
 state.extraFound.add(0);
