@@ -78,10 +78,10 @@ const ui=create({
   onOptionSelectionChanged:()=>calls.push(['selection'])
 });
 
+stageButtons=[new MockElement({combinationStage:'0'}),new MockElement({combinationStage:'1'}),new MockElement({combinationStage:'2'})];
 ui.renderStages();
 assert.match(elements.get('combinationStageList').innerHTML,/آزمایش FA1/);
 assert.match(elements.get('combinationStageList').innerHTML,/disabled/);
-stageButtons=[new MockElement({combinationStage:'0'}),new MockElement({combinationStage:'1'}),new MockElement({combinationStage:'2'})];
 stageButtons[0].onclick();
 stageButtons[1].onclick();
 assert.deepEqual(calls.splice(0),[['start',0],['start',1]]);
