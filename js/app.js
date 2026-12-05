@@ -515,8 +515,6 @@ function startCombinationStage(i,review=false){
 
 let bonusReviewActive=false,bonusReviewCurrentId='';
 let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
-let bonusReviewActive=false,bonusReviewCurrentId='';
-let extraQuestionIndex=0,extraFound=new Set(),extraAnswered=false;
 
 const combinationUI = window.DaryaCombinationUI.create({
   getElement: id => $(id),
