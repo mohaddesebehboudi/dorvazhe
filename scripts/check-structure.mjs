@@ -127,6 +127,10 @@ const checks = [
   ['knowledge difference API is exported', readFileSync('js/islands/knowledge-difference.js', 'utf8').includes('DaryaKnowledgeDifference')],
   ['knowledge difference is loaded before app', html.indexOf('./js/islands/knowledge-difference.js') >= 0 && html.indexOf('./js/islands/knowledge-difference.js') < html.indexOf('./js/app.js')],
   ['knowledge difference is cached', sw.includes('./js/islands/knowledge-difference.js')],
+  ['knowledge odd-one-out module exists', existsSync('js/islands/knowledge-odd-one-out.js')],
+  ['knowledge odd-one-out API is exported', readFileSync('js/islands/knowledge-odd-one-out.js', 'utf8').includes('DaryaKnowledgeOddOneOut')],
+  ['knowledge odd-one-out is loaded before app', html.indexOf('./js/islands/knowledge-odd-one-out.js') >= 0 && html.indexOf('./js/islands/knowledge-odd-one-out.js') < html.indexOf('./js/app.js')],
+  ['knowledge odd-one-out is cached', sw.includes('./js/islands/knowledge-odd-one-out.js')],
 ];
 
 let failed = false;
