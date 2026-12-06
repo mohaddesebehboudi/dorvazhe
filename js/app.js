@@ -958,11 +958,47 @@ function startBonusKnowledgeQuestion(id){
  const q=bonusKnowledgeQuestions.find(item=>item.id===id);
  if(!q){advanceRandomReview();return;}
  bonusKnowledgeReviewActive=true;
- startKnowledgeStage(0,true,q.sourceStageId);
- $('knowledgeGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';
- $('backKnowledgeStages').textContent='خروج از مرور';
- $('knowledgeStageLabel').textContent='تمرین مستقل';
- $('knowledgeNext').textContent='تمرین بعدی ←';
+ knowledgeRandomReviewFlow.start({
+  stageId:q.sourceStageId,
+  state:{totalStages:knowledgeTotalStages,soundStagePositions:knowledgeSoundStagePositions,differenceQuestionCount:knowledgeDifferenceQuestions.length,currentSoundIsland,islandSoundEnabled},
+  callbacks:{
+   stopSoundGame:stopKnowledgeSoundGame,
+   clearTimers:()=>{clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);},
+   setStageState:({stageId,reviewMode})=>{knowledgeDisplayIndex=0;knowledgeIndex=stageId;knowledgeReviewMode=reviewMode;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];},
+   setSoundStageActive:value=>{knowledgeSoundStageActive=value;},
+   stopIslandMusic,startIslandAmbient:()=>startIslandAmbient('knowledge'),
+   prepareUI:({route})=>{
+    $('knowledgeGame').classList.toggle('sound-game-mode',route.soundStage);
+    $('knowledgeGame').classList.remove('hide-knowledge-progress');
+    $('knowledgeGame').classList.toggle('knowledge-alef-mode',route.alefStage);
+    $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');
+    $('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
+    $('knowledgeStageLabel').textContent='تمرین مستقل';
+    $('knowledgeGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';
+    $('backKnowledgeStages').textContent='خروج از مرور';
+    $('knowledgeNext').textContent='تمرین بعدی ←';
+    $('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);
+    updateKnowledgeIslandProgress();
+   },
+   starters:{
+    external:route=>startKnowledgeExternalStage(route.index),
+    'alef-match':route=>startKnowledgeAlefMatchStage(route.index),
+    'odd-one-out':route=>startKnowledgeOddOneOutStage(route.index),
+    'image-hunt':route=>startKnowledgeImageHuntStage(route.index),
+    imported:route=>startKnowledgeImportedStage(route.index),
+    'alef-inserted':route=>startKnowledgeAlefLetterStage(route.index),
+    'alef-find':route=>startKnowledgeAlefFindStage(route.target),
+    'alef-single':route=>startKnowledgeAlefSingleStage(route.index),
+    sound:route=>startKnowledgeSoundStage(route.index),
+    letter:route=>startKnowledgeLetterStage(route.index),
+    difference:route=>startKnowledgeDifferenceStage(route.index),
+    balloons:()=>startKnowledgeBalloons(),
+    crowns:route=>startKnowledgeCrowns(route.index),
+    'dice-word':route=>startKnowledgeDiceWord(route.index)
+   },
+   showKnowledgeGame:()=>show('knowledgeGame')
+  }
+ });
 }
 function startBonusReviewQuestion(id){const q=bonusReviewQuestions.find(x=>x.id===id);if(!q){advanceRandomReview();return;}bonusReviewActive=true;bonusReviewCurrentId=id;combinationReviewMode=true;combinationSolved=false;combinationAttempts=0;$('combinationGame').querySelector('.subhead .title').textContent='🔀 مرور تصادفی';$('backCombinationStages').textContent='خروج از مرور';$('combinationStudentLabel').textContent='مرور آموخته‌ها 🔬';$('combinationStageLabel').textContent='تمرین مستقل';$('combinationRoundCount').textContent='مرور تصادفی';$('combinationProgressBar').style.width='100%';$('combinationTarget').innerHTML='<strong style="font-size:clamp(30px,7vw,46px);color:#075b91">'+esc(q.target)+'</strong>';$('combinationTarget').previousElementSibling.style.display='';$('combinationFeedback').textContent='کلمه‌ای را که با ترکیبِ نشان‌داده‌شده آغاز می‌شود پیدا کن.';$('combinationFeedback').className='feedback';$('combinationCheck').classList.add('hidden');$('combinationNext').classList.add('hidden');$('combinationOptions').classList.remove('combination-extra-options');$('combinationGame').classList.remove('connect-mode');$('combinationGame').querySelector('.combination-target').style.display='';$('combinationOptions').innerHTML='<div class="extra-combo-grid">'+q.options.map((o,i)=>'<button class="combination-option extra-picture-option" data-bonus-answer="'+i+'"><span class="combo-emoji">'+o[1]+'</span><span class="combo-word">'+esc(o[0])+'</span></button>').join('')+'</div>';document.querySelectorAll('[data-bonus-answer]').forEach(b=>b.onclick=()=>{if(combinationSolved)return;const o=q.options[Number(b.dataset.bonusAnswer)];const stats=data.bonusReviewStats||(data.bonusReviewStats={});const item=stats[id]||(stats[id]={attempts:0,correct:0,wrong:0});item.attempts++;data.stats.attempts++;if(o[2]){combinationSolved=true;item.correct++;data.stats.correct++;data.streak++;b.classList.add('correct');document.querySelectorAll('[data-bonus-answer]').forEach(x=>x.disabled=true);$('combinationFeedback').textContent='آفرین! درست پیدا کردی. 🌟';$('combinationFeedback').className='feedback good';$('combinationNext').classList.remove('hidden');rainReward();}else{item.wrong++;data.stats.wrong++;data.streak=0;b.classList.add('wrong');$('combinationFeedback').textContent='این گزینه درست نیست؛ دوباره دقت کن.';$('combinationFeedback').className='feedback soft';setTimeout(()=>b.classList.remove('wrong'),550);}save();});show('combinationGame');}
 function startReviewItem(key){
