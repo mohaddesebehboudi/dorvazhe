@@ -119,3 +119,11 @@ for (const [label, passed] of checks) {
   if (!passed) failed = true;
 }
 if (failed) process.exit(1);
+
+
+// Knowledge sound mini-game is isolated from the main application.
+const knowledgeSoundGameSource = readFileSync('js/islands/knowledge-sound-game.js', 'utf8');
+assertCheck('knowledge sound game module exists', existsSync('js/islands/knowledge-sound-game.js'));
+assertCheck('knowledge sound game API is exported', knowledgeSoundGameSource.includes('DaryaKnowledgeSoundGame'));
+assertCheck('knowledge sound game is loaded before app', html.indexOf('./js/islands/knowledge-sound-game.js') >= 0 && html.indexOf('./js/islands/knowledge-sound-game.js') < html.indexOf('./js/app.js'));
+assertCheck('knowledge sound game is cached', sw.includes('./js/islands/knowledge-sound-game.js'));
