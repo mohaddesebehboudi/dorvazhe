@@ -115,6 +115,10 @@ const checks = [
   ['knowledge sound game API is exported', readFileSync('js/islands/knowledge-sound-game.js', 'utf8').includes('DaryaKnowledgeSoundGame')],
   ['knowledge sound game is loaded before app', html.indexOf('./js/islands/knowledge-sound-game.js') >= 0 && html.indexOf('./js/islands/knowledge-sound-game.js') < html.indexOf('./js/app.js')],
   ['knowledge sound game is cached', sw.includes('./js/islands/knowledge-sound-game.js')],
+  ['knowledge question bank module exists', existsSync('js/islands/knowledge-question-bank.js')],
+  ['knowledge question bank API is exported', readFileSync('js/islands/knowledge-question-bank.js', 'utf8').includes('DaryaKnowledgeQuestionBank')],
+  ['knowledge question bank is loaded before app', html.indexOf('./js/islands/knowledge-question-bank.js') >= 0 && html.indexOf('./js/islands/knowledge-question-bank.js') < html.indexOf('./js/app.js')],
+  ['knowledge question bank is cached', sw.includes('./js/islands/knowledge-question-bank.js')],
 ];
 
 let failed = false;
