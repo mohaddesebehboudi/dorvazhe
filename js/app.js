@@ -1253,6 +1253,7 @@ const knowledgeCatalog = window.DaryaKnowledge;
 const knowledgeProgressService = window.DaryaKnowledgeProgress;
 const knowledgeStageRouter = window.DaryaKnowledgeStageRouter;
 const knowledgeStageFlow = window.DaryaKnowledgeStageFlow;
+const knowledgeRandomReviewFlow = window.DaryaKnowledgeRandomReview;
 const knowledgeSoundStagePositions = knowledgeCatalog.soundStagePositions;
 const knowledgeExternalStages = knowledgeCatalog.externalStages;
 const knowledgeTotalStages = knowledgeCatalog.totalStages;
