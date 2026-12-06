@@ -1,4 +1,4 @@
-const CACHE_NAME='daryaye-parsi-pwa-v41';
+const CACHE_NAME='daryaye-parsi-pwa-v42';
 const APP_SHELL=[
  './',
  './index.html',
@@ -40,6 +40,7 @@ const APP_SHELL=[
  './js/islands/knowledge-dice-word.js',
  './js/islands/knowledge-letter-game.js',
  './js/islands/knowledge-alef-match.js',
+ './js/islands/knowledge-alef-find.js',
  './js/app.js',
  './manifest.json',
  './icons/app-icon.svg',

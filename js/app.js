@@ -1353,27 +1353,8 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
   }
  });
 }
-function startKnowledgeAlefFindStage(target){
- $('knowledgePrompt').innerHTML=target==='آ'
-  ?'همه‌ی <strong class="alef-a">آ</strong> ها را پیدا کن.'
-  :'همه‌ی <strong class="alef-e">ا</strong> ها را پیدا کن.';
- const other=target==='آ'?'ا':'آ',count=4+Math.floor(Math.random()*2),letters=[];
- for(let i=0;i<count;i++)letters.push(target);
- for(let i=0;i<5;i++)letters.push(other);
- const extras=['ب','م','ن','د'];while(letters.length<16)letters.push(extras[Math.floor(Math.random()*extras.length)]);
- const colors=target==='آ'?'#45baff':'#ff626f';
- $('knowledgePlayArea').innerHTML='<div class="alef-hunt"><div class="alef-hunt-grid" id="knowledgeAlefGrid"></div><div class="alef-hunt-count" id="knowledgeAlefCount">باقی‌مانده: '+fa(count)+'</div></div>';
- const grid=$('knowledgeAlefGrid');let left=count;
- window.DaryaKnowledgeAlef.shuffle(letters).forEach(letter=>{
-  const b=document.createElement('button');b.type='button';b.className='alef-hunt-cell';b.textContent=letter;
-  b.onclick=()=>{
-   if(knowledgeLocked||b.disabled)return;
-   if(letter===target){b.disabled=true;b.classList.add('found');left--;knowledgeCorrect();knowledgeProgressUpdate(count-left,count);save();$('knowledgeAlefCount').textContent=left?'باقی‌مانده: '+fa(left):'';
-    if(!left)knowledgeFinishStage();
-   }else{knowledgeWrong();b.classList.add('miss');$('knowledgeFeedback').textContent='این حرف «'+letter+'» است؛ دنبال «'+target+'» بگرد.';$('knowledgeFeedback').className='feedback soft';setTimeout(()=>b.classList.remove('miss'),450);}
-  };grid.append(b);
- });
-}
+const knowledgeAlefFindGame=window.DaryaKnowledgeAlefFind.create({$,document,fa,shuffle:window.DaryaKnowledgeAlef.shuffle,isLocked:()=>knowledgeLocked,onCorrect:knowledgeCorrect,onProgressUpdate:knowledgeProgressUpdate,save,finishStage:knowledgeFinishStage,onWrong:knowledgeWrong});
+function startKnowledgeAlefFindStage(target){knowledgeAlefFindGame.start(target);}
 function buildKnowledgeAlefQuizQuestions(){return window.DaryaKnowledgeAlef.buildSingleQuestions();}
 let knowledgeAlefStageQuestions=null;
 function startKnowledgeAlefSingleStage(questionIndex){
