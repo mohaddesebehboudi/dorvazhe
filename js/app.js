@@ -1538,31 +1538,9 @@ function startKnowledgeImageHuntStage(n){knowledgeImageHunt.start(n);}
 
 
 /* ۳۰ مرحلهٔ افزوده‌شده از دو بازی ارسالی؛ ظاهر هماهنگ با جزیرهٔ دانایی */
-const knowledgeAlefMatchItems=[
- {word:'آب',emoji:'💧',answer:'آ'},
- {word:'آتش',emoji:'🔥',answer:'آ'},
- {word:'آهو',emoji:'🦌',answer:'آ'},
- {word:'آینه',emoji:'🪞',answer:'آ'},
- {word:'آمپول',emoji:'💉',answer:'آ'},
- {word:'انار',emoji:'🍎',answer:'ا'},
- {word:'کتاب',emoji:'📘',answer:'ا'},
- {word:'مار',emoji:'🐍',answer:'ا'},
- {word:'دامن',emoji:'👗',answer:'ا'},
- {word:'باران',emoji:'🌧️',answer:'ا'}
-];
-function startKnowledgeAlefMatchStage(n){
- const q=knowledgeAlefMatchItems[n];
- $('knowledgePrompt').textContent='تصویر را به نشانهٔ درست وصل کن.';
- const selected={value:null};
- $('knowledgePlayArea').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:12px;width:100%"><div id="alefMatchCard" style="width:min(220px,58vw);min-height:170px;border:3px solid #fff;border-radius:26px;background:linear-gradient(145deg,#fff,#eaf4ff);box-shadow:0 8px 22px #10244a35;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#243b65"><span style="font-size:clamp(66px,17vw,96px)">'+q.emoji+'</span><strong style="font-size:clamp(25px,6vw,34px)">'+esc(q.word)+'</strong></div><div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;width:100%"><button id="alefMatchAA" class="knowledge-choice" style="min-width:110px;min-height:88px;font-size:clamp(38px,9vw,52px);font-weight:900">آ</button><button id="alefMatchA" class="knowledge-choice" style="min-width:110px;min-height:88px;font-size:clamp(38px,9vw,52px);font-weight:900">ا</button></div></div>';
- [['آ','alefMatchAA'],['ا','alefMatchA']].forEach(([letter,id])=>{
-  const b=$(id);b.onclick=()=>{
-   if(knowledgeLocked)return;
-   if(letter===q.answer){b.classList.add('correct');b.style.background='linear-gradient(145deg,#d9ffe6,#8be5ae)';b.style.color='#17633b';$('knowledgePlayArea').querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}
-   else{knowledgeWrong();$('knowledgeFeedback').textContent='جای نشانه را در کلمه دوباره بررسی کن.';$('knowledgeFeedback').className='feedback soft';b.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:260});}
-  };
- });
-}
+const knowledgeAlefMatchGame=window.DaryaKnowledgeAlefMatch.create({$,esc,isLocked:()=>knowledgeLocked,onCorrect:knowledgeCorrect,onProgressUpdate:knowledgeProgressUpdate,save,finishStage:knowledgeFinishStage,onWrong:knowledgeWrong});
+function startKnowledgeAlefMatchStage(n){knowledgeAlefMatchGame.start(n);}
+
 const knowledgeOddOneOutGame=window.DaryaKnowledgeOddOneOut.create({
  questions:window.DaryaKnowledgeOddOneOut.questions,
  $,
