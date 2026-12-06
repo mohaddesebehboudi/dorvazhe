@@ -1111,12 +1111,7 @@ if(!Array.isArray(data.knowledgeAlefQuestionOrder)||data.knowledgeAlefQuestionOr
  data.knowledgeAlefQuestionOrder=order.slice(0,knowledgeAlefRound);
  save();
 }
-const knowledgeAlefInsertedPositions=Array.from({length:20},(_,i)=>3+i*2);
-function knowledgeAlefInsertedOrdinal(i){return knowledgeAlefInsertedPositions.indexOf(i);}
-function knowledgeAlefOriginalIndex(i){
- if(knowledgeAlefInsertedOrdinal(i)!==-1)return -1;
- return i-knowledgeAlefInsertedPositions.filter(p=>p<i).length;
-}
+
 let knowledgeAlefQuestion=null,knowledgeAlefPlaced=[],knowledgeAlefSelected=null,knowledgeAlefMistakes=0,knowledgeAlefLocked=false;
 function startKnowledgeAlefLetterStage(questionIndex){
  const q=knowledgeAlefPool[data.knowledgeAlefQuestionOrder?.[questionIndex]??questionIndex];
@@ -1220,16 +1215,14 @@ function checkKnowledgeAlefLetterStage(){
 
 const knowledgeCatalog = window.DaryaKnowledge;
 const knowledgeProgressService = window.DaryaKnowledgeProgress;
+const knowledgeStageRouter = window.DaryaKnowledgeStageRouter;
 const knowledgeSoundStagePositions = knowledgeCatalog.soundStagePositions;
 const knowledgeExternalStages = knowledgeCatalog.externalStages;
 const knowledgeTotalStages = knowledgeCatalog.totalStages;
 const knowledgeStageOrder = knowledgeCatalog.createStageOrder();
 let knowledgeDisplayIndex=0;
 function isKnowledgeSoundStage(i){return knowledgeSoundStagePositions.includes(i);}
-function knowledgeLetterIndex(i){
- for(let old=0;old<20;old++)if(old+Math.floor(old/2)===i)return old;
- return -1;
-}
+
 let knowledgeIndex=0,knowledgeProgress=0,knowledgeLocked=false,knowledgeSpinTimer=null,knowledgeRevealTimer=null,knowledgeReviewMode=false;
 
 // انتقال پیشرفت نسخهٔ قبلی: مرحلهٔ ترکیبی تاج و توپ به سه مرحلهٔ مستقل تبدیل شده است.
@@ -1389,29 +1382,43 @@ const knowledgeUI = window.DaryaKnowledgeUI.create({
 });
 function renderKnowledgeStages(){knowledgeUI.renderStages();}
 function startKnowledgeStage(i,review=false,stableIdOverride=null){
-   stopKnowledgeSoundGame();
-  const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
-  const unlocked=i===0||knowledgeStageOrder.slice(0,i).every(id=>!!data.knowledgeCompleted[id]);
-  if(!unlocked&&!review&&!teacherMode){toast('اول مرحله‌های قبلی را کامل کن.');return;}
-  clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];const isImportedKnowledgeStage=stageId>=111&&stageId<=125;const isKnowledgeImageHuntStage=stageId>=126&&stageId<=135;const isKnowledgeAlefMatchStage=stageId>=136&&stageId<=145;const isKnowledgeOddOneOutStage=stageId>=146&&stageId<=165;const isKnowledgeExternalStage=stageId>=166&&stageId<knowledgeTotalStages;const knowledgeBaseIndex=knowledgeAlefOriginalIndex(stageId);const knowledgeIsAlefStage=knowledgeBaseIndex===-1&&!isImportedKnowledgeStage&&!isKnowledgeImageHuntStage&&!isKnowledgeAlefMatchStage&&!isKnowledgeOddOneOutStage&&!isKnowledgeExternalStage;knowledgeSoundStageActive=!knowledgeIsAlefStage&&isKnowledgeSoundStage(knowledgeBaseIndex);if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');$('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);$('knowledgeGame').classList.remove('hide-knowledge-progress');$('knowledgeGame').classList.toggle('knowledge-alef-mode',knowledgeIsAlefStage);
-  $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');$('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
-  $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);
-  $('knowledgeGame').querySelector('.subhead .title').textContent='🧠 جزیره دانایی';
-  $('backKnowledgeStages').textContent=review?'بازگشت به مرور اشتباهات':'فهرست مرحله‌ها';
-  $('knowledgeNext').textContent=review?'بازگشت به مرور اشتباهات':'مرحله بعد ←';
-  $('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
-  if(isKnowledgeExternalStage)startKnowledgeExternalStage(stageId-166);else if(isKnowledgeAlefMatchStage)startKnowledgeAlefMatchStage(stageId-136);else if(isKnowledgeOddOneOutStage)startKnowledgeOddOneOutStage(stageId-146);else if(isKnowledgeImageHuntStage)startKnowledgeImageHuntStage(stageId-126);else if(isImportedKnowledgeStage)startKnowledgeImportedStage(stageId-111);else if(knowledgeIsAlefStage)startKnowledgeAlefLetterStage(knowledgeAlefInsertedOrdinal(stageId));
-  else if(knowledgeBaseIndex===0)startKnowledgeAlefFindStage('آ');
-  else if(knowledgeBaseIndex===1)startKnowledgeAlefFindStage('ا');
-  else if(knowledgeBaseIndex<32)startKnowledgeAlefSingleStage(knowledgeBaseIndex-2);
-  else{
-   const oldIndex=knowledgeBaseIndex-32;
-   if(isKnowledgeSoundStage(knowledgeBaseIndex))startKnowledgeSoundStage(knowledgeSoundStagePositions.indexOf(knowledgeBaseIndex));
-   else if(oldIndex<30)startKnowledgeLetterStage(knowledgeLetterIndex(oldIndex));
-   else if(oldIndex<30+knowledgeDifferenceQuestions.length)startKnowledgeDifferenceStage(oldIndex-30);
-   else{const previousIndex=oldIndex-30-knowledgeDifferenceQuestions.length;if(previousIndex===0)startKnowledgeBalloons();else if(previousIndex<=3)startKnowledgeCrowns(previousIndex-1);else startKnowledgeDiceWord(previousIndex-4);}
-  }
-  show('knowledgeGame');
+ stopKnowledgeSoundGame();
+ const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
+ const unlocked=i===0||knowledgeStageOrder.slice(0,i).every(id=>!!data.knowledgeCompleted[id]);
+ if(!unlocked&&!review&&!teacherMode){toast('اول مرحله‌های قبلی را کامل کن.');return;}
+ clearInterval(knowledgeSpinTimer);clearTimeout(knowledgeRevealTimer);
+ knowledgeDisplayIndex=i;knowledgeIndex=stageId;knowledgeReviewMode=review;knowledgeProgress=0;knowledgeLocked=false;knowledgeLetterSelected=[];
+ const route=knowledgeStageRouter.resolve({stageId,totalStages:knowledgeTotalStages,soundStagePositions:knowledgeSoundStagePositions,differenceQuestionCount:knowledgeDifferenceQuestions.length});
+ knowledgeSoundStageActive=route.soundStage;
+ if(knowledgeSoundStageActive)stopIslandMusic();else if(currentSoundIsland==='knowledge'&&islandSoundEnabled)startIslandAmbient('knowledge');
+ $('knowledgeGame').classList.toggle('sound-game-mode',knowledgeSoundStageActive);
+ $('knowledgeGame').classList.remove('hide-knowledge-progress');
+ $('knowledgeGame').classList.toggle('knowledge-alef-mode',route.alefStage);
+ $('knowledgeNext').classList.add('hidden');$('knowledgeRetry').classList.add('hidden');
+ $('knowledgeFeedback').textContent='';$('knowledgeFeedback').className='feedback';
+ $('knowledgeStageLabel').textContent='مرحله '+fa(i+1);
+ $('knowledgeGame').querySelector('.subhead .title').textContent='🧠 جزیره دانایی';
+ $('backKnowledgeStages').textContent=review?'بازگشت به مرور اشتباهات':'فهرست مرحله‌ها';
+ $('knowledgeNext').textContent=review?'بازگشت به مرور اشتباهات':'مرحله بعد ←';
+ $('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);updateKnowledgeIslandProgress();
+ switch(route.type){
+  case 'external':startKnowledgeExternalStage(route.index);break;
+  case 'alef-match':startKnowledgeAlefMatchStage(route.index);break;
+  case 'odd-one-out':startKnowledgeOddOneOutStage(route.index);break;
+  case 'image-hunt':startKnowledgeImageHuntStage(route.index);break;
+  case 'imported':startKnowledgeImportedStage(route.index);break;
+  case 'alef-inserted':startKnowledgeAlefLetterStage(route.index);break;
+  case 'alef-find':startKnowledgeAlefFindStage(route.target);break;
+  case 'alef-single':startKnowledgeAlefSingleStage(route.index);break;
+  case 'sound':startKnowledgeSoundStage(route.index);break;
+  case 'letter':startKnowledgeLetterStage(route.index);break;
+  case 'difference':startKnowledgeDifferenceStage(route.index);break;
+  case 'balloons':startKnowledgeBalloons();break;
+  case 'crowns':startKnowledgeCrowns(route.index);break;
+  case 'dice-word':startKnowledgeDiceWord(route.index);break;
+  default:throw new Error('Unknown knowledge stage route: '+route.type);
+ }
+ show('knowledgeGame');
 }
 function knowledgeAlefShuffle(arr){
  const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
