@@ -1,8 +1,13 @@
-const assert = require('node:assert/strict');
-const knowledge = require('../js/islands/knowledge.js');
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const context = { module: { exports: {} } };
+vm.runInNewContext(readFileSync('js/islands/knowledge.js', 'utf8'), context);
+const knowledge = context.module.exports;
 assert.equal(knowledge.externalStages.length, 54);
 assert.equal(knowledge.totalStages, 220);
-assert.deepEqual(knowledge.soundStagePositions, [34,37,40,43,46,49,52,55,58,61]);
+assert.deepEqual(Array.from(knowledge.soundStagePositions), [34,37,40,43,46,49,52,55,58,61]);
 const order = knowledge.createStageOrder();
 assert.equal(order.length, 220);
 assert.equal(order[0], 0);
