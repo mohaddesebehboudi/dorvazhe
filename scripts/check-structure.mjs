@@ -135,6 +135,10 @@ const checks = [
   ['knowledge balloons API is exported', readFileSync('js/islands/knowledge-balloons.js', 'utf8').includes('DaryaKnowledgeBalloons')],
   ['knowledge balloons is loaded before app', html.indexOf('./js/islands/knowledge-balloons.js') >= 0 && html.indexOf('./js/islands/knowledge-balloons.js') < html.indexOf('./js/app.js')],
   ['knowledge balloons is cached', sw.includes('./js/islands/knowledge-balloons.js')],
+  ['knowledge crowns module exists', existsSync('js/islands/knowledge-crowns.js')],
+  ['knowledge crowns API is exported', readFileSync('js/islands/knowledge-crowns.js', 'utf8').includes('DaryaKnowledgeCrowns')],
+  ['knowledge crowns is loaded before app', html.indexOf('./js/islands/knowledge-crowns.js') >= 0 && html.indexOf('./js/islands/knowledge-crowns.js') < html.indexOf('./js/app.js')],
+  ['knowledge crowns is cached', sw.includes('./js/islands/knowledge-crowns.js')],
 ];
 
 let failed = false;

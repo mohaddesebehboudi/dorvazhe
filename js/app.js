@@ -1641,12 +1641,19 @@ const knowledgeBalloonsGame=window.DaryaKnowledgeBalloons.create({
  setInterval:(callback,delay)=>setInterval(callback,delay)
 });
 function startKnowledgeBalloons(){knowledgeSpinTimer=knowledgeBalloonsGame.start();}
-function startKnowledgeCrowns(groupIndex){
- const x=knowledgeGroups[groupIndex],g=x;
- $('knowledgePrompt').textContent='ترکیب «'+x.target+'» را پیدا کن.';
- $('knowledgePlayArea').innerHTML='<div class="knowledge-choice-grid" id="knowledgeChoices"></div>';
- shuffle(g.targets).forEach((w,i)=>{const b=document.createElement('button');b.className='knowledge-choice '+(g.kind==='crown'?'crown':'ball');b.textContent=w;b.style.filter='hue-rotate('+(i*43)+'deg)';b.onclick=()=>{if(knowledgeLocked||b.disabled)return;if(w===x.target){b.disabled=true;knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}else{knowledgeWrong();$('knowledgeFeedback').textContent='این گزینه درست نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';}};$('knowledgeChoices').append(b);});
-}
+const knowledgeCrownsGame=window.DaryaKnowledgeCrowns.create({
+ $,
+ document,
+ groups:knowledgeGroups,
+ shuffle,
+ isLocked:()=>knowledgeLocked,
+ onCorrect:knowledgeCorrect,
+ onProgressUpdate:knowledgeProgressUpdate,
+ save,
+ finishStage:knowledgeFinishStage,
+ onWrong:knowledgeWrong
+});
+function startKnowledgeCrowns(groupIndex){knowledgeCrownsGame.start(groupIndex);}
 function startKnowledgeDiceWord(wordIndex){
  const x=knowledgeDiceWords[data.knowledgeDiceOrder[wordIndex]??wordIndex];$('knowledgePrompt').textContent='این واژه نشانه «تـ» یا «ت» دارد؟';
  $('knowledgePlayArea').innerHTML='<div class="knowledge-dice" id="knowledgeDice">🎲</div><div class="knowledge-word" id="knowledgeWord">؟</div><div><button class="knowledge-answer" id="knowledgeYes" disabled>✅ دارد</button><button class="knowledge-answer" id="knowledgeNo" disabled>❌ ندارد</button></div>';
