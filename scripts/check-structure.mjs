@@ -131,6 +131,10 @@ const checks = [
   ['knowledge odd-one-out API is exported', readFileSync('js/islands/knowledge-odd-one-out.js', 'utf8').includes('DaryaKnowledgeOddOneOut')],
   ['knowledge odd-one-out is loaded before app', html.indexOf('./js/islands/knowledge-odd-one-out.js') >= 0 && html.indexOf('./js/islands/knowledge-odd-one-out.js') < html.indexOf('./js/app.js')],
   ['knowledge odd-one-out is cached', sw.includes('./js/islands/knowledge-odd-one-out.js')],
+  ['knowledge balloons module exists', existsSync('js/islands/knowledge-balloons.js')],
+  ['knowledge balloons API is exported', readFileSync('js/islands/knowledge-balloons.js', 'utf8').includes('DaryaKnowledgeBalloons')],
+  ['knowledge balloons is loaded before app', html.indexOf('./js/islands/knowledge-balloons.js') >= 0 && html.indexOf('./js/islands/knowledge-balloons.js') < html.indexOf('./js/app.js')],
+  ['knowledge balloons is cached', sw.includes('./js/islands/knowledge-balloons.js')],
 ];
 
 let failed = false;

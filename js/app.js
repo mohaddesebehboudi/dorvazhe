@@ -1627,19 +1627,20 @@ function checkKnowledgeLetterAnswer(choice,button,q){
   onWrong:knowledgeWrong
  });
  function startKnowledgeDifferenceStage(questionIndex){knowledgeDifferenceGame.start(questionIndex);}
- function startKnowledgeBalloons(){
- $('knowledgePrompt').textContent='فقط توپ‌هایی را انتخاب کن که نشانه «تـ» یا «ت» دارند.';
- $('knowledgePlayArea').innerHTML='<p class="notice" id="knowledgeCount">توپ درست: ۰ از ۱۵</p><div class="knowledge-field" id="knowledgeField"></div>';
- const field=$('knowledgeField');let found=0;
- function spawn(){
-  if(knowledgeLocked||found>=15)return;
-  const correct=Math.random()<.43,sym=correct?shuffle(['تـ','ت'])[0]:shuffle(['بـ','ب','ثـ','ث','یـ','نـ','پـ','پ'])[0];
-  const b=document.createElement('button');b.className='knowledge-ball';b.textContent=sym;b.style.left=Math.max(2,Math.random()*(field.clientWidth-75))+'px';b.style.background='hsl('+Math.random()*360+' 82% 54%)';field.append(b);
-  const anim=b.animate([{transform:'translateY(-90px)'},{transform:'translateY('+(field.clientHeight+90)+'px)'}],{duration:5100+Math.random()*1900,easing:'linear',fill:'forwards'});anim.onfinish=()=>b.remove();
-  b.onclick=()=>{if(knowledgeLocked||b.dataset.used)return;b.dataset.used='1';if(correct){anim.pause();b.remove();knowledgeCorrect();found++;$('knowledgeCount').textContent='توپ درست: '+fa(found)+' از ۱۵';knowledgeProgressUpdate(found,15);save();if(found===15)knowledgeFinishStage();}else{knowledgeWrong();b.remove();$('knowledgeFeedback').textContent='این توپ نشانهٔ مورد نظر را ندارد؛ با دقت ادامه بده.';$('knowledgeFeedback').className='feedback soft';}};
- }
- spawn();knowledgeSpinTimer=setInterval(spawn,720);
-}
+const knowledgeBalloonsGame=window.DaryaKnowledgeBalloons.create({
+ $,
+ document,
+ shuffle,
+ fa,
+ isLocked:()=>knowledgeLocked,
+ onCorrect:knowledgeCorrect,
+ onProgressUpdate:knowledgeProgressUpdate,
+ save,
+ finishStage:knowledgeFinishStage,
+ onWrong:knowledgeWrong,
+ setInterval:(callback,delay)=>setInterval(callback,delay)
+});
+function startKnowledgeBalloons(){knowledgeSpinTimer=knowledgeBalloonsGame.start();}
 function startKnowledgeCrowns(groupIndex){
  const x=knowledgeGroups[groupIndex],g=x;
  $('knowledgePrompt').textContent='ترکیب «'+x.target+'» را پیدا کن.';
