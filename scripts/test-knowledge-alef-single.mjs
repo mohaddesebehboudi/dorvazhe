@@ -9,7 +9,8 @@ const options={items:[],append(b){this.items.push(b);},querySelectorAll(){return
 Object.defineProperty(nodes.knowledgePlayArea,'innerHTML',{set(value){this._html=value;options.items=[];},get(){return this._html||'';}});
 const $=id=>id==='knowledgeAlefOptions'?options:nodes[id];
 let built=0,correct=0,wrong=0,progress=[],saved=0,finished=0,locked=false,timers=[];
-const questions=[{type:'first',right:['آب','💧'],options:[['آب','💧'],['باد','💨']]},{type:'notfirst',right:['کتاب','📚'],options:[['نان','🍞'],['کتاب','📚']]}];
+const firstRight=['آب','💧'],secondRight=['کتاب','📚'];
+const questions=[{type:'first',right:firstRight,options:[firstRight,['باد','💨']]},{type:'notfirst',right:secondRight,options:[['نان','🍞'],secondRight]}];
 const game=api.create({buildQuestions:()=>{built++;return questions;},$,document,esc:x=>String(x),isLocked:()=>locked,onCorrect:()=>correct++,onProgressUpdate:(a,b)=>progress.push([a,b]),save:()=>saved++,finishStage:()=>finished++,onWrong:()=>wrong++,setTimeoutFn:(fn,delay)=>timers.push([fn,delay])});
 assert.equal(game.start(0),true);assert.match(nodes.knowledgePrompt.innerHTML,/آ/);assert.equal(options.items.length,2);
 options.items[1].onclick();assert.equal(wrong,1);assert.equal(nodes.knowledgeFeedback.className,'feedback soft');assert.ok(options.items[1].classes.includes('wrong'));assert.equal(timers[0][1],450);
