@@ -119,6 +119,10 @@ const checks = [
   ['knowledge question bank API is exported', readFileSync('js/islands/knowledge-question-bank.js', 'utf8').includes('DaryaKnowledgeQuestionBank')],
   ['knowledge question bank is loaded before app', html.indexOf('./js/islands/knowledge-question-bank.js') >= 0 && html.indexOf('./js/islands/knowledge-question-bank.js') < html.indexOf('./js/app.js')],
   ['knowledge question bank is cached', sw.includes('./js/islands/knowledge-question-bank.js')],
+  ['knowledge image hunt module exists', existsSync('js/islands/knowledge-image-hunt.js')],
+  ['knowledge image hunt API is exported', readFileSync('js/islands/knowledge-image-hunt.js', 'utf8').includes('DaryaKnowledgeImageHunt')],
+  ['knowledge image hunt is loaded before app', html.indexOf('./js/islands/knowledge-image-hunt.js') >= 0 && html.indexOf('./js/islands/knowledge-image-hunt.js') < html.indexOf('./js/app.js')],
+  ['knowledge image hunt is cached', sw.includes('./js/islands/knowledge-image-hunt.js')],
 ];
 
 let failed = false;
