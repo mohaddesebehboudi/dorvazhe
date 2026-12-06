@@ -211,20 +211,13 @@ function spellingStageDisplayIndex(stageId){return spellingCatalog.getDisplayInd
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
 const spellingUI=window.DaryaSpellingUI.create({getElement:id=>$(id),catalog:spellingCatalog,getState:()=>data,getTeacherMode:()=>teacherMode,onStart:startSpelling,formatNumber:fa,show});
  function renderSpellingStages(){spellingUI.renderStages();}
- const spellingAudio=new Audio('audio/ab.mp3');
-spellingAudio.preload='auto';
-function speakSpellingWord(){
-  if(spellingIndex!==0)return;
-  spellingAudio.pause();
-  spellingAudio.currentTime=0;
-  $('spellingFeedback').textContent='';
-  $('spellingFeedback').className='feedback';
-  spellingAudio.play().catch(()=>{
-    $('spellingFeedback').textContent='پخش صدا انجام نشد. فایل صوتی را بررسی کن.';
-    $('spellingFeedback').className='feedback soft';
-  });
-}
-function updateSpellingIslandProgress(){spellingUI.updateProgress(spellingIndex);}
+ const spellingAudio=window.DaryaSpellingAudio.create({
+   audio:new Audio('audio/ab.mp3'),getStageId:()=>spellingIndex,
+   onBeforePlay:()=>{$('spellingFeedback').textContent='';$('spellingFeedback').className='feedback';},
+   onError:()=>{$('spellingFeedback').textContent='پخش صدا انجام نشد. فایل صوتی را بررسی کن.';$('spellingFeedback').className='feedback soft';}
+ });
+ function speakSpellingWord(){spellingAudio.play();}
+ function updateSpellingIslandProgress(){spellingUI.updateProgress(spellingIndex);}
  function startSpelling(i,review=false){
   const displayIndex=spellingStageDisplayIndex(i);
   const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
@@ -259,8 +252,8 @@ function updateSpellingIslandProgress(){spellingUI.updateProgress(spellingIndex)
 $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
-$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
-$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('backSpellingStages').onclick=()=>{spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('spellingBackDone').onclick=()=>{spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
 const wordStageOrder=wordBuilding.createStageOrder();
