@@ -21,7 +21,7 @@ assert.equal(router.alefOriginalIndex(4),3);
 assert.equal(router.letterIndex(0),0);
 assert.equal(router.letterIndex(1),1);
 assert.equal(router.letterIndex(2),-1);
-const stageIdForBase=base=>base+(base>41?20:Math.floor((base-1)/2));
+const stageIdForBase=base=>base>=22?base+20:base;
 const soundId=stageIdForBase(34);
 assert.equal(route(soundId).type,'sound');
 assert.equal(route(soundId).index,0);
