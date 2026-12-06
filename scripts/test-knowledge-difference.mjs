@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source=readFileSync('js/islands/knowledge-difference.js','utf8');
-const context={module:{exports:{}}};vm.runInNewContext(source,context);
+const context={module:{exports:{}},setTimeout:()=>0};vm.runInNewContext(source,context);
 const api=context.module.exports;
 assert.equal(typeof api.create,'function');
 const questions=[{options:['الف','ب','ج'],correct:1}];
