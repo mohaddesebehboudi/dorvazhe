@@ -1381,14 +1381,12 @@ window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||!e.data||e.data.type!=='knowledge-substage-complete'||knowledgeLocked)return;
  knowledgeCorrect();save();knowledgeFinishStage();
 });
-function renderKnowledgeStages(){
- $('knowledgeStageList').innerHTML=Array.from({length:knowledgeStageOrder.length},(_,i)=>{
-  const id=knowledgeStageOrder[i],done=!!data.knowledgeCompleted[id],unlocked=teacherMode||i===0||knowledgeStageOrder.slice(0,i).every(stageId=>!!data.knowledgeCompleted[stageId]);
-
-  return '<button class="stage knowledge-stage-card '+(done?'done':'')+'" data-knowledge-stage="'+i+'" '+(unlocked?'':'disabled')+'><span class="knowledge-stage-number">'+(done?'🦪':unlocked?'🐚':'🔒')+' مرحله '+fa(i+1)+'</span></button>';
- }).join('');
- document.querySelectorAll('[data-knowledge-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startKnowledgeStage(+b.dataset.knowledgeStage));
-}
+const knowledgeUI = window.DaryaKnowledgeUI.create({
+ getElement:id=>$(''+id),formatNumber:fa,
+ getState:()=>({stageOrder:knowledgeStageOrder,completed:data.knowledgeCompleted,teacherMode}),
+ onStartStage:index=>startKnowledgeStage(index)
+});
+function renderKnowledgeStages(){knowledgeUI.renderStages();}
 function startKnowledgeStage(i,review=false,stableIdOverride=null){
    stopKnowledgeSoundGame();
   const stageId=stableIdOverride===null?knowledgeStageOrder[i]:stableIdOverride;
@@ -1522,7 +1520,7 @@ function startKnowledgeAlefQuizStage(){
  render();
 }
 function startKnowledgeSoundStage(level){startKnowledgeSoundGame(level);}
-function updateKnowledgeIslandProgress(){const percent=Math.round(((knowledgeDisplayIndex+1)/knowledgeStageOrder.length)*100);$('knowledgeProgressBar').style.width=percent+'%';$('knowledgeProgressBar').setAttribute('aria-valuenow',String(percent));$('knowledgeProgressBar').setAttribute('aria-valuemin','0');$('knowledgeProgressBar').setAttribute('aria-valuemax','100');}
+function updateKnowledgeIslandProgress(){knowledgeUI.updateProgress(knowledgeDisplayIndex,knowledgeStageOrder.length);}
  function knowledgeProgressUpdate(done,total){knowledgeProgress=done;$('knowledgeScoreLabel').textContent=fa(data.knowledgeScore||0);}
 function knowledgeCorrect(){data.stats.attempts++;data.stats.correct++;data.streak++;if(!bonusKnowledgeReviewActive)data.knowledgeScore=(data.knowledgeScore||0)+1;}
 function knowledgeWrong(){
