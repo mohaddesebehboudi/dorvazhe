@@ -1435,9 +1435,6 @@ function startKnowledgeStage(i,review=false,stableIdOverride=null){
   }
  });
 }
-function knowledgeAlefShuffle(arr){
- const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;
-}
 function startKnowledgeAlefFindStage(target){
  $('knowledgePrompt').innerHTML=target==='آ'
   ?'همه‌ی <strong class="alef-a">آ</strong> ها را پیدا کن.'
@@ -1449,7 +1446,7 @@ function startKnowledgeAlefFindStage(target){
  const colors=target==='آ'?'#45baff':'#ff626f';
  $('knowledgePlayArea').innerHTML='<div class="alef-hunt"><div class="alef-hunt-grid" id="knowledgeAlefGrid"></div><div class="alef-hunt-count" id="knowledgeAlefCount">باقی‌مانده: '+fa(count)+'</div></div>';
  const grid=$('knowledgeAlefGrid');let left=count;
- knowledgeAlefShuffle(letters).forEach(letter=>{
+ window.DaryaKnowledgeAlef.shuffle(letters).forEach(letter=>{
   const b=document.createElement('button');b.type='button';b.className='alef-hunt-cell';b.textContent=letter;
   b.onclick=()=>{
    if(knowledgeLocked||b.disabled)return;
@@ -1459,20 +1456,7 @@ function startKnowledgeAlefFindStage(target){
   };grid.append(b);
  });
 }
-function buildKnowledgeAlefQuizQuestions(){
- const AI=[['آدم','🧑'],['آدم برفی','⛄'],['آش','🍲'],['آتش','🔥'],['آب','💧'],['آینه','🪞'],['آهو','🦌'],['آلو','🍑'],['آبی','🔵'],['آرد','🌾'],['آجیل','🥜'],['آزاده','👧'],['آسمان','🌤️'],['آفتاب','☀️'],['آبشار','🏞️']];
- const AP=AI.slice(0,11);
- const AN=[['بابا','👨'],['کتاب','📚'],['نان','🍞'],['ماه','🌙'],['ماشین','🚗'],['گاو','🐄'],['ماهی','🐟'],['باران','🌧️'],['مادر','👩'],['پا','🦶'],['باد','💨'],['بادبادک','🪁'],['بازی','🎮'],['خانه','🏠'],['ساعت','⏰'],['جارو','🧹'],['ستاره','⭐']];
- const NO=[['سیب','🍎'],['گل','🌸'],['موز','🍌'],['چشم','👁️'],['خرس','🐻'],['فیل','🐘'],['برف','❄️'],['دست','✋'],['توپ','⚽'],['گربه','🐱'],['خورشید','🌞'],['شیر','🦁'],['کفش','👟']];
- const pa=knowledgeAlefShuffle(AI),pb=knowledgeAlefShuffle(AN),questions=[];
- for(let i=0;i<30;i++){
-  const type=i%2===0?'first':'notfirst';let right,wrong;
-  if(type==='first'){right=pa[i>>1];wrong=knowledgeAlefShuffle(AN.concat(NO)).slice(0,3);}
-  else{right=pb[i>>1];wrong=knowledgeAlefShuffle(AP.concat(NO)).slice(0,3);}
-  questions.push({type,right,options:knowledgeAlefShuffle([right,...wrong])});
- }
- return questions;
-}
+function buildKnowledgeAlefQuizQuestions(){return window.DaryaKnowledgeAlef.buildSingleQuestions();}
 let knowledgeAlefStageQuestions=null;
 function startKnowledgeAlefSingleStage(questionIndex){
  if(!knowledgeAlefStageQuestions)knowledgeAlefStageQuestions=buildKnowledgeAlefQuizQuestions();
@@ -1502,17 +1486,7 @@ function startKnowledgeAlefSingleStage(questionIndex){
  });
 }
 function startKnowledgeAlefQuizStage(){
- const AI=[['آدم','🧑'],['آدم برفی','⛄'],['آش','🍲'],['آتش','🔥'],['آب','💧'],['آینه','🪞'],['آهو','🦌'],['آلو','🍑'],['آبی','🔵'],['آرد','🌾'],['آجیل','🥜'],['آزاده','👧'],['آسمان','🌤️'],['آفتاب','☀️'],['آبشار','🏞️']];
- const AP=AI.slice(0,11);
- const AN=[['بابا','👨'],['کتاب','📚'],['نان','🍞'],['ماه','🌙'],['ماشین','🚗'],['گاو','🐄'],['ماهی','🐟'],['باران','🌧️'],['مادر','👩'],['پا','🦶'],['باد','💨'],['بادبادک','🪁'],['بازی','🎮'],['خانه','🏠'],['ساعت','⏰'],['جارو','🧹']];
- const NO=[['سیب','🍎'],['گل','🌸'],['موز','🍌'],['چشم','👁️'],['ستاره','⭐'],['خرس','🐻'],['فیل','🐘'],['برف','❄️'],['دست','✋'],['توپ','⚽'],['گربه','🐱'],['خورشید','🌞'],['شیر','🦁'],['کفش','👟']];
- const pa=knowledgeAlefShuffle(AI),pb=knowledgeAlefShuffle(AN),questions=[];
- for(let i=0;i<30;i++){
-  const type=i%2===0?'first':'notfirst';let right,wrong;
-  if(type==='first'){right=pa[i>>1];wrong=knowledgeAlefShuffle(AN.concat(NO)).slice(0,3);}
-  else{right=pb[i>>1];wrong=knowledgeAlefShuffle(AP.concat(NO)).slice(0,3);}
-  questions.push({type,right,options:knowledgeAlefShuffle([right,...wrong])});
- }
+ const questions=window.DaryaKnowledgeAlef.buildQuizQuestions();
  let index=0,score=0;
  function render(){
   if(index>=questions.length){knowledgeFinishStage();$('knowledgePrompt').textContent='آفرین! هر ۳۰ پرسش را پاسخ دادی.';$('knowledgePlayArea').innerHTML='<div class="alef-quiz-result">🌟<strong>'+fa(score)+' از ۳۰</strong><span>مرحله با موفقیت کامل شد.</span></div>';return;}
