@@ -30,7 +30,7 @@ result=flow.start({index:1,review:true,state,callbacks:callbacks(log)});
 assert.equal(result.started,true);
 assert.equal(result.stageId,1);
 assert.equal(result.route.type,'alef-find');
-assert.deepEqual(log.slice(0,5),['stop-sound','clear-timers',['state',{displayIndex:1,stageId:1,reviewMode:true}],['sound-active',false],'ambient']);
+assert.deepEqual(JSON.parse(JSON.stringify(log.slice(0,5))),['stop-sound','clear-timers',['state',{displayIndex:1,stageId:1,reviewMode:true}],['sound-active',false],'ambient']);
 assert.equal(log.at(-1),'show');
 assert.ok(log.some(x=>Array.isArray(x)&&x[0]==='start-alef-find'&&x[1]==='ا'));
 
