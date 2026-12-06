@@ -6,45 +6,58 @@
 <meta name="theme-color" content="#101d49">
 <title>چهار شکل نشانهٔ ی</title>
 <style>
-:root{color-scheme:dark;--ink:#eaf7ff;--muted:#b9d9f5;--line:#8bdcff88;--panel:#172653;--panel2:#101d49;--mint:#75e8cb;--gold:#ffe28b}
+:root{color-scheme:dark;--ink:#eaf7ff;--muted:#b9d9f5;--line:#8bdcff88}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Tahoma,"Vazirmatn",sans-serif;background:radial-gradient(ellipse at 18% 12%,#263d78 0,transparent 36%),radial-gradient(ellipse at 85% 78%,#24376c 0,transparent 38%),linear-gradient(145deg,#070d27,#101a42 52%,#080f2b);color:var(--ink)}
 body{min-height:100svh;overflow-x:hidden}
 .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px #bdefff;animation:twinkle var(--duration) ease-in-out infinite alternate}
 @keyframes twinkle{to{opacity:.22;transform:scale(.55)}}
-.shell{position:relative;width:min(680px,100%);min-height:100svh;margin:auto;padding:16px 14px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.shell{position:relative;width:min(760px,100%);min-height:100svh;margin:auto;padding:14px 14px 20px;display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,3vh,22px)}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .brand{font-size:clamp(17px,4vw,22px);font-weight:900;color:#dff8ff;text-shadow:0 0 15px #65caff55}
 .stage-chip{padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#172653cc;color:#dff8ff;font-size:13px;font-weight:900;white-space:nowrap}
-.progress{height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin-top:-5px}
+.progress{height:7px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin-top:-8px}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#55e4d0,#62cfff,#b7a5ff);box-shadow:0 0 12px #63dfff88}
-.panel{padding:clamp(18px,4vw,28px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#172653ed,#0d1738f5);box-shadow:0 16px 40px #02071988,inset 0 1px #ffffff18;text-align:center}
-.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#a9dfff;font-size:13px;font-weight:900}
-h1{font-size:clamp(21px,5vw,29px);line-height:1.55;margin:7px 0 4px;color:#f0f8ff}
-.hint{margin:0 auto 18px;color:var(--muted);font-size:14px;line-height:1.9}
-.word-card{position:relative;width:min(100%,390px);margin:0 auto 18px;padding:17px 12px 19px;border:2px solid #8bdcff99;border-radius:22px;background:radial-gradient(ellipse at 50% 0,#294879,#122348 78%);box-shadow:inset 0 0 25px #60d9ff18,0 8px 25px #02071966}
-.word-label{display:block;margin-bottom:8px;color:#b9d9f5;font-size:12px;font-weight:800}
-.word{direction:rtl;display:flex;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:clamp(38px,10vw,56px);font-weight:1000;letter-spacing:1px;color:#fff}
-.word .marked{padding:0 3px;color:#ffe28b;text-shadow:0 0 14px #ffcf5488;border-bottom:3px solid #ffe28b;border-radius:5px}
-.orbit-title{margin:0 0 10px;color:#d9f3ff;font-size:14px;font-weight:900}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;direction:rtl}
-.answer-option{position:relative;min-height:104px;padding:12px 8px;border:2px solid #8bdcff88;border-radius:19px;background:linear-gradient(145deg,#253b70,#14244e);color:#f4fbff;box-shadow:0 5px 0 #080f2b,0 0 17px #60cfff18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
-.answer-option:active{transform:translateY(3px)}
-.answer-option .symbol{font-size:clamp(28px,7vw,39px);font-weight:1000;line-height:1.35}
-.answer-option small{font-size:11px;color:#c5e7fb}
-.answer-option.option-0{border-color:#d6a8ff88;background:linear-gradient(145deg,#493875,#20214f)}
-.answer-option.option-1{border-color:#70dfff99;background:linear-gradient(145deg,#24517b,#142b56)}
-.answer-option.option-2{border-color:#75e8cb88;background:linear-gradient(145deg,#205b64,#14344f)}
-.answer-option.option-3{border-color:#ffe28b99;background:linear-gradient(145deg,#67502e,#322c4e)}
-.answer-option.correct{background:linear-gradient(145deg,#176c68,#164e61)!important;border-color:#75e8cb!important;box-shadow:0 0 24px #58f0d599}
-.answer-option.wrong{border-color:#ff8da0!important;background:linear-gradient(145deg,#71334d,#63334e)!important;animation:shake .28s}
-.answer-option:disabled{cursor:default;opacity:1}
-@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.feedback{min-height:48px;margin:14px 0 0;color:#dff8ff;font-size:14px;font-weight:900;line-height:1.8}
+.panel{padding:clamp(14px,3vw,22px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#172653ed,#0d1738f5);box-shadow:0 16px 40px #02071988,inset 0 1px #ffffff18;text-align:center}
+.prompt{margin:0 0 13px;color:#d9f3ff;font-size:clamp(15px,3.8vw,19px);font-weight:900}
+.word-card{width:min(100%,390px);margin:0 auto 15px;padding:12px 10px 14px;border:2px solid #8bdcff99;border-radius:20px;background:radial-gradient(ellipse at 50% 0,#294879,#122348 78%);box-shadow:inset 0 0 25px #60d9ff18,0 8px 25px #02071966}
+.word-label{display:block;margin-bottom:4px;color:#b9d9f5;font-size:11px;font-weight:800}
+.word{direction:rtl;unicode-bidi:isolate;display:block;min-height:48px;font-size:clamp(38px,10vw,54px);font-weight:1000;line-height:1.45;color:#fff;white-space:nowrap}
+.word .marked{color:#ffe28b;text-shadow:0 0 14px #ffcf5488;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-color:#ffe28b}
+.doors-stage{perspective:1400px}
+.doors-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,2vw,17px);align-items:end;justify-items:center}
+.door-unit{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .28s cubic-bezier(.34,1.56,.64,1);border:0;background:none;padding:0;color:white;font:inherit}
+.door-unit:hover:not(:disabled){transform:translateY(-5px) scale(1.025)}
+.door-unit:active:not(:disabled){transform:scale(.97)}
+.sign-plaque{position:relative;z-index:5;margin-bottom:-9px;padding:2px 9px;border-radius:14px;border:2px solid #ffffffdf;font-size:clamp(19px,4vw,31px);font-weight:900;color:#fff;box-shadow:0 6px 16px #000b}
+.door-arch-frame{position:relative;width:100%;max-width:155px;height:clamp(125px,25vh,205px);border-radius:999px 999px 12px 12px;padding:5px;perspective:1100px}
+.door-inner-portal{position:relative;width:100%;height:100%;border-radius:999px 999px 9px 9px;background:radial-gradient(circle at 50% 55%,#fff 0%,#fef08a 38%,#f59e0b 78%,#b45309 100%);box-shadow:inset 0 0 35px #fff,0 0 35px #fde047bb;overflow:visible;display:flex;align-items:center;justify-content:center}
+.portal-rays{opacity:0;transform:scale(.5);transition:all .6s cubic-bezier(.34,1.56,.64,1);text-align:center;color:#422006;font-size:clamp(20px,5vw,36px)}
+.portal-rays small{display:block;font-size:10px;font-weight:900}
+.door-leaf{position:absolute;inset:0;border-radius:999px 999px 9px 9px;transform-origin:left center;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.25,1.25,.4,1),box-shadow .6s;display:flex;justify-content:space-evenly;align-items:center;overflow:hidden;box-shadow:inset 0 0 18px #0009}
+.door-opened .portal-rays{opacity:1;transform:scale(1.08)}
+.door-opened .door-leaf{transform:rotateY(-108deg);box-shadow:-14px 0 28px #000a}
+.wood-planks{position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent 0,transparent 22%,#0004 23%,#ffffff0f 24.5%,transparent 25.5%);pointer-events:none}
+.door-knob{position:absolute;right:14%;top:54%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f8fafc,#64748b 65%,#1e293b);border:2px solid #0f172a;box-shadow:0 2px 5px #000b;z-index:5}
+.door-style-1 .sign-plaque{background:linear-gradient(135deg,#ec4899,#9333ea);box-shadow:0 0 18px #ec4899bb,0 6px 15px #0009}
+.door-style-1 .door-arch-frame{background:linear-gradient(180deg,#f472b6,#a855f7);box-shadow:0 0 24px #ec4899bb,0 0 45px #a855f788}
+.door-style-1 .door-leaf{background:linear-gradient(180deg,#dc2626,#b91c1c 60%,#7f1d1d);border:3px solid #fca5a5}
+.door-style-2 .sign-plaque{background:linear-gradient(135deg,#06b6d4,#2563eb);box-shadow:0 0 18px #22d3eecc,0 6px 15px #0009}
+.door-style-2 .door-arch-frame{background:linear-gradient(180deg,#38bdf8,#2563eb);box-shadow:0 0 24px #22d3eecc,0 0 45px #3b82f688}
+.door-style-2 .door-leaf{background:linear-gradient(180deg,#1d4ed8,#1e40af 60%,#172554);border:3px solid #7dd3fc}
+.door-style-3 .sign-plaque{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 0 18px #4ade80cc,0 6px 15px #0009}
+.door-style-3 .door-arch-frame{background:linear-gradient(180deg,#4ade80,#16a34a);box-shadow:0 0 24px #4ade80cc,0 0 45px #22c55e88}
+.door-style-3 .door-leaf{background:linear-gradient(180deg,#92400e,#78350f 60%,#451a03);border:3px solid #86efac}
+.door-style-4 .sign-plaque{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 0 18px #fbbf24cc,0 6px 15px #0009}
+.door-style-4 .door-arch-frame{background:linear-gradient(180deg,#fde047,#f97316);box-shadow:0 0 25px #facc15cc,0 0 48px #f9731699}
+.door-style-4 .door-leaf{background:linear-gradient(180deg,#d97706,#b45309 58%,#78350f);border:4px dashed #fef08a}
+@keyframes doorShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px) rotate(-2deg)}40%{transform:translateX(7px) rotate(2deg)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.door-shake{animation:doorShake .45s ease-in-out}
+.feedback{min-height:24px;margin:12px 0 0;color:#dff8ff;font-size:13px;font-weight:900}
 .feedback.good{color:#8cf0d3}.feedback.soft{color:#ffd4a2}
-.footnote{margin:3px 0 0;color:#9ebfdf;font-size:11px;line-height:1.7}
-@media(max-width:390px){.shell{padding:12px 10px}.panel{padding:16px 12px;border-radius:21px}.options{gap:8px}.answer-option{min-height:94px;border-radius:16px}}
+.door-unit:disabled{cursor:default}
+@media(max-width:390px){.shell{padding:10px 8px}.panel{padding:12px 8px;border-radius:20px}.doors-grid{gap:5px}.door-arch-frame{height:clamp(118px,22vh,165px);padding:4px}.sign-plaque{padding:2px 5px}.door-knob{width:10px;height:10px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -53,43 +66,36 @@ h1{font-size:clamp(21px,5vw,29px);line-height:1.55;margin:7px 0 4px;color:#f0f8f
 <main class="shell">
   <div class="topline">
     <div class="brand">🔭 رصدخانهٔ دانایی</div>
-    <div class="stage-chip">کاوش <span id="question-index">۱</span> از ۱۰</div>
+    <div class="stage-chip"><span id="question-index">۱</span> / ۱۰</div>
   </div>
   <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
-  <section class="panel" aria-labelledby="title">
-    <div class="eyebrow">✨ کشف شکل‌های نشانه</div>
-    <h1 id="title">به شکل نشانه در واژه دقت کن</h1>
-    <p class="hint">واژه را بخوان و به بخش درخشان آن نگاه کن. کدام شکل را می‌بینی؟</p>
+  <section class="panel" aria-labelledby="prompt">
+    <p class="prompt" id="prompt">کدام در را باز می‌کنی؟</p>
     <div class="word-card">
-      <span class="word-label">واژهٔ هدف</span>
+      <span class="word-label">واژه</span>
       <div class="word" id="target-word" aria-label="واژهٔ هدف"></div>
     </div>
-    <p class="orbit-title">شکل درست را از میان چهار نشان انتخاب کن:</p>
-    <div class="options" id="options" role="group" aria-label="چهار شکل نشانه"></div>
-    <div class="feedback" id="feedback" aria-live="polite">یکی از چهار نشان را انتخاب کن.</div>
-    <p class="footnote">با دقت نگاه کن؛ اگر اشتباه شد، می‌توانی دوباره تلاش کنی.</p>
+    <div class="doors-stage">
+      <div class="doors-grid" id="doors" role="group" aria-label="چهار در جادویی"></div>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
   </section>
 </main>
 <script>
 'use strict';
 const questions=[
- {word:'ایران',before:'',mark:'ای',after:'ران',answer:0},
- {word:'بیست',before:'ب',mark:'ی',after:'ست',answer:1},
- {word:'سیب',before:'س',mark:'ی',after:'ب',answer:1},
- {word:'رانی',before:'ران',mark:'ی',after:'',answer:2},
- {word:'اَمیر',before:'اَم',mark:'ی',after:'ر',answer:1},
- {word:'مینا',before:'م',mark:'ی',after:'نا',answer:1},
- {word:'آبی',before:'آب',mark:'ی',after:'',answer:2},
- {word:'ایست',before:'',mark:'ای',after:'ست',answer:0},
- {word:'دادی',before:'داد',mark:'ی',after:'',answer:2},
- {word:'تیر',before:'ت',mark:'ی',after:'ر',answer:1}
+ {before:'',mark:'ای',after:'ران',answer:0},
+ {before:'ب',mark:'ی',after:'ست',answer:1},
+ {before:'س',mark:'ی',after:'ب',answer:1},
+ {before:'ران',mark:'ی',after:'',answer:2},
+ {before:'اَم',mark:'ی',after:'ر',answer:1},
+ {before:'م',mark:'ی',after:'نا',answer:1},
+ {before:'آب',mark:'ی',after:'',answer:2},
+ {before:'',mark:'ای',after:'ست',answer:0},
+ {before:'داد',mark:'ی',after:'',answer:2},
+ {before:'ت',mark:'ی',after:'ر',answer:1}
 ];
-const signs=[
- {label:'ایـ',hint:'در آغاز واژه',icon:'✧'},
- {label:'یـ',hint:'در میانهٔ واژه',icon:'✦'},
- {label:'ی',hint:'در پایان واژه',icon:'✳'},
- {label:'ای',hint:'شکل مستقل',icon:'◇'}
-];
+const signs=['ایـ','یـ','ی','ای'];
 const params=new URLSearchParams(location.search);
 const requested=Number(params.get('q'));
 const index=Number.isInteger(requested)&&requested>=0&&requested<questions.length?requested:0;
@@ -119,43 +125,43 @@ function tone(ok){
   setTimeout(()=>ctx.close(),800);
  }catch(error){}
 }
-function report(type){
- if(window.parent!==window)window.parent.postMessage({type:type},location.origin);
-}
+function report(type){if(window.parent!==window)window.parent.postMessage({type:type},location.origin);}
 function render(){
  $('question-index').textContent=fa(index+1);
  $('progress-fill').style.width=((index+1)/questions.length*100)+'%';
- $('target-word').replaceChildren();
- const before=document.createElement('span');before.textContent=question.before;
+ const word=$('target-word');
+ word.replaceChildren();
+ const before=document.createTextNode(question.before);
  const marked=document.createElement('span');marked.className='marked';marked.textContent=question.mark;
- const after=document.createElement('span');after.textContent=question.after;
- $('target-word').append(before,marked,after);
+ const after=document.createTextNode(question.after);
+ word.append(before,marked,after);
  signs.forEach((sign,i)=>{
-  const button=document.createElement('button');button.type='button';button.className='answer-option option-'+i;
-  button.innerHTML='<span class="symbol"></span><small></small>';
-  button.querySelector('.symbol').textContent=sign.label;
-  button.querySelector('small').textContent=sign.hint;
-  button.setAttribute('aria-label',sign.label+'، '+sign.hint);
-  button.addEventListener('click',()=>choose(i,button));
-  $('options').append(button);
+  const door=document.createElement('button');door.type='button';
+  door.className='door-unit door-style-'+(i+1);
+  door.setAttribute('aria-label','در '+fa(i+1)+'، '+sign);
+  door.innerHTML='<span class="sign-plaque"></span><span class="door-arch-frame"><span class="door-inner-portal"><span class="portal-rays">✨<small>باز شد!</small></span><span class="door-leaf"><span class="wood-planks"></span><span class="door-knob"></span></span></span></span>';
+  door.querySelector('.sign-plaque').textContent=sign;
+  door.addEventListener('click',()=>choose(i,door));
+  $('doors').append(door);
  });
 }
-function choose(choice,button){
+function choose(choice,door){
  if(locked)return;
  if(choice!==question.answer){
-  tone(false);report('knowledge-substage-wrong');button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');
-  $('feedback').textContent='هنوز نه؛ جایگاه نشانه را در واژه دوباره بررسی کن.';
+  tone(false);report('knowledge-substage-wrong');
+  door.classList.remove('door-shake');void door.offsetWidth;door.classList.add('door-shake');
+  $('feedback').textContent='دوباره نگاه کن.';
   $('feedback').className='feedback soft';
   return;
  }
- locked=true;tone(true);button.classList.add('correct');
- $('options').querySelectorAll('button').forEach(item=>item.disabled=true);
- $('feedback').textContent='آفرین! شکل درست را پیدا کردی. ✨';
+ locked=true;tone(true);door.classList.add('door-opened');
+ $('doors').querySelectorAll('button').forEach(item=>item.disabled=true);
+ $('feedback').textContent='آفرین! ✨';
  $('feedback').className='feedback good';
  setTimeout(()=>{
   if(window.parent!==window)report('knowledge-substage-complete');
-  else $('feedback').textContent='این تمرین با موفقیت کامل شد.';
- },550);
+  else $('feedback').textContent='تمام شد!';
+ },650);
 }
 makeStars();render();
 </script>
