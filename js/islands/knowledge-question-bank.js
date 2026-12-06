@@ -60,22 +60,6 @@ const knowledgeDiceWords=[
  {word:'باد',has:false},{word:'بام',has:false},{word:'بادام',has:false},{word:'اَسب',has:false},
  {word:'بوس',has:false},{word:'سود',has:false},{word:'آدَم',has:false},{word:'دام',has:false},{word:'داماد',has:false}
 ];
-// مراحل ۳۳ تا ۴۹: واژه‌های بدون «ت» و دارای «ت» یکی‌درمیان می‌آیند.
-{
- const validOrder=Array.isArray(data.knowledgeDiceOrder)&&
-  data.knowledgeDiceOrder.length===knowledgeDiceWords.length&&
-  new Set(data.knowledgeDiceOrder).size===knowledgeDiceWords.length&&
-  data.knowledgeDiceOrder.every((i,pos)=>Number.isInteger(i)&&i>=0&&i<knowledgeDiceWords.length&&knowledgeDiceWords[i].has===(pos%2===1));
- if(!validOrder){
-  const withoutT=knowledgeDiceWords.map((x,i)=>!x.has?i:-1).filter(i=>i>=0);
-  const withT=knowledgeDiceWords.map((x,i)=>x.has?i:-1).filter(i=>i>=0);
-  const shuffleOrder=arr=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr;};
-const knowledgeDiceWords=[
- {word:'توت',has:true},{word:'سوت',has:true},{word:'تاب',has:true},{word:'ماست',has:true},
- {word:'بَست',has:true},{word:'اَست',has:true},{word:'تاس',has:true},{word:'دَست',has:true},
- {word:'باد',has:false},{word:'بام',has:false},{word:'بادام',has:false},{word:'اَسب',has:false},
- {word:'بوس',has:false},{word:'سود',has:false},{word:'آدَم',has:false},{word:'دام',has:false},{word:'داماد',has:false}
-];
 const knowledgeDifferenceQuestions=[
  {options:['آداب','آداب','آباد','آداب'],correct:2},
  {options:['اَبَد','اَبَد','اَبَد','اَدَب'],correct:3},
