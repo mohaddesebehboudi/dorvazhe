@@ -255,30 +255,29 @@ function startSpelling(i,review=false){
   $('spellingFeedback').textContent=spellingSolved?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
 }
 function checkSpelling(){
-  if(spellingSolved)return;
-  const typed=normalizeWord($('spellingAnswer').value);
-  if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
-  data.stats.attempts++;
-  if(typed===normalizeWord(spellingWords[spellingIndex])){
-    spellingSolved=true;data.stats.correct++;data.streak++;
-    if(spellingReviewMode){resolveReviewMistake('spelling_'+spellingIndex);}
-    else if(!data.spellingCompleted[spellingIndex]){
-      data.spellingCompleted[spellingIndex]=true;
-      if(!data.spellingAwarded[spellingIndex]){data.spellingAwarded[spellingIndex]=true;data.pearls++;}
-    }
-    save();$('spellingPearls').textContent=fa(data.pearls);
-    $('spellingAnswer').disabled=true;
-    $('spellingFeedback').textContent='آفرین! واژه را درست نوشتی. ✨';
-    $('spellingFeedback').className='feedback good';
-    $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
-    rainReward();renderSpellingStages();
-  }else{
-    markPearlFailure('spelling_'+spellingIndex);data.stats.wrong++;data.streak=0;if(spellingReviewMode||spellingAttempts===0)recordReviewMistake('spelling_'+spellingIndex);spellingAttempts++;save();
-    $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
-    $('spellingFeedback').className='feedback soft';
-  }
-}
-$('spellingListen').onclick=speakSpellingWord;
+   if(spellingSolved)return;
+   const typed=normalizeWord($('spellingAnswer').value);
+   if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
+   const result=spellingProgress.submit({
+     typed,target:spellingWords[spellingIndex],normalize:normalizeWord,
+     state:data,stageId:spellingIndex,reviewMode:spellingReviewMode,attempts:spellingAttempts,
+     recordReviewMistake,resolveReviewMistake,markPearlFailure,save
+   });
+   spellingAttempts=result.attempts;
+   if(result.status==='correct'){
+     spellingSolved=true;
+     $('spellingPearls').textContent=fa(data.pearls);
+     $('spellingAnswer').disabled=true;
+     $('spellingFeedback').textContent='آفرین! واژه را درست نوشتی. ✨';
+     $('spellingFeedback').className='feedback good';
+     $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
+     rainReward();renderSpellingStages();
+   }else{
+     $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
+     $('spellingFeedback').className='feedback soft';
+   }
+ }
+ $('spellingListen').onclick=speakSpellingWord;
 $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
