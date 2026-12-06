@@ -110,7 +110,11 @@ const checks = [
   ['mistake review system is cached by service worker', /['"]\.\/js\/systems\/mistake-review\.js['"]/.test(sw)],
   ['review model is cached by service worker', /['"]\.\/js\/systems\/review-model\.js['"]/.test(sw)],
   ['statistics system is cached by service worker', /['"]\.\/js\/systems\/statistics\.js['"]/.test(sw)],
-  ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],
+  ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],,
+  ['knowledge sound game module exists', existsSync('js/islands/knowledge-sound-game.js')],
+  ['knowledge sound game API is exported', readFileSync('js/islands/knowledge-sound-game.js', 'utf8').includes('DaryaKnowledgeSoundGame')],
+  ['knowledge sound game is loaded before app', html.indexOf('./js/islands/knowledge-sound-game.js') >= 0 && html.indexOf('./js/islands/knowledge-sound-game.js') < html.indexOf('./js/app.js')],
+  ['knowledge sound game is cached', sw.includes('./js/islands/knowledge-sound-game.js')],
 ];
 
 let failed = false;
@@ -119,11 +123,3 @@ for (const [label, passed] of checks) {
   if (!passed) failed = true;
 }
 if (failed) process.exit(1);
-
-
-// Knowledge sound mini-game is isolated from the main application.
-const knowledgeSoundGameSource = readFileSync('js/islands/knowledge-sound-game.js', 'utf8');
-assertCheck('knowledge sound game module exists', existsSync('js/islands/knowledge-sound-game.js'));
-assertCheck('knowledge sound game API is exported', knowledgeSoundGameSource.includes('DaryaKnowledgeSoundGame'));
-assertCheck('knowledge sound game is loaded before app', html.indexOf('./js/islands/knowledge-sound-game.js') >= 0 && html.indexOf('./js/islands/knowledge-sound-game.js') < html.indexOf('./js/app.js'));
-assertCheck('knowledge sound game is cached', sw.includes('./js/islands/knowledge-sound-game.js'));
