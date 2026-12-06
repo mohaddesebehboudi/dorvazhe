@@ -6,6 +6,7 @@ const nodes={knowledgePrompt:{innerHTML:''},knowledgePlayArea:{innerHTML:''},kno
 let buttons=[];
 const document={createElement(){const b={type:'',className:'',disabled:false,classes:[],classList:{add(x){if(!b.classes.includes(x))b.classes.push(x);},remove(x){b.classes=b.classes.filter(y=>y!==x);}},querySelector(){return this.word;}};Object.defineProperty(b,'innerHTML',{get(){return b._html||'';},set(v){b._html=v;b.word={innerHTML:v};}});buttons.push(b);return b;}};
 const options={items:[],append(b){this.items.push(b);},querySelectorAll(){return this.items;}};
+Object.defineProperty(nodes.knowledgePlayArea,'innerHTML',{set(value){this._html=value;options.items=[];},get(){return this._html||'';}});
 const $=id=>id==='knowledgeAlefOptions'?options:nodes[id];
 let built=0,correct=0,wrong=0,progress=[],saved=0,finished=0,locked=false,timers=[];
 const questions=[{type:'first',right:['آب','💧'],options:[['آب','💧'],['باد','💨']]},{type:'notfirst',right:['کتاب','📚'],options:[['نان','🍞'],['کتاب','📚']]}];
