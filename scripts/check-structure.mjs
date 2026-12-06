@@ -43,6 +43,7 @@ const checks = [
   ['spelling audio module exists', existsSync('js/islands/spelling-audio.js')],
   ['spelling audio API is exported', readFileSync('js/islands/spelling-audio.js', 'utf8').includes('function create(')],
   ['spelling audio module is cached', /['"]\.\/js\/islands\/spelling-audio\.js['"]/.test(sw)],
+  ['spelling progress API is bound in main script', readFileSync('js/app.js', 'utf8').includes('const spellingProgress=window.DaryaSpellingProgress;')],
   ['knowledge alef module is linked before main script', html.indexOf('./js/islands/knowledge-alef.js') >= 0 && html.indexOf('./js/islands/knowledge-alef.js') < html.indexOf('./js/app.js')],
   ['knowledge alef module exists', existsSync('js/islands/knowledge-alef.js')],
   ['knowledge alef module is cached', /['"]\.\/js\/islands\/knowledge-alef\.js['"]/.test(sw)],
