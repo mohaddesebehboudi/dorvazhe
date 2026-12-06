@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d49">
+<title>چهار شکل نشانهٔ ی</title>
+<style>
+:root{color-scheme:dark;--ink:#eaf7ff;--muted:#b9d9f5;--line:#8bdcff88;--panel:#172653;--panel2:#101d49;--mint:#75e8cb;--gold:#ffe28b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Tahoma,"Vazirmatn",sans-serif;background:radial-gradient(ellipse at 18% 12%,#263d78 0,transparent 36%),radial-gradient(ellipse at 85% 78%,#24376c 0,transparent 38%),linear-gradient(145deg,#070d27,#101a42 52%,#080f2b);color:var(--ink)}
+body{min-height:100svh;overflow-x:hidden}
+.sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 9px #bdefff;animation:twinkle var(--duration) ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.22;transform:scale(.55)}}
+.shell{position:relative;width:min(680px,100%);min-height:100svh;margin:auto;padding:16px 14px 22px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:clamp(17px,4vw,22px);font-weight:900;color:#dff8ff;text-shadow:0 0 15px #65caff55}
+.stage-chip{padding:7px 12px;border:1px solid var(--line);border-radius:99px;background:#172653cc;color:#dff8ff;font-size:13px;font-weight:900;white-space:nowrap}
+.progress{height:8px;border-radius:99px;background:#ffffff1c;overflow:hidden;margin-top:-5px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#55e4d0,#62cfff,#b7a5ff);box-shadow:0 0 12px #63dfff88}
+.panel{padding:clamp(18px,4vw,28px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#172653ed,#0d1738f5);box-shadow:0 16px 40px #02071988,inset 0 1px #ffffff18;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:#a9dfff;font-size:13px;font-weight:900}
+h1{font-size:clamp(21px,5vw,29px);line-height:1.55;margin:7px 0 4px;color:#f0f8ff}
+.hint{margin:0 auto 18px;color:var(--muted);font-size:14px;line-height:1.9}
+.word-card{position:relative;width:min(100%,390px);margin:0 auto 18px;padding:17px 12px 19px;border:2px solid #8bdcff99;border-radius:22px;background:radial-gradient(ellipse at 50% 0,#294879,#122348 78%);box-shadow:inset 0 0 25px #60d9ff18,0 8px 25px #02071966}
+.word-label{display:block;margin-bottom:8px;color:#b9d9f5;font-size:12px;font-weight:800}
+.word{direction:rtl;display:flex;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:clamp(38px,10vw,56px);font-weight:1000;letter-spacing:1px;color:#fff}
+.word .marked{padding:0 3px;color:#ffe28b;text-shadow:0 0 14px #ffcf5488;border-bottom:3px solid #ffe28b;border-radius:5px}
+.orbit-title{margin:0 0 10px;color:#d9f3ff;font-size:14px;font-weight:900}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;direction:rtl}
+.answer-option{position:relative;min-height:104px;padding:12px 8px;border:2px solid #8bdcff88;border-radius:19px;background:linear-gradient(145deg,#253b70,#14244e);color:#f4fbff;box-shadow:0 5px 0 #080f2b,0 0 17px #60cfff18;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font:inherit;cursor:pointer;transition:transform .16s,border-color .16s,background .16s}
+.answer-option:active{transform:translateY(3px)}
+.answer-option .symbol{font-size:clamp(28px,7vw,39px);font-weight:1000;line-height:1.35}
+.answer-option small{font-size:11px;color:#c5e7fb}
+.answer-option.option-0{border-color:#d6a8ff88;background:linear-gradient(145deg,#493875,#20214f)}
+.answer-option.option-1{border-color:#70dfff99;background:linear-gradient(145deg,#24517b,#142b56)}
+.answer-option.option-2{border-color:#75e8cb88;background:linear-gradient(145deg,#205b64,#14344f)}
+.answer-option.option-3{border-color:#ffe28b99;background:linear-gradient(145deg,#67502e,#322c4e)}
+.answer-option.correct{background:linear-gradient(145deg,#176c68,#164e61)!important;border-color:#75e8cb!important;box-shadow:0 0 24px #58f0d599}
+.answer-option.wrong{border-color:#ff8da0!important;background:linear-gradient(145deg,#71334d,#63334e)!important;animation:shake .28s}
+.answer-option:disabled{cursor:default;opacity:1}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{min-height:48px;margin:14px 0 0;color:#dff8ff;font-size:14px;font-weight:900;line-height:1.8}
+.feedback.good{color:#8cf0d3}.feedback.soft{color:#ffd4a2}
+.footnote{margin:3px 0 0;color:#9ebfdf;font-size:11px;line-height:1.7}
+@media(max-width:390px){.shell{padding:12px 10px}.panel{padding:16px 12px;border-radius:21px}.options{gap:8px}.answer-option{min-height:94px;border-radius:16px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+<main class="shell">
+  <div class="topline">
+    <div class="brand">🔭 رصدخانهٔ دانایی</div>
+    <div class="stage-chip">کاوش <span id="question-index">۱</span> از ۱۰</div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+  <section class="panel" aria-labelledby="title">
+    <div class="eyebrow">✨ کشف شکل‌های نشانه</div>
+    <h1 id="title">به شکل نشانه در واژه دقت کن</h1>
+    <p class="hint">واژه را بخوان و به بخش درخشان آن نگاه کن. کدام شکل را می‌بینی؟</p>
+    <div class="word-card">
+      <span class="word-label">واژهٔ هدف</span>
+      <div class="word" id="target-word" aria-label="واژهٔ هدف"></div>
+    </div>
+    <p class="orbit-title">شکل درست را از میان چهار نشان انتخاب کن:</p>
+    <div class="options" id="options" role="group" aria-label="چهار شکل نشانه"></div>
+    <div class="feedback" id="feedback" aria-live="polite">یکی از چهار نشان را انتخاب کن.</div>
+    <p class="footnote">با دقت نگاه کن؛ اگر اشتباه شد، می‌توانی دوباره تلاش کنی.</p>
+  </section>
+</main>
+<script>
+'use strict';
+const questions=[
+ {word:'ایران',before:'',mark:'ای',after:'ران',answer:0},
+ {word:'بیست',before:'ب',mark:'ی',after:'ست',answer:1},
+ {word:'سیب',before:'س',mark:'ی',after:'ب',answer:1},
+ {word:'رانی',before:'ران',mark:'ی',after:'',answer:2},
+ {word:'اَمیر',before:'اَم',mark:'ی',after:'ر',answer:1},
+ {word:'مینا',before:'م',mark:'ی',after:'نا',answer:1},
+ {word:'آبی',before:'آب',mark:'ی',after:'',answer:2},
+ {word:'ایست',before:'',mark:'ای',after:'ست',answer:0},
+ {word:'دادی',before:'داد',mark:'ی',after:'',answer:2},
+ {word:'تیر',before:'ت',mark:'ی',after:'ر',answer:1}
+];
+const signs=[
+ {label:'ایـ',hint:'در آغاز واژه',icon:'✧'},
+ {label:'یـ',hint:'در میانهٔ واژه',icon:'✦'},
+ {label:'ی',hint:'در پایان واژه',icon:'✳'},
+ {label:'ای',hint:'شکل مستقل',icon:'◇'}
+];
+const params=new URLSearchParams(location.search);
+const requested=Number(params.get('q'));
+const index=Number.isInteger(requested)&&requested>=0&&requested<questions.length?requested:0;
+const question=questions[index];
+let locked=false;
+const $=id=>document.getElementById(id);
+function fa(value){return String(value).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);}
+function makeStars(){
+ const sky=$('sky');
+ for(let i=0;i<42;i++){
+  const star=document.createElement('i');star.className='star';
+  const size=1+Math.random()*2.4;
+  star.style.cssText='left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;width:'+size+'px;height:'+size+'px;--duration:'+(1.8+Math.random()*3.5)+'s;animation-delay:'+(-Math.random()*4)+'s';
+  sky.append(star);
+ }
+}
+function tone(ok){
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  const ctx=new Audio(),notes=ok?[660,830,1046]:[240,190];
+  notes.forEach((frequency,i)=>{
+   const oscillator=ctx.createOscillator(),gain=ctx.createGain(),start=ctx.currentTime+i*.12;
+   oscillator.type=ok?'sine':'triangle';oscillator.frequency.setValueAtTime(frequency,start);
+   gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(.08,start+.025);gain.gain.exponentialRampToValueAtTime(.0001,start+.2);
+   oscillator.connect(gain);gain.connect(ctx.destination);oscillator.start(start);oscillator.stop(start+.22);
+  });
+  setTimeout(()=>ctx.close(),800);
+ }catch(error){}
+}
+function report(type){
+ if(window.parent!==window)window.parent.postMessage({type:type},location.origin);
+}
+function render(){
+ $('question-index').textContent=fa(index+1);
+ $('progress-fill').style.width=((index+1)/questions.length*100)+'%';
+ $('target-word').replaceChildren();
+ const before=document.createElement('span');before.textContent=question.before;
+ const marked=document.createElement('span');marked.className='marked';marked.textContent=question.mark;
+ const after=document.createElement('span');after.textContent=question.after;
+ $('target-word').append(before,marked,after);
+ signs.forEach((sign,i)=>{
+  const button=document.createElement('button');button.type='button';button.className='answer-option option-'+i;
+  button.innerHTML='<span class="symbol"></span><small></small>';
+  button.querySelector('.symbol').textContent=sign.label;
+  button.querySelector('small').textContent=sign.hint;
+  button.setAttribute('aria-label',sign.label+'، '+sign.hint);
+  button.addEventListener('click',()=>choose(i,button));
+  $('options').append(button);
+ });
+}
+function choose(choice,button){
+ if(locked)return;
+ if(choice!==question.answer){
+  tone(false);report('knowledge-substage-wrong');button.classList.remove('wrong');void button.offsetWidth;button.classList.add('wrong');
+  $('feedback').textContent='هنوز نه؛ جایگاه نشانه را در واژه دوباره بررسی کن.';
+  $('feedback').className='feedback soft';
+  return;
+ }
+ locked=true;tone(true);button.classList.add('correct');
+ $('options').querySelectorAll('button').forEach(item=>item.disabled=true);
+ $('feedback').textContent='آفرین! شکل درست را پیدا کردی. ✨';
+ $('feedback').className='feedback good';
+ setTimeout(()=>{
+  if(window.parent!==window)report('knowledge-substage-complete');
+  else $('feedback').textContent='این تمرین با موفقیت کامل شد.';
+ },550);
+}
+makeStars();render();
+</script>
+</body>
+</html>
