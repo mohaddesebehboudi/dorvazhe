@@ -1,17 +1,18 @@
 (function(root){'use strict';
 function create(config){
  const {$,document,shuffle,fa,isLocked,onCorrect,onProgressUpdate,save,finishStage,onWrong}=config;
+ const random=config.random||Math.random;
  function start(){
   $('knowledgePrompt').textContent='فقط توپ‌هایی را انتخاب کن که نشانه «تـ» یا «ت» دارند.';
   $('knowledgePlayArea').innerHTML='<p class="notice" id="knowledgeCount">توپ درست: ۰ از ۱۵</p><div class="knowledge-field" id="knowledgeField"></div>';
   const field=$('knowledgeField');let found=0;
   function spawn(){
    if(isLocked()||found>=15)return;
-   const correct=Math.random()<.43,sym=correct?shuffle(['تـ','ت'])[0]:shuffle(['بـ','ب','ثـ','ث','یـ','نـ','پـ','پ'])[0];
+   const correct=random()<.43,sym=correct?shuffle(['تـ','ت'])[0]:shuffle(['بـ','ب','ثـ','ث','یـ','نـ','پـ','پ'])[0];
    const button=document.createElement('button');button.className='knowledge-ball';button.textContent=sym;
-   button.style.left=Math.max(2,Math.random()*(field.clientWidth-75))+'px';
-   button.style.background='hsl('+Math.random()*360+' 82% 54%)';field.append(button);
-   const animation=button.animate([{transform:'translateY(-90px)'},{transform:'translateY('+(field.clientHeight+90)+'px)'}],{duration:5100+Math.random()*1900,easing:'linear',fill:'forwards'});
+   button.style.left=Math.max(2,random()*(field.clientWidth-75))+'px';
+   button.style.background='hsl('+random()*360+' 82% 54%)';field.append(button);
+   const animation=button.animate([{transform:'translateY(-90px)'},{transform:'translateY('+(field.clientHeight+90)+'px)'}],{duration:5100+random()*1900,easing:'linear',fill:'forwards'});
    animation.onfinish=()=>button.remove();
    button.onclick=()=>{
     if(isLocked()||button.dataset.used)return;
