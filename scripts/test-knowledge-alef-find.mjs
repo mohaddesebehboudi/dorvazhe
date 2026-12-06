@@ -3,7 +3,7 @@ const context={module:{exports:{}}};vm.runInNewContext(readFileSync('js/islands/
 const nodes={knowledgePrompt:{innerHTML:''},knowledgePlayArea:{innerHTML:''},knowledgeAlefGrid:{append(x){this.items.push(x)},items:[]},knowledgeAlefCount:{textContent:''},knowledgeFeedback:{textContent:'',className:''}};
 const $=id=>nodes[id];const buttons=[];const document={createElement(){const b={type:'',className:'',textContent:'',disabled:false,classes:[],classList:{add(x){b.classes.push(x)},remove(x){b.classes=b.classes.filter(y=>y!==x)}}};buttons.push(b);return b;}};
 let correct=0,wrong=0,progress=[],saved=0,finished=0,locked=false;const game=api.create({$,document,fa:String,shuffle:x=>x.slice(),isLocked:()=>locked,onCorrect:()=>correct++,onProgressUpdate:(a,b)=>progress.push([a,b]),save:()=>saved++,finishStage:()=>finished++,onWrong:()=>wrong++,setTimeoutFn:fn=>fn(),random:()=>0});
-assert.equal(game.start('آ'),true);assert.equal(buttons.length,16);assert.equal(nodes.knowledgeAlefCount.textContent,'باقی‌مانده: 4');
+assert.equal(game.start('آ'),true);assert.equal(buttons.length,16);assert.match(nodes.knowledgePlayArea.innerHTML,/باقی‌مانده: 4/);
 const wrongButton=buttons.find(b=>b.textContent==='ا');wrongButton.onclick();assert.equal(wrong,1);assert.ok(wrongButton.classes.includes('miss'));
 const targets=buttons.filter(b=>b.textContent==='آ');targets.forEach(b=>b.onclick());assert.equal(correct,4);assert.deepEqual(progress,[[1,4],[2,4],[3,4],[4,4]]);assert.equal(saved,4);assert.equal(finished,1);assert.equal(nodes.knowledgeAlefCount.textContent,'');
 locked=true;targets[0].onclick();assert.equal(correct,4);assert.equal(game.start('x'),false);
