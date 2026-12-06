@@ -204,6 +204,7 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
 });
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
 // جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
+const spellingProgress=window.DaryaSpellingProgress;
 const spellingCatalog=window.DaryaSpelling.createCatalog();
 const spellingWords=spellingCatalog.words;
 const spellingStageOrder=spellingCatalog.stageOrder;
@@ -252,8 +253,8 @@ const spellingUI=window.DaryaSpellingUI.create({getElement:id=>$(id),catalog:spe
 $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
-$('backSpellingStages').onclick=()=>{spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
-$('spellingBackDone').onclick=()=>{spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('backSpellingStages').onclick=()=>{spellingAudio.stop();spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('spellingBackDone').onclick=()=>{spellingAudio.stop();spellingAudio.cancelSpeech();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
 const wordStageOrder=wordBuilding.createStageOrder();
