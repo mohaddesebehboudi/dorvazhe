@@ -209,13 +209,9 @@ const spellingWords=spellingCatalog.words;
 const spellingStageOrder=spellingCatalog.stageOrder;
 function spellingStageDisplayIndex(stageId){return spellingCatalog.getDisplayIndex(stageId);}
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
-function renderSpellingStages(){
-  spellingCatalog.renderStages({
-    container:$('spellingStageList'),completed:data.spellingCompleted,
-    teacherMode,onStart:startSpelling,formatNumber:fa
-  });
-}
-const spellingAudio=new Audio('audio/ab.mp3');
+const spellingUI=window.DaryaSpellingUI.create({getElement:id=>$(id),catalog:spellingCatalog,getState:()=>data,getTeacherMode:()=>teacherMode,onStart:startSpelling,formatNumber:fa,show});
+ function renderSpellingStages(){spellingUI.renderStages();}
+ const spellingAudio=new Audio('audio/ab.mp3');
 spellingAudio.preload='auto';
 function speakSpellingWord(){
   if(spellingIndex!==0)return;
@@ -228,33 +224,15 @@ function speakSpellingWord(){
     $('spellingFeedback').className='feedback soft';
   });
 }
-function updateSpellingIslandProgress(){
-  const displayIndex=spellingStageDisplayIndex(spellingIndex);
-  const percent=Math.round((spellingStageOrder.length?(displayIndex+1)/spellingStageOrder.length:0)*100);
-  $('spellingProgressBar').style.width=percent+'%';
-  $('spellingProgressBar').setAttribute('aria-valuenow',String(percent));
-  $('spellingProgressBar').setAttribute('aria-valuemin','0');
-  $('spellingProgressBar').setAttribute('aria-valuemax','100');
-}
-function startSpelling(i,review=false){
+function updateSpellingIslandProgress(){spellingUI.updateProgress(spellingIndex);}
+ function startSpelling(i,review=false){
   const displayIndex=spellingStageDisplayIndex(i);
   const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
   if(!unlocked&&!review&&!teacherMode){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
   spellingIndex=i;spellingReviewMode=review;spellingSolved=false;spellingAttempts=0;
-  $('spellingStageLabel').textContent='مرحله '+fa(displayIndex+1);
-  $('spellingPearls').textContent=fa(data.pearls);
-  updateSpellingIslandProgress();
-  $('spellingAnswer').value='';
-  $('spellingAnswer').disabled=spellingSolved;
-  $('spellingFeedback').textContent=spellingSolved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
-  $('spellingFeedback').className='feedback'+(spellingSolved?' good':'');
-  $('spellingActions').classList.toggle('hidden',spellingSolved);
-  $('spellingSuccessActions').classList.toggle('hidden',!spellingSolved);
-  $('spellingBackDone').textContent=spellingReviewMode?'بازگشت به مرور اشتباهات':'بازگشت به مرحله‌ها';
-  show('spellingGame');
-  $('spellingFeedback').textContent=spellingSolved?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
-}
-function checkSpelling(){
+  spellingUI.prepareStage({stageId:i,reviewMode:review,solved:spellingSolved,pearls:data.pearls});
+ }
+ function checkSpelling(){
    if(spellingSolved)return;
    const typed=normalizeWord($('spellingAnswer').value);
    if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
