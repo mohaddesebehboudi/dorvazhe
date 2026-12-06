@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const context={module:{exports:{}}};vm.runInNewContext(readFileSync('js/islands/knowledge-dice-word.js','utf8'),context);
+const api=context.module.exports;assert.equal(typeof api.create,'function');
+const words=[{word:'توت',has:true},{word:'آب',has:false}];
+const elements={knowledgePrompt:{textContent:''},knowledgePlayArea:{innerHTML:''},knowledgeFeedback:{textContent:'',className:''},knowledgeYes:{disabled:true},knowledgeNo:{disabled:true},knowledgeWord:{textContent:'',innerHTML:''},knowledgeDice:{textContent:''}};
+let spin,reveal,cleared=0,correct=0,wrong=0,progress=0,saved=0,finished=0,locked=false;
+const $=id=>elements[id];
+const game=api.create({$,words,getWordIndex:i=>i,isLocked:()=>locked,onCorrect:()=>correct++,onProgressUpdate:()=>progress++,save:()=>saved++,finishStage:()=>finished++,onWrong:()=>wrong++,esc:x=>x,setIntervalFn:(fn,delay)=>{spin={fn,delay};return 11;},setTimeoutFn:(fn,delay)=>{reveal={fn,delay};return 12;},clearIntervalFn:id=>{assert.equal(id,11);cleared++;}});
+const timers=game.start(0);assert.deepEqual({...timers},{spinTimer:11,revealTimer:12});assert.equal(spin.delay,90);assert.equal(reveal.delay,1000);reveal.fn();assert.equal(cleared,1);assert.equal(elements.knowledgeWord.textContent,'توت');assert.equal(elements.knowledgeYes.disabled,false);
+elements.knowledgeYes.onclick();assert.equal(correct,1);assert.equal(progress,1);assert.equal(saved,1);assert.equal(finished,1);assert.match(elements.knowledgeWord.innerHTML,/<b/);
+game.start(1);elements.knowledgeNo.onclick();assert.equal(correct,2);assert.equal(wrong,0);game.start(0);locked=true;elements.knowledgeYes.onclick();assert.equal(correct,2);assert.equal(game.start(99),null);
+const app=readFileSync('js/app.js','utf8'),html=readFileSync('index.html','utf8'),sw=readFileSync('sw.js','utf8');
+assert.match(app,/DaryaKnowledgeDiceWord\.create/);assert.ok(html.indexOf('./js/islands/knowledge-dice-word.js')<html.indexOf('./js/app.js'));assert.ok(sw.includes('./js/islands/knowledge-dice-word.js'));
+console.log('Knowledge dice-word tests passed.');

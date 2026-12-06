@@ -1654,18 +1654,24 @@ const knowledgeCrownsGame=window.DaryaKnowledgeCrowns.create({
  onWrong:knowledgeWrong
 });
 function startKnowledgeCrowns(groupIndex){knowledgeCrownsGame.start(groupIndex);}
+const knowledgeDiceWordGame=window.DaryaKnowledgeDiceWord.create({
+ $,
+ words:knowledgeDiceWords,
+ getWordIndex:index=>data.knowledgeDiceOrder[index],
+ isLocked:()=>knowledgeLocked,
+ onCorrect:knowledgeCorrect,
+ onProgressUpdate:knowledgeProgressUpdate,
+ save,
+ finishStage:knowledgeFinishStage,
+ onWrong:knowledgeWrong,
+ esc,
+ setIntervalFn:(callback,delay)=>setInterval(callback,delay),
+ setTimeoutFn:(callback,delay)=>setTimeout(callback,delay),
+ clearIntervalFn:id=>clearInterval(id)
+});
 function startKnowledgeDiceWord(wordIndex){
- const x=knowledgeDiceWords[data.knowledgeDiceOrder[wordIndex]??wordIndex];$('knowledgePrompt').textContent='این واژه نشانه «تـ» یا «ت» دارد؟';
- $('knowledgePlayArea').innerHTML='<div class="knowledge-dice" id="knowledgeDice">🎲</div><div class="knowledge-word" id="knowledgeWord">؟</div><div><button class="knowledge-answer" id="knowledgeYes" disabled>✅ دارد</button><button class="knowledge-answer" id="knowledgeNo" disabled>❌ ندارد</button></div>';
- let ticks=0;const faces=['⚀','⚁','⚂','⚃','⚄','⚅'],dice=$('knowledgeDice');
- knowledgeSpinTimer=setInterval(()=>{dice.textContent=faces[ticks++%6];},90);
- knowledgeRevealTimer=setTimeout(()=>{clearInterval(knowledgeSpinTimer);dice.textContent='🎲';$('knowledgeWord').textContent=x.word;$('knowledgeYes').disabled=$('knowledgeNo').disabled=false;},1000);
- function answer(choice){
-  if(knowledgeLocked||$('knowledgeYes').disabled)return;
-  if(choice===x.has){knowledgeCorrect();knowledgeProgressUpdate(1,1);if(x.has)$('knowledgeWord').innerHTML=esc(x.word).replace(/ت/g,'<b style="color:#e33">ت</b>');$('knowledgeYes').disabled=$('knowledgeNo').disabled=true;save();knowledgeFinishStage();}
-  else{knowledgeWrong();$('knowledgeFeedback').textContent='یک بار دیگر فکر کن؛ آیا واقعاً نشانهٔ «ت» دارد؟';$('knowledgeFeedback').className='feedback soft';}
- }
- $('knowledgeYes').onclick=()=>answer(true);$('knowledgeNo').onclick=()=>answer(false);
+ const timers=knowledgeDiceWordGame.start(wordIndex);
+ if(timers){knowledgeSpinTimer=timers.spinTimer;knowledgeRevealTimer=timers.revealTimer;}
 }
 $('knowledgeNext').onclick=()=>{if(bonusKnowledgeReviewActive&&randomReviewMode){bonusKnowledgeReviewActive=false;advanceRandomReview();return;}if(knowledgeReviewMode){renderReview();show('review');return;}if(knowledgeDisplayIndex<knowledgeStageOrder.length-1){if(data.knowledgeCompleted[knowledgeIndex]){save();}renderKnowledgeStages();startKnowledgeStage(knowledgeDisplayIndex+1);}else{toast('همه مرحله‌های جزیره دانایی را تمام کردی!');renderKnowledgeStages();show('knowledgeStages');}};
 $('knowledgeRetry').onclick=()=>{if(bonusKnowledgeReviewActive){startBonusKnowledgeQuestion('knowledge-'+knowledgeIndex);return;}startKnowledgeStage(knowledgeDisplayIndex,knowledgeReviewMode,knowledgeIndex);};

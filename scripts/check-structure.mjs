@@ -139,6 +139,10 @@ const checks = [
   ['knowledge crowns API is exported', readFileSync('js/islands/knowledge-crowns.js', 'utf8').includes('DaryaKnowledgeCrowns')],
   ['knowledge crowns is loaded before app', html.indexOf('./js/islands/knowledge-crowns.js') >= 0 && html.indexOf('./js/islands/knowledge-crowns.js') < html.indexOf('./js/app.js')],
   ['knowledge crowns is cached', sw.includes('./js/islands/knowledge-crowns.js')],
+  ['knowledge dice-word module exists', existsSync('js/islands/knowledge-dice-word.js')],
+  ['knowledge dice-word API is exported', readFileSync('js/islands/knowledge-dice-word.js', 'utf8').includes('DaryaKnowledgeDiceWord')],
+  ['knowledge dice-word is loaded before app', html.indexOf('./js/islands/knowledge-dice-word.js') >= 0 && html.indexOf('./js/islands/knowledge-dice-word.js') < html.indexOf('./js/app.js')],
+  ['knowledge dice-word is cached', sw.includes('./js/islands/knowledge-dice-word.js')],
 ];
 
 let failed = false;
