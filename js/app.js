@@ -204,14 +204,16 @@ document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
 });
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
 // جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
-const spellingWords=['آب'];
-// شناسهٔ واژهٔ املایی ثابت می‌ماند؛ برای درج در میانه فقط این ترتیب را تغییر بده.
-const spellingStageOrder=Array.from({length:spellingWords.length},(_,i)=>i);
-function spellingStageDisplayIndex(stageId){return spellingStageOrder.indexOf(stageId);}
+const spellingCatalog=window.DaryaSpelling.createCatalog();
+const spellingWords=spellingCatalog.words;
+const spellingStageOrder=spellingCatalog.stageOrder;
+function spellingStageDisplayIndex(stageId){return spellingCatalog.getDisplayIndex(stageId);}
 let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
 function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${(teacherMode||displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]))?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
-  document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
+  spellingCatalog.renderStages({
+    container:$('spellingStageList'),completed:data.spellingCompleted,
+    teacherMode,onStart:startSpelling,formatNumber:fa
+  });
 }
 const spellingAudio=new Audio('audio/ab.mp3');
 spellingAudio.preload='auto';
