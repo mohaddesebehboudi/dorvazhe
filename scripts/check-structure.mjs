@@ -24,7 +24,7 @@ const checks = [
   ['knowledge stage flow is linked before main script', html.indexOf('./js/islands/knowledge-stage-flow.js') >= 0 && html.indexOf('./js/islands/knowledge-stage-flow.js') < html.indexOf('./js/app.js')],
   ['knowledge stage flow module exists', existsSync('js/islands/knowledge-stage-flow.js')],
   ['knowledge stage flow exports start', readFileSync('js/islands/knowledge-stage-flow.js', 'utf8').includes('function start(config)')],
-  ['knowledge stage flow is cached', /['"]\\.\\/js\\/islands\\/knowledge-stage-flow\\.js['"]/.test(sw)],
+  ['knowledge stage flow is cached', /['"]\.\/js\/islands\/knowledge-stage-flow\.js['"]/.test(sw)],
   ['knowledge stage router is linked before main script', html.indexOf('./js/islands/knowledge-stage-router.js') >= 0 && html.indexOf('./js/islands/knowledge-stage-router.js') < html.indexOf('./js/app.js')],
   ['knowledge stage router module exists', existsSync('js/islands/knowledge-stage-router.js')],
   ['knowledge stage router exports resolver', readFileSync('js/islands/knowledge-stage-router.js', 'utf8').includes('function resolve(config)')],
