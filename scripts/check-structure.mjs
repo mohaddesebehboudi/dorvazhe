@@ -110,7 +110,7 @@ const checks = [
   ['mistake review system is cached by service worker', /['"]\.\/js\/systems\/mistake-review\.js['"]/.test(sw)],
   ['review model is cached by service worker', /['"]\.\/js\/systems\/review-model\.js['"]/.test(sw)],
   ['statistics system is cached by service worker', /['"]\.\/js\/systems\/statistics\.js['"]/.test(sw)],
-  ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],,
+  ['no inline style blocks remain in app shell', !/<style\b/i.test(html)],
   ['knowledge sound game module exists', existsSync('js/islands/knowledge-sound-game.js')],
   ['knowledge sound game API is exported', readFileSync('js/islands/knowledge-sound-game.js', 'utf8').includes('DaryaKnowledgeSoundGame')],
   ['knowledge sound game is loaded before app', html.indexOf('./js/islands/knowledge-sound-game.js') >= 0 && html.indexOf('./js/islands/knowledge-sound-game.js') < html.indexOf('./js/app.js')],
