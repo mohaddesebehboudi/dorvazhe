@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+const context={module:{exports:{}}};vm.runInNewContext(readFileSync('js/islands/knowledge-ui.js','utf8'),context);
+const buttons=[],host={innerHTML:'',querySelectorAll:s=>{assert.equal(s,'[data-knowledge-stage]:not(:disabled)');return buttons;}};
+const bar={style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v;}},elements={knowledgeStageList:host,knowledgeProgressBar:bar},starts=[];
+const ui=context.module.exports.create({getElement:id=>elements[id],formatNumber:n=>'FA'+n,getState:()=>({stageOrder:[4,8,12],completed:{4:true},teacherMode:false}),onStartStage:i=>starts.push(i)});
+ui.renderStages();assert.match(host.innerHTML,/FA1/);assert.match(host.innerHTML,/🦪/);assert.match(host.innerHTML,/disabled/);assert.equal((host.innerHTML.match(/data-knowledge-stage=/g)||[]).length,3);
+buttons.push({dataset:{knowledgeStage:'0'}},{dataset:{knowledgeStage:'2'}});ui.renderStages();buttons[0].onclick();buttons[1].onclick();assert.deepEqual(starts,[0,2]);
+ui.updateProgress(1,4);assert.equal(bar.style.width,'50%');assert.equal(bar.attrs['aria-valuenow'],'50');assert.equal(bar.attrs['aria-valuemin'],'0');assert.equal(bar.attrs['aria-valuemax'],'100');
+ui.updateProgress(0,0);assert.equal(bar.style.width,'0%');console.log('Knowledge island UI tests passed.');
