@@ -1639,21 +1639,19 @@ function checkKnowledgeLetterAnswer(choice,button,q){
   knowledgeFinishStage();
  }else{$('knowledgeFeedback').textContent='آفرین! حالا شکل دیگر را هم انتخاب کن.';$('knowledgeFeedback').className='feedback soft';}
 }
-function startKnowledgeDifferenceStage(questionIndex){
- const q=knowledgeDifferenceQuestions[questionIndex];
- const choices=q.options.map((word,index)=>({word,correct:index===q.correct}));
- for(let i=choices.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]];}
- $('knowledgePrompt').textContent='واژه‌ی متفاوت را پیدا کن.';
- $('knowledgePlayArea').innerHTML='<div class="knowledge-choice-grid" id="knowledgeDifferenceChoices" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px"></div>';
- const grid=$('knowledgeDifferenceChoices');
- choices.forEach((choice,index)=>{
-  const b=document.createElement('button');b.type='button';b.className='knowledge-choice';b.textContent=choice.word;
-  b.style.cssText='min-height:112px;border-radius:48% 48% 44% 44%;background:radial-gradient(circle at 30% 25%,#ffb3d9,#ff6b9d 65%,#d63384);font-size:clamp(20px,4vw,27px);padding:10px 5px;text-shadow:0 2px 3px #8b2455;';
-  b.onclick=()=>{if(knowledgeLocked||b.disabled)return;if(choice.correct){b.classList.add('correct');b.disabled=true;grid.querySelectorAll('button').forEach(x=>x.disabled=true);knowledgeCorrect();knowledgeProgressUpdate(1,1);save();knowledgeFinishStage();}else{knowledgeWrong();b.classList.add('wrong');$('knowledgeFeedback').textContent='این کلمه متفاوت نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';setTimeout(()=>b.classList.remove('wrong'),500);}};
-  grid.append(b);
+ const knowledgeDifferenceGame=window.DaryaKnowledgeDifference.create({
+  questions:knowledgeDifferenceQuestions,
+  $,
+  document,
+  isLocked:()=>knowledgeLocked,
+  onCorrect:knowledgeCorrect,
+  onProgressUpdate:knowledgeProgressUpdate,
+  save,
+  finishStage:knowledgeFinishStage,
+  onWrong:knowledgeWrong
  });
-}
-function startKnowledgeBalloons(){
+ function startKnowledgeDifferenceStage(questionIndex){knowledgeDifferenceGame.start(questionIndex);}
+ function startKnowledgeBalloons(){
  $('knowledgePrompt').textContent='فقط توپ‌هایی را انتخاب کن که نشانه «تـ» یا «ت» دارند.';
  $('knowledgePlayArea').innerHTML='<p class="notice" id="knowledgeCount">توپ درست: ۰ از ۱۵</p><div class="knowledge-field" id="knowledgeField"></div>';
  const field=$('knowledgeField');let found=0;

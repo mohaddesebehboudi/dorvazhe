@@ -123,6 +123,10 @@ const checks = [
   ['knowledge image hunt API is exported', readFileSync('js/islands/knowledge-image-hunt.js', 'utf8').includes('DaryaKnowledgeImageHunt')],
   ['knowledge image hunt is loaded before app', html.indexOf('./js/islands/knowledge-image-hunt.js') >= 0 && html.indexOf('./js/islands/knowledge-image-hunt.js') < html.indexOf('./js/app.js')],
   ['knowledge image hunt is cached', sw.includes('./js/islands/knowledge-image-hunt.js')],
+  ['knowledge difference module exists', existsSync('js/islands/knowledge-difference.js')],
+  ['knowledge difference API is exported', readFileSync('js/islands/knowledge-difference.js', 'utf8').includes('DaryaKnowledgeDifference')],
+  ['knowledge difference is loaded before app', html.indexOf('./js/islands/knowledge-difference.js') >= 0 && html.indexOf('./js/islands/knowledge-difference.js') < html.indexOf('./js/app.js')],
+  ['knowledge difference is cached', sw.includes('./js/islands/knowledge-difference.js')],
 ];
 
 let failed = false;
