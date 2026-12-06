@@ -4,7 +4,7 @@ import vm from 'node:vm';
 const source=readFileSync('js/islands/knowledge-odd-one-out.js','utf8');
 const context={module:{exports:{}}};vm.runInNewContext(source,context);
 const api=context.module.exports;
-assert.equal(api.questions.length,19);
+assert.equal(api.questions.length,20);
 for(const q of api.questions){assert.ok(['first','last'].includes(q.type));assert.ok(q.sound);assert.equal(q.words.length,4);assert.ok(q.answer>=0&&q.answer<q.words.length);for(const word of q.words){assert.ok(word[0]);assert.ok(word[1]);}}
 assert.equal(typeof api.create,'function');
 const elements={knowledgePrompt:{textContent:''},knowledgePlayArea:{innerHTML:''},knowledgeFeedback:{textContent:'',className:''}};
