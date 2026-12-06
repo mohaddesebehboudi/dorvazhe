@@ -220,6 +220,7 @@ const spellingUI=window.DaryaSpellingUI.create({getElement:id=>$(id),catalog:spe
  function speakSpellingWord(){spellingAudio.play();}
  function updateSpellingIslandProgress(){spellingUI.updateProgress(spellingIndex);}
  function startSpelling(i,review=false){
+   spellingAudio.stop();
   const displayIndex=spellingStageDisplayIndex(i);
   const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
   if(!unlocked&&!review&&!teacherMode){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
