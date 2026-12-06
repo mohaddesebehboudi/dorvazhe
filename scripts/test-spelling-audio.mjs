@@ -1,0 +1,6 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const context={module:{exports:{}}};vm.runInNewContext(readFileSync('js/islands/spelling-audio.js','utf8'),context);const {create}=context.module.exports;
+let stage=0,plays=0,pauses=0,errors=0,cancels=0,before=0;const audio={preload:'',currentTime:7,pause(){pauses++;},play(){plays++;return Promise.resolve();}},speech={cancel(){cancels++;}};
+const player=create({audio,getStageId:()=>stage,onBeforePlay:()=>before++,onError:()=>errors++,speechSynthesisRef:speech});
+assert.equal(audio.preload,'auto');assert.equal(player.play(),true);assert.equal(pauses,1);assert.equal(audio.currentTime,0);assert.equal(plays,1);assert.equal(before,1);stage=1;assert.equal(player.play(),false);assert.equal(plays,1);player.stop();assert.equal(pauses,2);player.cancelSpeech();assert.equal(cancels,1);
+const failed=create({audio:{pause(){},currentTime:0,play(){return {catch(fn){fn();}};}},getStageId:()=>0,onError:()=>errors++});failed.play();assert.equal(errors,1);console.log('Spelling audio tests passed.');

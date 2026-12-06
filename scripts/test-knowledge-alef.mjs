@@ -1,0 +1,5 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const context={module:{exports:{}}};vm.runInNewContext(readFileSync('js/islands/knowledge-alef.js','utf8'),context);const api=context.module.exports;
+let seed=17;const random=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+for(const make of [api.buildSingleQuestions,api.buildQuizQuestions]){const qs=make(random);assert.equal(qs.length,30);qs.forEach((q,i)=>{assert.equal(q.type,i%2?'notfirst':'first');assert.equal(q.options.length,4);assert.ok(q.options.includes(q.right));assert.equal(new Set(q.options.map(x=>x[0])).size,4);});}
+const source=[1,2,3,4];assert.deepEqual(api.shuffle(source,()=>0),[2,3,4,1]);assert.deepEqual(source,[1,2,3,4]);console.log('Knowledge alef question tests passed.');

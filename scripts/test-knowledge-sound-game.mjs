@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import vm from 'node:vm';
+const source=readFileSync('js/islands/knowledge-sound-game.js','utf8'),app=readFileSync('js/app.js','utf8'),html=readFileSync('index.html','utf8'),sw=readFileSync('sw.js','utf8');
+const context={module:{exports:{}}};vm.runInNewContext(source,context);const api=context.module.exports;
+assert.equal(typeof api.create,'function');assert.match(app,/DaryaKnowledgeSoundGame\.create\(/);assert.match(app,/function startKnowledgeSoundGame\(level\)\{knowledgeSoundGame\.start\(level\);\}/);
+assert.ok(html.indexOf('./js/islands/knowledge-sound-game.js')<html.indexOf('./js/app.js'));assert.ok(sw.includes('./js/islands/knowledge-sound-game.js'));
+let locked=false,enabled=true,correct=0,wrong=0,progress=0,saved=0,finished=0;
+const els={knowledgePlayArea:{querySelector(){return null;}},knowledgePrompt:{textContent:''}};
+const game=api.create({getElement:id=>els[id],isLocked:()=>locked,onCorrect:()=>correct++,onWrong:()=>wrong++,onProgressUpdate:()=>progress++,save:()=>saved++,finishStage:()=>finished++,getSoundEnabled:()=>enabled});
+assert.equal(typeof game.start,'function');assert.equal(typeof game.stop,'function');assert.equal(typeof game.syncSound,'function');game.stop();game.syncSound();
+console.log('Knowledge sound game integration tests passed.');
