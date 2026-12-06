@@ -1579,43 +1579,9 @@ const knowledgeOddOneOutGame=window.DaryaKnowledgeOddOneOut.create({
 function startKnowledgeOddOneOutStage(n){knowledgeOddOneOutGame.start(n);}
 
 
-function startKnowledgeLetterStage(questionIndex){
- const q=knowledgeLetterQuestions[questionIndex];
- $('knowledgePrompt').textContent='';
- const picture=knowledgeLetterEmojis[q.img]
-  ? '<span aria-label="'+esc(q.word)+'" style="font-size:clamp(88px,22vw,132px);line-height:1.2">'+knowledgeLetterEmojis[q.img]+'</span>'
-  : knowledgeLetterImages[q.img];
- $('knowledgePlayArea').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px"><div style="width:170px;height:170px;max-width:55vw;max-height:55vw;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px #0002">'+picture+'</div><div class="knowledge-letter-word" style="font-size:clamp(34px,8vw,52px);font-weight:900;color:#ffd84d;text-shadow:0 2px 3px #14224d,0 0 18px #ffcf54aa">'+esc(q.word)+'</div><div id="knowledgeLetterChoices" style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap"></div></div>';
- const svg=$('knowledgePlayArea').querySelector('svg');
- if(svg)svg.style.cssText='width:140px;height:140px;max-width:45vw;max-height:45vw';
- [['initial','بـ'],['final','ب']].forEach(([choice,label])=>{
-  const b=document.createElement('button');b.type='button';b.className='knowledge-choice';b.dataset.letterChoice=choice;b.textContent=label;
-  b.style.cssText='min-width:105px;min-height:90px;font-size:48px;font-weight:bold;border:3px solid #fff;border-radius:24px;cursor:pointer;background:linear-gradient(145deg,#fff,#e7dcff);color:#55347f;box-shadow:0 7px 16px #0002';
-  b.onclick=()=>checkKnowledgeLetterAnswer(choice,b,q);$('knowledgeLetterChoices').append(b);
- });
-}
-function checkKnowledgeLetterAnswer(choice,button,q){
- if(knowledgeLocked||button.disabled||knowledgeLetterSelected.includes(choice))return;
- const correct=q.type==='both'||q.type===choice;
- if(!correct){knowledgeWrong();$('knowledgeFeedback').textContent='این شکل درست نیست؛ دوباره دقت کن.';$('knowledgeFeedback').className='feedback soft';button.animate([{transform:'translateX(0)'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'translateX(0)'}],{duration:260});return;}
- knowledgeLetterSelected.push(choice);
- button.disabled=true;
- button.style.setProperty('background','linear-gradient(145deg,#a8ff78,#78ffd6)','important');
- button.style.setProperty('color','#17633b','important');
- knowledgeCorrect();knowledgeProgressUpdate(knowledgeLetterSelected.length,q.type==='both'?2:1);save();
- if(q.type!=='both'||knowledgeLetterSelected.length===2){
-  $('knowledgeLetterChoices').querySelectorAll('button').forEach(b=>{
-   b.disabled=true;
-   if(!knowledgeLetterSelected.includes(b.dataset.letterChoice)){
-    b.style.setProperty('background','linear-gradient(145deg,#fff,#e7dcff)','important');
-    b.style.setProperty('color','#55347f','important');
-    b.style.setProperty('opacity','1','important');
-   }
-  });
-  knowledgeFinishStage();
- }else{$('knowledgeFeedback').textContent='آفرین! حالا شکل دیگر را هم انتخاب کن.';$('knowledgeFeedback').className='feedback soft';}
-}
- const knowledgeDifferenceGame=window.DaryaKnowledgeDifference.create({
+const knowledgeLetterGame=window.DaryaKnowledgeLetterGame.create({$,document,questions:knowledgeLetterQuestions,images:knowledgeLetterImages,emojis:knowledgeLetterEmojis,getSelected:()=>knowledgeLetterSelected,isLocked:()=>knowledgeLocked,onWrong:knowledgeWrong,onCorrect:knowledgeCorrect,onProgressUpdate:knowledgeProgressUpdate,save,finishStage:knowledgeFinishStage,esc});
+function startKnowledgeLetterStage(questionIndex){knowledgeLetterGame.start(questionIndex);}
+const knowledgeDifferenceGame=window.DaryaKnowledgeDifference.create({
   questions:knowledgeDifferenceQuestions,
   $,
   document,
