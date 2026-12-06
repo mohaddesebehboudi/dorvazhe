@@ -1219,6 +1219,7 @@ function checkKnowledgeAlefLetterStage(){
 }
 
 const knowledgeCatalog = window.DaryaKnowledge;
+const knowledgeProgressService = window.DaryaKnowledgeProgress;
 const knowledgeSoundStagePositions = knowledgeCatalog.soundStagePositions;
 const knowledgeExternalStages = knowledgeCatalog.externalStages;
 const knowledgeTotalStages = knowledgeCatalog.totalStages;
