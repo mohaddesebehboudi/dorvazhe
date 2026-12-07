@@ -7,9 +7,10 @@
   let stageId=null,tokens=[],placed=[],done=false,reviewMode=false,attempts=0;
   function getState(){return {stageId,tokens,placed,done,reviewMode,attempts};}
   function start(nextStageId,isReview=false,progress={}){
+   const order=catalog.createStageOrder();
+   if(!order.includes(nextStageId))return {status:'invalid'};
    const parts=catalog.getParts(nextStageId);
    if(!parts.length)return {status:'invalid'};
-   const order=catalog.createStageOrder();
    const displayIndex=catalog.getDisplayIndex(nextStageId,order);
    const completed=progress.completed||{};
    const unlocked=displayIndex===0||(displayIndex>0&&order.slice(0,displayIndex).every(id=>!!completed[id]));
