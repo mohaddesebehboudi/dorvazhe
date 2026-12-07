@@ -1,9 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-const context={module:{exports:{}},
- resolve:({stageId})=>({type:'route-'+stageId,soundStage:stageId===20,alefStage:false,index:stageId})
-}};
+const context={module:{exports:{}}};
 vm.runInNewContext(readFileSync('js/islands/knowledge-random-review.js','utf8'),context);
 const flow=context.module.exports,router={resolve:({stageId})=>({type:'route-'+stageId,soundStage:stageId===20,alefStage:false,index:stageId})},log=[];
 const callbacks={
