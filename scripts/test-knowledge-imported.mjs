@@ -9,7 +9,7 @@ const nodes={knowledgePrompt:{textContent:''},knowledgePlayArea:{innerHTML:'',qu
 const makeNode=()=>({children:[],dataset:{},style:{},className:'',textContent:'',disabled:false,append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},classList:{toggle(){},add(){},remove(){}},animate(){},});
 const byId={};
 Object.defineProperty(nodes.knowledgePlayArea,'innerHTML',{set(value){this._html=value;for(const id of Object.keys(byId))delete byId[id];},get(){return this._html||'';}});
-const $=id=>byId[id]??(byId[id]=makeNode());
+const $=id=>nodes[id]??(byId[id]??(byId[id]=makeNode()));
 const document={createElement:()=>makeNode()};
 let correct=0,wrong=0,progress=0,finished=0,locked=false,timers=0;
 const game=api.create({$,document,shuffle:x=>x.slice(),esc:x=>String(x),knowledgeImageHuntArt:{},isLocked:()=>locked,onCorrect:()=>correct++,onWrong:()=>wrong++,onProgressUpdate:()=>progress++,finishStage:()=>finished++,setTimeoutFn:()=>timers++});
