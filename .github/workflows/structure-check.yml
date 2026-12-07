@@ -2,7 +2,7 @@ name: App structure checks
 
 on:
   push:
-    branches: [main]
+    branches: [main, refactor/modular-structure-phase-1]
   pull_request:
     branches: [main]
 
