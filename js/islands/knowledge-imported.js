@@ -1,6 +1,6 @@
 (function(root){'use strict';
 function create(config){
- const {$,document,shuffle,esc,knowledgeImageHuntArt,isLocked,onCorrect,onProgressUpdate,finishStage,onWrong,setTimeoutFn=setTimeout}=config;
+ const {$,document,shuffle,esc,getKnowledgeImageHuntArt,isLocked,onCorrect,onProgressUpdate,finishStage,onWrong,setTimeoutFn=setTimeout}=config;
  if(typeof isLocked!=='function'||typeof shuffle!=='function')throw new TypeError('isLocked and shuffle dependencies are required');
  const importedSoundWords=[
  {word:'با',parts:['بـ','ا']},
@@ -40,7 +40,7 @@ const importedBPositionQuestions=[
   render();
  }else{
   const q=importedBPositionQuestions[n-5],remaining=new Set(q.positions),labels=[['first','در اول کلمه'],['middle','در وسط کلمه'],['last','در آخر کلمه']];
-  const art=knowledgeImageHuntArt[q.word]||'🧩';
+  const art=getKnowledgeImageHuntArt()[q.word]||'🧩';
   $('knowledgePlayArea').innerHTML='<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%;padding:8px 4px"><div style="font-size:clamp(54px,13vw,88px);line-height:1.2">'+art+'</div><div class="knowledge-word">'+esc(q.word)+'</div><p class="notice">صدای «ب» در کجای کلمه آمده است؟ روی همهٔ دایره‌های درست بزن.</p><div id="importedBPositions" class="circles-container" style="display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,20px);width:100%;flex-wrap:wrap"></div></div>';
   const grid=$('importedBPositions');
   labels.forEach(([key,label])=>{

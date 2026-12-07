@@ -12,7 +12,7 @@ Object.defineProperty(nodes.knowledgePlayArea,'innerHTML',{set(value){this._html
 const $=id=>nodes[id]??(byId[id]??(byId[id]=makeNode()));
 const document={createElement:()=>makeNode()};
 let correct=0,wrong=0,progress=0,finished=0,locked=false,timers=0;
-const game=api.create({$,document,shuffle:x=>x.slice(),esc:x=>String(x),knowledgeImageHuntArt:{},isLocked:()=>locked,onCorrect:()=>correct++,onWrong:()=>wrong++,onProgressUpdate:()=>progress++,finishStage:()=>finished++,setTimeoutFn:()=>timers++});
+const game=api.create({$,document,shuffle:x=>x.slice(),esc:x=>String(x),getKnowledgeImageHuntArt:()=>({}),isLocked:()=>locked,onCorrect:()=>correct++,onWrong:()=>wrong++,onProgressUpdate:()=>progress++,finishStage:()=>finished++,setTimeoutFn:()=>timers++});
 assert.equal(game.start(0),undefined);
 const slots=$('importedSoundSlots'),tiles=$('importedSoundOptions');
 assert.equal(slots.children.length,2);assert.ok(tiles.children.length>=5);
