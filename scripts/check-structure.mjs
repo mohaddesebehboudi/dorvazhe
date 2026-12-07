@@ -95,7 +95,7 @@ const checks = [
   ['sentence-building session module is linked before main script', html.indexOf('./js/islands/sentence-building-session.js') >= 0 && html.indexOf('./js/islands/sentence-building-session.js') < html.indexOf('./js/app.js')],
   ['sentence-building session module exists', existsSync('js/islands/sentence-building-session.js')],
   ['sentence-building session factory is exported', readFileSync('js/islands/sentence-building-session.js', 'utf8').includes('function create(config)')],
-  ['sentence-building session module is cached', /['"]\\.\\/js\\/islands\\/sentence-building-session\\.js['"]/.test(sw)],
+  ['sentence-building session module is cached', sw.includes('./js/islands/sentence-building-session.js')],
   ['sentence-building session is wired into app', readFileSync('js/app.js', 'utf8').includes('DaryaSentenceBuildingSession.create')],
   ['sentence-building module exists', existsSync('js/islands/sentence-building.js')],
   ['sentence-building data API is exported', readFileSync('js/islands/sentence-building.js', 'utf8').includes('function createStageOrder()')],
