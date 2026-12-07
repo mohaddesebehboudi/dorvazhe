@@ -1,8 +1,9 @@
-const CACHE_NAME='daryaye-parsi-pwa-v7';
+const CACHE_NAME='daryaye-parsi-pwa-v8';
 const APP_SHELL=[
  './',
  './index.html',
- './js/app.js',
+ './js/utils.js',
+    './js/app.js',
  './manifest.json',
  './icons/app-icon.svg',
  './map.png',
