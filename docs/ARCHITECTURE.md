@@ -10,6 +10,7 @@ The first safe boundary has been established: the 744 KB application script was 
 
 - `index.html`: document structure, screens, controls, and style declarations. It should not accumulate application logic.
 - `js/utils.js`: pure data helpers exposed through the small `window.DPUtils` namespace. Keep this module free of DOM, browser storage, and application-state access.
+- `js/storage.js`: browser persistence adapter exposed through `window.DPStorage`. It owns low-level JSON read/write/removal and error handling; it does not know the application data schema or mutate island state.
 - `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore orchestration, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
 - `games/knowledge/`: standalone knowledge mini-games. They should communicate with the host only through an explicitly documented launch/result contract; they must not reach into host implementation details.
 - `audio/`: static audio assets. Playback orchestration belongs in a dedicated audio service when extracted.
@@ -29,7 +30,7 @@ The first safe boundary has been established: the 744 KB application script was 
 ## Known architecture debt (not claimed as complete)
 
 - `js/app.js` remains a large legacy runtime with shared lexical state and tightly coupled island handlers.
-- Persistence, scoring, review, sound, and UI responsibilities are not yet isolated into independently testable modules.
+- The low-level browser persistence adapter is isolated, but the application data schema, migration/normalization, scoring, review, sound, and UI responsibilities are not yet independently testable modules.
 - Some application flows still coordinate through shared mutable state and direct DOM access.
 - The teacher-mode flag is stored in browser local storage; it is a convenience gate, not server-enforced authentication.
 - A full module split requires staged extraction with explicit interfaces and regression tests. Moving large groups of functions mechanically would risk breaking closures, event handlers, and shared state.
@@ -39,10 +40,11 @@ The first safe boundary has been established: the 744 KB application script was 
 1. Establish the HTML/runtime boundary (this change).
 2. Add automated syntax validation for the extracted runtime.
 3. Extract pure data/normalization utilities first (partially complete: backup merge/validation helpers now live in `js/utils.js`).
-4. Introduce a single progress repository API and route all island writes through it.
-5. Extract review orchestration to consume repository APIs only.
-6. Extract audio orchestration behind a small public interface.
-7. Extract island controllers one at a time; each controller receives dependencies instead of reading unrelated globals.
-8. Add browser-level end-to-end coverage before removing legacy compatibility paths.
+4. Introduce a browser storage adapter (complete for the primary progress record: `js/storage.js` now handles JSON read/write/removal; application schema normalization remains in `app.js`).
+5. Introduce a single progress repository API and route all island writes through it.
+6. Extract review orchestration to consume repository APIs only.
+7. Extract audio orchestration behind a small public interface.
+8. Extract island controllers one at a time; each controller receives dependencies instead of reading unrelated globals.
+9. Add browser-level end-to-end coverage before removing legacy compatibility paths.
 
 Each extraction should be a separate reviewable change with tests. Do not mark the architecture modular until the remaining shared-state and direct-DOM dependencies have been removed or explicitly justified.
