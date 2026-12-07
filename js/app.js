@@ -1333,7 +1333,7 @@ let knowledgeLetterSelected=[];
 
 /* ۱۵ تمرین افزوده‌شده از دو بازی آموزشیِ ارسالی */
 const knowledgeImportedGame=window.DaryaKnowledgeImported.create({
- $,document,shuffle,esc,getKnowledgeImageHuntArt:()=>knowledgeImageHuntArt,
+ $,document,shuffle,esc,getKnowledgeImageHuntArt:()=>window.DaryaKnowledgeImageHunt.art,
  isLocked:()=>knowledgeLocked,onCorrect:knowledgeCorrect,
  onProgressUpdate:knowledgeProgressUpdate,finishStage:knowledgeFinishStage,onWrong:knowledgeWrong
 });
