@@ -185,6 +185,11 @@ const checks = [
   ['island access API is exported', readFileSync('js/systems/island-access.js', 'utf8').includes('function isUnlocked(')],
   ['island access system is cached', sw.includes('./js/systems/island-access.js')],
   ['main app delegates island unlock policy', readFileSync('js/app.js', 'utf8').includes('islandAccess.isUnlocked({island,data,teacherMode})') && !readFileSync('js/app.js', 'utf8').includes('const islandUnlockRules=' )],
+  ['game progress system exists', existsSync('js/systems/game-progress.js')],
+  ['game progress API is exported', readFileSync('js/systems/game-progress.js', 'utf8').includes('function create(')],
+  ['game progress system is loaded before app', html.indexOf('./js/systems/game-progress.js') >= 0 && html.indexOf('./js/systems/game-progress.js') < html.indexOf('./js/app.js')],
+  ['game progress system is cached', sw.includes('./js/systems/game-progress.js')],
+  ['app delegates shared answer statistics', readFileSync('js/app.js', 'utf8').includes('DaryaGameProgress.create') && !/data\\.stats\\.(?:attempts|correct|wrong)\\+\\+/.test(readFileSync('js/app.js', 'utf8'))],
 ];
 
 let failed = false;
