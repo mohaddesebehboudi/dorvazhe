@@ -29,7 +29,7 @@ positionButtons[0].onclick();
 assert.equal(correct,2);assert.equal(progress,1);assert.equal(finished,1);
 assert.equal(game.start(7),undefined);
 const second=$('importedBPositions').children;
-second[1].onclick();second[2].onclick();
+second[0].onclick();second[1].onclick();
 assert.equal(correct,4);assert.equal(finished,2);
 locked=true;second[0].onclick();assert.equal(wrong,1);
 const app=readFileSync('js/app.js','utf8'),html=readFileSync('index.html','utf8'),sw=readFileSync('sw.js','utf8');
