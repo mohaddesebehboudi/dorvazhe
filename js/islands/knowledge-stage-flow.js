@@ -2,7 +2,8 @@
 (function(root){
  'use strict';
  function start(config){
-  const {index,review=false,stableIdOverride=null,state,callbacks}=config;
+  const {index,review=false,stableIdOverride=null,state,callbacks,router}=config;
+  if(!router||typeof router.resolve!=='function')throw new TypeError('Knowledge stage router is required');
   callbacks.stopSoundGame();
   const stageId=stableIdOverride===null?state.stageOrder[index]:stableIdOverride;
   const unlocked=index===0||state.stageOrder.slice(0,index).every(id=>!!state.completed[id]);
@@ -12,7 +13,7 @@
   }
   callbacks.clearTimers();
   callbacks.setStageState({displayIndex:index,stageId,reviewMode:review});
-  const route=window.DaryaKnowledgeStageRouter.resolve({
+  const route=router.resolve({
    stageId,totalStages:state.totalStages,
    soundStagePositions:state.soundStagePositions,
    differenceQuestionCount:state.differenceQuestionCount

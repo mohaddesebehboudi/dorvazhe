@@ -920,6 +920,7 @@ function startBonusKnowledgeQuestion(id){
  if(!q){advanceRandomReview();return;}
  bonusKnowledgeReviewActive=true;
  knowledgeRandomReviewFlow.start({
+  router:knowledgeStageRouter,
   stageId:q.sourceStageId,
   state:{totalStages:knowledgeTotalStages,soundStagePositions:knowledgeSoundStagePositions,differenceQuestionCount:knowledgeDifferenceQuestions.length,currentSoundIsland,islandSoundEnabled},
   callbacks:{
@@ -1209,7 +1210,8 @@ const knowledgeUI = window.DaryaKnowledgeUI.create({
 function renderKnowledgeStages(){knowledgeUI.renderStages();}
 function startKnowledgeStage(i,review=false,stableIdOverride=null){
  knowledgeStageFlow.start({
-  index:i,review,stableIdOverride,
+  router:knowledgeStageRouter,
+  index:i,review,
   state:{
    stageOrder:knowledgeStageOrder,completed:data.knowledgeCompleted,teacherMode,
    totalStages:knowledgeTotalStages,soundStagePositions:knowledgeSoundStagePositions,

@@ -23,6 +23,8 @@ const checks = [
   ['combination connect UI module is linked before main script', html.indexOf('./js/islands/combination-connect-ui.js') >= 0 && html.indexOf('./js/islands/combination-connect-ui.js') < html.indexOf('./js/app.js')],
   ['knowledge stage flow is linked before main script', html.indexOf('./js/islands/knowledge-stage-flow.js') >= 0 && html.indexOf('./js/islands/knowledge-stage-flow.js') < html.indexOf('./js/app.js')],
   ['knowledge stage flow module exists', existsSync('js/islands/knowledge-stage-flow.js')],
+  ['knowledge stage flow receives router by injection', !readFileSync('js/islands/knowledge-stage-flow.js', 'utf8').includes('window.DaryaKnowledgeStageRouter')],
+  ['knowledge random review receives router by injection', !readFileSync('js/islands/knowledge-random-review.js', 'utf8').includes('root.DaryaKnowledgeStageRouter')],
   ['knowledge stage flow exports start', readFileSync('js/islands/knowledge-stage-flow.js', 'utf8').includes('function start(config)')],
   ['knowledge stage flow is cached', /['"]\.\/js\/islands\/knowledge-stage-flow\.js['"]/.test(sw)],
   ['knowledge random-review module is linked before main script', html.indexOf('./js/islands/knowledge-random-review.js') >= 0 && html.indexOf('./js/islands/knowledge-random-review.js') < html.indexOf('./js/app.js')],

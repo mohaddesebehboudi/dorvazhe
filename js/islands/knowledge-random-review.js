@@ -2,11 +2,12 @@
 (function(root){
  'use strict';
  function start(config){
-  const {stageId,state,callbacks}=config;
+  const {stageId,state,callbacks,router}=config;
+  if(!router||typeof router.resolve!=='function')throw new TypeError('Knowledge stage router is required');
   callbacks.stopSoundGame();
   callbacks.clearTimers();
   callbacks.setStageState({stageId,reviewMode:true});
-  const route=root.DaryaKnowledgeStageRouter.resolve({
+  const route=router.resolve({
    stageId,totalStages:state.totalStages,
    soundStagePositions:state.soundStagePositions,
    differenceQuestionCount:state.differenceQuestionCount

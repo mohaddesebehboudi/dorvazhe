@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const routerContext={module:{exports:{}}};
 vm.runInNewContext(readFileSync('js/islands/knowledge-stage-router.js','utf8'),routerContext);
-const flowContext={module:{exports:{}},window:{DaryaKnowledgeStageRouter:routerContext.module.exports}};
+const flowContext={module:{exports:{}}};
 vm.runInNewContext(readFileSync('js/islands/knowledge-stage-flow.js','utf8'),flowContext);
 const flow=flowContext.module.exports;
 const state={stageOrder:[0,1,2],completed:{0:true},teacherMode:false,totalStages:220,soundStagePositions:[],differenceQuestionCount:0,currentSoundIsland:'knowledge',islandSoundEnabled:true,knowledgeScore:7};
@@ -20,13 +20,13 @@ function callbacks(log){
  };
 }
 let log=[];
-let result=flow.start({index:2,state,callbacks:callbacks(log)});
+let result=flow.start({index:2,state,callbacks:callbacks(log),router:routerContext.module.exports});
 assert.equal(result.started,false);
 assert.equal(result.reason,'locked');
 assert.deepEqual(log,['stop-sound',['toast','اول مرحله‌های قبلی را کامل کن.']]);
 
 log=[];
-result=flow.start({index:1,review:true,state,callbacks:callbacks(log)});
+result=flow.start({index:1,review:true,state,callbacks:callbacks(log),router:routerContext.module.exports});
 assert.equal(result.started,true);
 assert.equal(result.stageId,1);
 assert.equal(result.route.type,'alef-find');
@@ -35,7 +35,7 @@ assert.equal(log.at(-1),'show');
 assert.ok(log.some(x=>Array.isArray(x)&&x[0]==='start-alef-find'&&x[1]==='ا'));
 
 log=[];
-result=flow.start({index:2,teacherMode:true,state:{...state,teacherMode:true},stableIdOverride:166,callbacks:callbacks(log)});
+result=flow.start({index:2,teacherMode:true,state:{...state,teacherMode:true},stableIdOverride:166,callbacks:callbacks(log),router:routerContext.module.exports});
 assert.equal(result.started,true);
 assert.equal(result.stageId,166);
 assert.equal(result.route.type,'external');
