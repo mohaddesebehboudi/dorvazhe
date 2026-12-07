@@ -8,6 +8,7 @@ assert.equal(typeof api.create,'function');
 const nodes={knowledgePrompt:{textContent:''},knowledgePlayArea:{innerHTML:'',querySelectorAll(){return[]}},knowledgeFeedback:{textContent:'',className:''}};
 const makeNode=()=>({children:[],dataset:{},style:{},className:'',textContent:'',disabled:false,append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},classList:{toggle(){},add(){},remove(){}},animate(){},});
 const byId={};
+Object.defineProperty(nodes.knowledgePlayArea,'innerHTML',{set(value){this._html=value;for(const id of Object.keys(byId))delete byId[id];},get(){return this._html||'';}});
 const $=id=>byId[id]??(byId[id]=makeNode());
 const document={createElement:()=>makeNode()};
 let correct=0,wrong=0,progress=0,finished=0,locked=false,timers=0;
