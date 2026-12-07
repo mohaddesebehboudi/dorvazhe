@@ -27,9 +27,5 @@ function isValidBackup(payload){
  return !!(d&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
 }
 
-  global.DPUtils = Object.freeze({
-    mergeBooleanMap,
-    mergeMistakeMaps,
-    isValidBackup
-  });
+  global.DPUtils = Object.freeze({ mergeBooleanMap, mergeMistakeMaps, isValidBackup });
 })(window);
