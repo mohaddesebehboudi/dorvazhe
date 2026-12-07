@@ -708,31 +708,49 @@ $('backCombinationStages').onclick=()=>{combinationConnectUI.destroy();if(random
 
 const sentenceBuilding = window.DaryaSentenceBuilding;
 const sentenceBuildingProgress = window.DaryaSentenceBuildingProgress;
+const sentenceSession = window.DaryaSentenceBuildingSession.create({
+  catalog: sentenceBuilding,
+  random: Math.random
+});
+function startSentence(stageId, reviewMode=false) {
+  const result=sentenceSession.start(stageId,reviewMode,{
+    completed:data.sentenceCompleted,
+    teacherMode
+  });
+  if(result.status==='locked'){
+    toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');
+    return;
+  }
+  if(result.status!=='started')return;
+  renderSentenceGame();
+  show('sentenceGame');
+}
 // شناسهٔ جمله از جایگاه نمایشش مستقل است؛ داده‌ها را به انتهای آرایه اضافه کن و ترتیب را اینجا بچین.
 const sentenceStageOrder=sentenceBuilding.createStageOrder();
 function sentenceStageDisplayIndex(stageId){return sentenceBuilding.getDisplayIndex(stageId,sentenceStageOrder);}
 // نمایش فهرست جمله‌ها
 const sentenceBuildingUI = window.DaryaSentenceBuildingUI.create({
   document,
-  getState: () => ({
-    stageOrder: sentenceStageOrder,
-    completed: data.sentenceCompleted,
-    teacherMode,
-    parts: sentenceBuilding.getParts(sentenceIndex),
-    displayIndex: sentenceStageDisplayIndex(sentenceIndex),
-    stageCount: sentenceStageOrder.length,
-    placed: sentencePlaced,
-    tokens: sentenceTokens,
-    done: sentenceDone
-  }),
+  getState: () => {
+    const state=sentenceSession.getState();
+    return {
+      stageOrder: sentenceStageOrder,
+      completed: data.sentenceCompleted,
+      teacherMode,
+      parts: sentenceBuilding.getParts(state.stageId),
+      displayIndex: sentenceStageDisplayIndex(state.stageId),
+      stageCount: sentenceStageOrder.length,
+      placed: state.placed,
+      tokens: state.tokens,
+      done: state.done
+    };
+  },
   formatNumber: fa,
   escapeHtml: esc,
   onStart: stageId => startSentence(stageId),
   onPlace: (id, position) => putSentence(id, position),
   onRemove: position => {
-    if (sentenceDone) return;
-    sentencePlaced[position] = undefined;
-    renderSentenceGame();
+    if(sentenceSession.remove(position))renderSentenceGame();
   }
 });
 
@@ -747,16 +765,8 @@ function renderSentenceGame() {
 
 // قرار دادن یک کلمه در خانه
 function putSentence(id, pos) {
-
-  if (sentenceDone) return;
+  if(!sentenceSession.place(id,pos))return;
   playIslandEffect('tap');
-
-  if (sentencePlaced.includes(id)) return;
-
-  if (pos < 0 || pos >= sentenceBuilding.getParts(sentenceIndex).length) return;
-
-  sentencePlaced[pos] = id;
-
   renderSentenceGame();
 }
 
@@ -765,26 +775,25 @@ function putSentence(id, pos) {
       
 $('sentenceCheck').onclick=()=>{
 
-  if(sentenceDone)return;
+  const sentenceState=sentenceSession.getState();
+  if(sentenceState.done)return;
 
-  let total=sentenceBuilding.getParts(sentenceIndex).length;
+  let total=sentenceBuilding.getParts(sentenceState.stageId).length;
 
-  if(sentencePlaced.filter(v=>v!==undefined).length!==total){
+  if(!sentenceSession.isComplete()){
     $('sentenceFeedback').textContent='همه‌ی کلمه‌ها و نقطه را در جای خود قرار بده.';
     $('sentenceFeedback').className='feedback soft';
     return;
   }
 
-  let answer=sentencePlaced.map(id=>
-    sentenceTokens.find(t=>t.id===id).v
-  ).join(' ');
+  let answer=sentenceSession.buildAnswer();
 
   const result = sentenceBuildingProgress.submit({
     data,
-    stageId: sentenceIndex,
-    correct: sentenceBuilding.isCorrectAnswer(sentenceIndex, answer),
-    reviewMode: sentenceReviewMode,
-    attempts: sentenceAttempts,
+    stageId: sentenceState.stageId,
+    correct: sentenceBuilding.isCorrectAnswer(sentenceState.stageId, answer),
+    reviewMode: sentenceState.reviewMode,
+    attempts: sentenceState.attempts,
     callbacks: {
       playSuccess: () => playIslandEffect('success'),
       awardPearl: (key, awarded, stageId) => awardStagePearl(key, awarded, stageId),
@@ -795,10 +804,10 @@ $('sentenceCheck').onclick=()=>{
     }
   });
 
-  sentenceAttempts = result.attempts;
+  sentenceSession.setAttempts(result.attempts);
 
   if(result.correct){
-    sentenceDone=true;
+    sentenceSession.markDone();
     $('sentenceFeedback').textContent = '';
     $('sentenceFeedback').className = 'feedback';
     rainReward();
@@ -824,20 +833,7 @@ $('sentenceCheck').onclick=()=>{
 
 $('sentenceUndo').onclick = () => {
 
-  if (sentenceDone) return;
-
-  for (let i = sentencePlaced.length - 1; i >= 0; i--) {
-
-    if (sentencePlaced[i] !== undefined) {
-
-      sentencePlaced[i] = undefined;
-
-      break;
-    }
-
-  }
-
-  renderSentenceGame();
+  if(sentenceSession.undo())renderSentenceGame();
 
 };
 
@@ -845,11 +841,7 @@ $('sentenceUndo').onclick = () => {
 // پاک کردن همه خانه‌ها
 $('sentenceClear').onclick = () => {
 
-  if (sentenceDone) return;
-
-  sentencePlaced = [];
-
-  renderSentenceGame();
+  if(sentenceSession.clear())renderSentenceGame();
 
 };
 
@@ -860,10 +852,11 @@ $('sentenceNext').onclick = () => {
   
 
   // اگر در حالت مرور هستیم
-  if (sentenceReviewMode) {
+  const sentenceState=sentenceSession.getState();
+  if (sentenceState.reviewMode) {
 
     let keys = Object.keys(data.mistakes);
-    let currentKey = 'sentence_' + sentenceIndex;
+    let currentKey = 'sentence_' + sentenceState.stageId;
 
     // تمرین فعلی را از انتخاب تصادفی کنار می‌گذاریم
     let options = keys.filter(key => key !== currentKey);
@@ -889,7 +882,7 @@ $('sentenceNext').onclick = () => {
   }
 
   // حالت عادی جمله‌سازی
-  const displayIndex=sentenceStageDisplayIndex(sentenceIndex);
+  const displayIndex=sentenceStageDisplayIndex(sentenceSession.getState().stageId);
   if (displayIndex>=0 && displayIndex < sentenceStageOrder.length - 1) {
     startSentence(sentenceStageOrder[displayIndex+1]);
   } else {
@@ -902,12 +895,13 @@ $('sentenceNext').onclick = () => {
 
 // تکرار جمله
 $('sentenceRepeat').onclick = () => {
-  startSentence(sentenceIndex, sentenceReviewMode);
+  const state=sentenceSession.getState();
+  startSentence(state.stageId, state.reviewMode);
 };
 
 
 // بازگشت به فهرست
-$('backSentenceStages').onclick = () => {if(sentenceReviewMode){renderReview();show('review');}else{renderSentenceStages();show('sentenceStages');}};
+$('backSentenceStages').onclick = () => {if(sentenceSession.getState().reviewMode){renderReview();show('review');}else{renderSentenceStages();show('sentenceStages');}};
 function setReviewTab(tab){const random=tab==='random';$('randomReviewPanel').hidden=!random;$('mistakesReviewPanel').hidden=random;$('randomReviewTab').classList.toggle('primary',random);$('mistakesReviewTab').classList.toggle('primary',!random);}
 $('randomReviewTab').onclick=()=>setReviewTab('random');$('mistakesReviewTab').onclick=()=>setReviewTab('mistakes');
 function renderReview(){
