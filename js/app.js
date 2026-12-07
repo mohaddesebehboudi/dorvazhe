@@ -2423,21 +2423,23 @@ function renderAchievements(){
  $('adventureContent').hidden=true;$('achievementsContent').hidden=false;$('reportTab').classList.remove('primary');$('achievementsTab').classList.add('primary');
 }
 $('reportTab').onclick=renderAdventure;$('achievementsTab').onclick=renderAchievements;
-      
-function DPUtils.mergeMistakeMaps(current,backup){
- const merged={};
- for(const [rawKey,value] of Object.entries(backup||{}).concat(Object.entries(current||{}))){
-  let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\\d+$/.test(key))key='word_'+key;
-  const item=value&&typeof vald&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
-}
-$('backupBtn').onclick=()=>{
+      $('backupBtn').onclick=()=>{
  try{
   const payload={app:'DaryayeParsi',schema:2,exportedAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))};
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='daryaye-parsi-backup.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  toast('or('invalid-backup');
+  toast('فایل پشتیبان آماده شد.');
+ }catch(error){console.error('Backup export failed:',error);toast('ساخت فایل پشتیبان انجام نشد. فضای ذخیره‌سازی را بررسی کن.');}
+};
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw new Error('backup-too-large');
+  const incoming=JSON.parse(await file.text());
+  if(!DPUtils.isValidBackup(incoming))throw new Error('invalid-backup');
   const d=incoming.data||incoming;
   modal(`<h2>بازیابی اطلاعات</h2><p>اطلاعات پشتیبان با اطلاعات فعلی ادغام می‌شوند؛ پیشرفت فعلی پاک نخواهد شد.</p><p class="notice">در صورت وجود اطلاعات مشترک، پیشرفت و امتیازهای بزرگ‌تر حفظ می‌شوند و خطاهای مرور از بین نمی‌روند.</p><button class="action primary" id="mergeBackup">ادغام و بازیابی</button> <button class="action" id="cancelRestore">انصراف</button>`);
   $('cancelRestore').onclick=closeModal;
