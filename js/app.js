@@ -1200,17 +1200,13 @@ if((data.knowledgeStageVersion||0)<17){
  data.knowledgeStageVersion=17;
  save();
 }
-function startKnowledgeExternalStage(n){
- const stage=knowledgeExternalStages[n];
- if(!stage){toast('فایل این بخش از بازی پیدا نشد.');return;}
- $('knowledgePrompt').textContent='';
- $('knowledgePlayArea').innerHTML='<div class="knowledge-external-wrap"><div class="knowledge-external-title">🎮 '+esc(stage.title)+'</div><iframe id="knowledgeExternalFrame" class="knowledge-external-frame" src="games/knowledge/'+stage.file+'?'+stage.query+'" title="'+esc(stage.title)+'" allow="autoplay; fullscreen" loading="eager"></iframe><div class="knowledge-external-actions"><span>با کامل‌شدن تمرین، مرحله به‌صورت خودکار ثبت می‌شود.</span></div></div>';
-}
-window.addEventListener('message',e=>{
- const frame=$('knowledgeExternalFrame');
- if(e.origin!==location.origin||!frame||e.source!==frame.contentWindow||!e.data||e.data.type!=='knowledge-substage-complete'||knowledgeLocked)return;
- knowledgeCorrect();save();knowledgeFinishStage();
+const knowledgeExternalGame=window.DaryaKnowledgeExternal.create({
+ getElement:$,stages:knowledgeExternalStages,esc,toast,
+ isLocked:()=>knowledgeLocked,getOrigin:()=>location.origin,
+ onComplete:()=>{knowledgeCorrect();save();knowledgeFinishStage();}
 });
+function startKnowledgeExternalStage(n){knowledgeExternalGame.start(n);}
+window.addEventListener('message',e=>knowledgeExternalGame.handleMessage(e));
 const knowledgeUI = window.DaryaKnowledgeUI.create({
  getElement:id=>$(''+id),formatNumber:fa,
  getState:()=>({stageOrder:knowledgeStageOrder,completed:data.knowledgeCompleted,teacherMode}),
