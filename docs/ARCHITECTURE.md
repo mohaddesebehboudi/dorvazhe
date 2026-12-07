@@ -1,0 +1,47 @@
+# Architecture and dependency boundaries
+
+## Current application shape
+
+The application is a static Persian-language PWA. The HTML document is the shell, the main application runtime is in `js/app.js`, standalone learning games live under `games/`, audio assets live under `audio/`, and the optional Cloudflare Worker/database code lives under `database/`.
+
+The first safe boundary has been established: the 744 KB application script was extracted from the HTML document without rewriting its runtime logic. The HTML shell now loads `js/app.js` at the same point in document order, preserving the existing DOM-ready assumptions and the second, small Service Worker registration script.
+
+## Responsibility map
+
+- `index.html`: document structure, screens, controls, and style declarations. It should not accumulate application logic.
+- `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
+- `games/knowledge/`: standalone knowledge mini-games. They should communicate with the host only through an explicitly documented launch/result contract; they must not reach into host implementation details.
+- `audio/`: static audio assets. Playback orchestration belongs in a dedicated audio service when extracted.
+- `database/`: optional server-side persistence/worker integration. Client-side islands must not depend directly on database implementation details.
+- `sw.js`: PWA cache and offline request strategy.
+
+## Dependency rules
+
+1. Island-specific exercise logic must not directly mutate another island's private state.
+2. Cross-island progress changes must go through shared progress/state operations, not direct writes scattered through island handlers.
+3. Review queues must consume normalized mistake/progress records and must not own or rewrite island completion state.
+4. UI rendering must not become the persistence layer. Reads/writes should be routed through the storage boundary as that boundary is extracted.
+5. Audio consumers should call a stable audio interface; island code should not manipulate shared Web Audio nodes or timers.
+6. Standalone games must not depend on lexical variables or private functions inside the host application.
+7. Service Worker cache entries must be updated whenever a new runtime asset is introduced or its offline dependency graph changes.
+
+## Known architecture debt (not claimed as complete)
+
+- `js/app.js` remains a large legacy runtime with shared lexical state and tightly coupled island handlers.
+- Persistence, scoring, review, sound, and UI responsibilities are not yet isolated into independently testable modules.
+- Some application flows still coordinate through shared mutable state and direct DOM access.
+- The teacher-mode flag is stored in browser local storage; it is a convenience gate, not server-enforced authentication.
+- A full module split requires staged extraction with explicit interfaces and regression tests. Moving large groups of functions mechanically would risk breaking closures, event handlers, and shared state.
+
+## Safe extraction sequence
+
+1. Establish the HTML/runtime boundary (this change).
+2. Add automated syntax validation for the extracted runtime.
+3. Extract pure data/normalization utilities first (no DOM or storage access).
+4. Introduce a single progress repository API and route all island writes through it.
+5. Extract review orchestration to consume repository APIs only.
+6. Extract audio orchestration behind a small public interface.
+7. Extract island controllers one at a time; each controller receives dependencies instead of reading unrelated globals.
+8. Add browser-level end-to-end coverage before removing legacy compatibility paths.
+
+Each extraction should be a separate reviewable change with tests. Do not mark the architecture modular until the remaining shared-state and direct-DOM dependencies have been removed or explicitly justified.
