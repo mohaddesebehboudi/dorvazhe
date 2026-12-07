@@ -881,7 +881,8 @@ button,input{touch-action:manipulation}
 <script>
 (()=>{'use strict';
 const KEY='daryayeParsi_progress';
-let teacherMode=false; // حالت معلم فقط تا زمان باز بودن همین صفحه فعال است
+const TEACHER_ACCESS_KEY='daryayeParsi_teacher_access';
+let teacherMode=localStorage.getItem(TEACHER_ACCESS_KEY)==='enabled'; // ورود معلم پس از تأیید، روی همین مرورگر حفظ می‌شود.
 // پس از Deploy کردن database/worker.js، آدرس Worker را اینجا قرار بده.
 const PLAYER_LOG_API='';
 let cloudSyncTimer=null;
@@ -943,6 +944,7 @@ const stages = [
  {tiles:['سـ','یـ','ر'],answers:['سیر']}
 ];
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+if(teacherMode)$('teacherModeBtn').textContent='🔓 خروج از حالت معلم';
 // سامانه صوتی جزیره‌ها با Web Audio؛ صدای بازی تشخیص صدا در فایل جداگانه دست‌نخورده می‌ماند.
 let islandAudioContext=null,islandMasterGain=null,islandMusicTimer=null,islandFirstAmbientTimeout=null,islandMusicStep=0,currentSoundIsland=null;
 let islandSoundEnabled=localStorage.getItem('daryayeParsiSound')!=='off',knowledgeSoundStageActive=false;
@@ -1086,8 +1088,9 @@ document.querySelectorAll('[data-home]').forEach(b=>b.onclick=()=>show('home'));
 $('teacherModeBtn').onclick=()=>{
   if(teacherMode){
     teacherMode=false;
+    localStorage.removeItem(TEACHER_ACCESS_KEY);
     $('teacherModeBtn').textContent='🔑 ورود معلم';
-    toast('حالت معلم غیرفعال شد.');
+    toast('از حالت معلم خارج شدی.');
   }else{
     const password=prompt('رمز عبور معلم را وارد کن:');
     if(password===null)return;
@@ -1096,8 +1099,9 @@ $('teacherModeBtn').onclick=()=>{
       return;
     }
     teacherMode=true;
+    localStorage.setItem(TEACHER_ACCESS_KEY,'enabled');
     $('teacherModeBtn').textContent='🔓 خروج از حالت معلم';
-    toast('حالت معلم فعال شد؛ همه‌ی جزیره‌ها و مراحل باز هستند.');
+    toast('حالت معلم فعال شد؛ ورود برای دفعات بعد در همین مرورگر حفظ می‌شود.');
   }
   renderStages();renderSentenceStages();renderCombinationStages();renderKnowledgeStages();renderSpellingStages();
 };
