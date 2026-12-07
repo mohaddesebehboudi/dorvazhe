@@ -4,12 +4,13 @@
 
 The application is a static Persian-language PWA. The HTML document is the shell, the main application runtime is in `js/app.js`, standalone learning games live under `games/`, audio assets live under `audio/`, and the optional Cloudflare Worker/database code lives under `database/`.
 
-The first safe boundary has been established: the 744 KB application script was extracted from the HTML document without rewriting its runtime logic. The HTML shell now loads `js/app.js` at the same point in document order, preserving the existing DOM-ready assumptions and the second, small Service Worker registration script.
+The first safe boundary has been established: the 744 KB application script was extracted from the HTML document without rewriting its runtime logic. The HTML shell loads the runtime in its original document position. A second boundary now isolates three pure data utilities (`mergeBooleanMap`, `mergeMistakeMaps`, and `isValidBackup`) in `js/utils.js`; the application consumes them through the frozen `window.DPUtils` API. This utility module has no DOM, storage, or island dependencies.
 
 ## Responsibility map
 
 - `index.html`: document structure, screens, controls, and style declarations. It should not accumulate application logic.
-- `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
+- `js/utils.js`: pure data helpers exposed through the small `window.DPUtils` namespace. Keep this module free of DOM, browser storage, and application-state access.
+- `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore orchestration, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
 - `games/knowledge/`: standalone knowledge mini-games. They should communicate with the host only through an explicitly documented launch/result contract; they must not reach into host implementation details.
 - `audio/`: static audio assets. Playback orchestration belongs in a dedicated audio service when extracted.
 - `database/`: optional server-side persistence/worker integration. Client-side islands must not depend directly on database implementation details.
@@ -37,7 +38,7 @@ The first safe boundary has been established: the 744 KB application script was 
 
 1. Establish the HTML/runtime boundary (this change).
 2. Add automated syntax validation for the extracted runtime.
-3. Extract pure data/normalization utilities first (no DOM or storage access).
+3. Extract pure data/normalization utilities first (partially complete: backup merge/validation helpers now live in `js/utils.js`).
 4. Introduce a single progress repository API and route all island writes through it.
 5. Extract review orchestration to consume repository APIs only.
 6. Extract audio orchestration behind a small public interface.
