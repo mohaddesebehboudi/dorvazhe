@@ -1,4 +1,4 @@
-const CACHE_NAME='daryaye-parsi-pwa-v47';
+const CACHE_NAME='daryaye-parsi-pwa-v48';
 const APP_SHELL=[
  './',
  './index.html',
@@ -9,6 +9,7 @@ const APP_SHELL=[
  './js/systems/mistake-review.js',
  './js/systems/review-model.js',
  './js/systems/statistics.js',
+ './js/systems/island-access.js',
  './js/islands/word-building.js',
  './js/islands/word-building-ui.js',
  './js/islands/word-building-progress.js',

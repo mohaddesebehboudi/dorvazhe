@@ -180,6 +180,11 @@ const checks = [
   ['knowledge dice-word API is exported', readFileSync('js/islands/knowledge-dice-word.js', 'utf8').includes('DaryaKnowledgeDiceWord')],
   ['knowledge dice-word is loaded before app', html.indexOf('./js/islands/knowledge-dice-word.js') >= 0 && html.indexOf('./js/islands/knowledge-dice-word.js') < html.indexOf('./js/app.js')],
   ['knowledge dice-word is cached', sw.includes('./js/islands/knowledge-dice-word.js')],
+  ['island access system is linked before main script', html.indexOf('./js/systems/island-access.js') >= 0 && html.indexOf('./js/systems/island-access.js') < html.indexOf('./js/app.js')],
+  ['island access system exists', existsSync('js/systems/island-access.js')],
+  ['island access API is exported', readFileSync('js/systems/island-access.js', 'utf8').includes('function isUnlocked(')],
+  ['island access system is cached', sw.includes('./js/systems/island-access.js')],
+  ['main app delegates island unlock policy', readFileSync('js/app.js', 'utf8').includes('islandAccess.isUnlocked({island,data,teacherMode})') && !readFileSync('js/app.js', 'utf8').includes('const islandUnlockRules=' )],
 ];
 
 let failed = false;

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+const context={module:{exports:{}}};
+vm.runInNewContext(readFileSync('js/systems/island-access.js','utf8'),context);
+const access=context.module.exports;
+assert.equal(access.countCompleted({a:true,b:false,c:1,d:0}),2);
+assert.equal(access.countCompleted(null),0);
+assert.equal(access.getRule('knowledge'),null);
+assert.equal(access.isUnlocked({island:'knowledge',data:{}}),true);
+assert.equal(access.getRule('combinations').key,'knowledgeCompleted');
+assert.equal(access.isUnlocked({island:'combinations',data:{knowledgeCompleted:{a:true,b:true}}}),false);
+assert.equal(access.isUnlocked({island:'combinations',data:{knowledgeCompleted:Object.fromEntries(Array.from({length:9},(_,i)=>[i,true]))}}),false);
+assert.equal(access.isUnlocked({island:'combinations',data:{knowledgeCompleted:Object.fromEntries(Array.from({length:10},(_,i)=>[i,true]))}}),true);
+assert.equal(access.isUnlocked({island:'sentences',data:{completed:{0:true}},teacherMode:true}),true);
+assert.equal(access.isUnlocked({island:'soon',data:{sentenceCompleted:{0:true}},threshold:1}),true);
+assert.equal(access.isUnlocked({island:'unknown',data:{}}),true);
+console.log('Island access tests passed.');

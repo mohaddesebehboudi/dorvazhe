@@ -153,25 +153,14 @@ $('teacherModeBtn').onclick=()=>{
   renderStages();renderSentenceStages();renderCombinationStages();renderKnowledgeStages();renderSpellingStages();
 };
 
-// باز شدن تدریجی جزیره‌ها بر اساس تعداد مرحله‌های تکمیل‌شده
-function completedIslandStages(key){
-  const progress=data[key]||{};
-  return Object.values(progress).filter(Boolean).length;
-}
-const islandUnlockRules={
-  knowledge:null,
-  combinations:{key:'knowledgeCompleted',label:'جزیره دانایی'},
-  active:{key:'combinationCompleted',label:'جزیره ترکیب‌ها'},
-  sentences:{key:'completed',label:'جزیره واژه‌سازی'},
-  soon:{key:'sentenceCompleted',label:'جزیره جمله‌سازی'}
-};
+// سیاست بازشدن جزیره‌ها در سرویس مستقل نگهداری می‌شود.
+const islandAccess=window.DaryaIslandAccess;
 function islandIsUnlocked(island){
-  const rule=islandUnlockRules[island];
-  return teacherMode||!rule||!rule.key||completedIslandStages(rule.key)>=10;
+  return islandAccess.isUnlocked({island,data,teacherMode});
 }
 document.querySelectorAll('[data-island]').forEach(b=>b.onclick=()=>{
   const island=b.dataset.island;
-  const rule=islandUnlockRules[island];
+  const rule=islandAccess.getRule(island);
   if(!islandIsUnlocked(island)){
     toast('اول باید ۱۰ مرحله از «'+rule.label+'» رو کامل کنی تا این جزیره باز بشه!');
     return;
