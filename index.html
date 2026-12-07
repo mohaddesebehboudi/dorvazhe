@@ -2813,7 +2813,7 @@ function startKnowledgeExternalStage(n){
  const stage=knowledgeExternalStages[n];
  if(!stage){toast('فایل این بخش از بازی پیدا نشد.');return;}
  $('knowledgePrompt').textContent='';
- $('knowledgePlayArea').innerHTML='<div class="knowledge-external-wrap"><div class="knowledge-external-title">🎮 '+esc(stage.title)+'</div><iframe id="knowledgeExternalFrame" class="knowledge-external-frame" src="games/knowledge/'+stage.file+'?'+stage.query+'" title="'+esc(stage.title)+'" allow="autoplay; fullscreen" loading="eager"></iframe><div class="knowledge-external-actions"><span>با کامل‌شدن تمرین، مرحله به‌صورت خودکار ثبت می‌شود.</span></div></div>';
+ $('knowledgePlayArea').innerHTML='<div class="knowledge-external-wrap"><div class="knowledge-external-title">🎮 '+esc(stage.title)+'</div><iframe id="knowledgeExternalFrame" class="knowledge-external-frame" src="games/knowledge/'+stage.file+'?'+stage.query+'" title="'+esc(stage.title)+'" allow="autoplay; fullscreen" loading="eager"></iframe></div>';
 }
 window.addEventListener('message',e=>{
  const frame=$('knowledgeExternalFrame');
