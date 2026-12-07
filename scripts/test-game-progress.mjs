@@ -25,7 +25,7 @@ assert.deepEqual(service.recordMistake('word_2'),{count:1,reviewCorrect:0});
 assert.equal(service.resolveMistake('word_2'),false,'the first correct review keeps the item');
 assert.equal(service.resolveMistake('word_2'),true,'the second correct review resolves the item');
 assert.equal(data.mistakes.word_2.reviewCorrect,2);
-assert.deepEqual(calls,[['record','word_2'],['resolve','word_2']]);
+assert.deepEqual(calls,[['record','word_2'],['resolve','word_2'],['resolve','word_2']]);
 service.markPearlFailure('word_2');
 assert.equal(data.pearlFailed.word_2,true);
 assert.deepEqual(calls.at(-1),['failure-sound','word_2']);
