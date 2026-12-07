@@ -2423,27 +2423,12 @@ function renderAchievements(){
  $('adventureContent').hidden=true;$('achievementsContent').hidden=false;$('reportTab').classList.remove('primary');$('achievementsTab').classList.add('primary');
 }
 $('reportTab').onclick=renderAdventure;$('achievementsTab').onclick=renderAchievements;
-      function mergeBooleanMap(current,backup){
- const merged={...(backup&&typeof backup==='object'&&!Array.isArray(backup)?backup:{}),...(current&&typeof current==='object'&&!Array.isArray(current)?current:{})};
- Object.keys(merged).forEach(k=>{merged[k]=!!(current?.[k]||backup?.[k]);});
- return merged;
-}
-function mergeMistakeMaps(current,backup){
+      
+function DPUtils.mergeMistakeMaps(current,backup){
  const merged={};
  for(const [rawKey,value] of Object.entries(backup||{}).concat(Object.entries(current||{}))){
   let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\\d+$/.test(key))key='word_'+key;
-  const item=value&&typeof value==='object'?value:{};
-  const prior=merged[key]||{count:0,reviewCorrect:0,last:0};
-  merged[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};
- }
- return merged;
-}
-function isValidBackup(payload){
- if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
- if(payload.app&&payload.app!=='DaryayeParsi')return false;
- if(payload.schema!==undefined&&![1,2].includes(Number(payload.schema)))return false;
- const d=payload.data||payload;
- return !!(d&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
+  const item=value&&typeof vald&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
 }
 $('backupBtn').onclick=()=>{
  try{
@@ -2452,24 +2437,15 @@ $('backupBtn').onclick=()=>{
   const url=URL.createObjectURL(blob),a=document.createElement('a');
   a.href=url;a.download='daryaye-parsi-backup.json';document.body.appendChild(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  toast('فایل پشتیبان آماده شد.');
- }catch(error){console.error('Backup export failed:',error);toast('ساخت فایل پشتیبان انجام نشد. فضای ذخیره‌سازی را بررسی کن.');}
-};
-$('restoreBtn').onclick=()=>$('restoreFile').click();
-$('restoreFile').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  if(file.size>10*1024*1024)throw new Error('backup-too-large');
-  const incoming=JSON.parse(await file.text());
-  if(!isValidBackup(incoming))throw new Error('invalid-backup');
+  toast('or('invalid-backup');
   const d=incoming.data||incoming;
   modal(`<h2>بازیابی اطلاعات</h2><p>اطلاعات پشتیبان با اطلاعات فعلی ادغام می‌شوند؛ پیشرفت فعلی پاک نخواهد شد.</p><p class="notice">در صورت وجود اطلاعات مشترک، پیشرفت و امتیازهای بزرگ‌تر حفظ می‌شوند و خطاهای مرور از بین نمی‌روند.</p><button class="action primary" id="mergeBackup">ادغام و بازیابی</button> <button class="action" id="cancelRestore">انصراف</button>`);
   $('cancelRestore').onclick=closeModal;
   $('mergeBackup').onclick=()=>{
    data.name=data.name||String(d.name||'');data.avatar=data.avatar||String(d.avatar||'');
    data.pearls=Math.max(Number(data.pearls)||0,Number(d.pearls)||0);
-   ['completed','sentenceCompleted','combinationCompleted','knowledgeCompleted','knowledgeAwarded','spellingCompleted','spellingAwarded','sentenceAwarded','pearlFailed','awarded','combinationAwarded'].forEach(k=>{data[k]=mergeBooleanMap(data[k],d[k]);});
-   data.mistakes=mergeMistakeMaps(data.mistakes,d.mistakes);
+   ['completed','sentenceCompleted','combinationCompleted','knowledgeCompleted','knowledgeAwarded','spellingCompleted','spellingAwarded','sentenceAwarded','pearlFailed','awarded','combinationAwarded'].forEach(k=>{data[k]=DPUtils.mergeBooleanMap(data[k],d[k]);});
+   data.mistakes=DPUtils.mergeMistakeMaps(data.mistakes,d.mistakes);
    Object.keys(data.mistakes).forEach(k=>{data.pearlFailed[k]=true;});
    ['knowledgeScore','combinationScore'].forEach(k=>{data[k]=Math.max(Number(data[k])||0,Number(d[k])||0);});
    data.stats={attempts:Math.max(Number(data.stats.attempts)||0,Number(d.stats?.attempts)||0),correct:Math.max(Number(data.stats.correct)||0,Number(d.stats?.correct)||0),wrong:Math.max(Number(data.stats.wrong)||0,Number(d.stats?.wrong)||0)};
