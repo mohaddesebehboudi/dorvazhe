@@ -16,5 +16,7 @@ jobs:
           node-version: 22
       - name: Check utility JavaScript syntax
         run: node --check js/utils.js
+      - name: Check storage adapter syntax
+        run: node --check js/storage.js
       - name: Check application runtime syntax
         run: node --check js/app.js
