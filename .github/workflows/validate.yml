@@ -1,0 +1,34 @@
+name: Validate application JavaScript
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check utility JavaScript syntax
+        run: node --check js/utils.js
+      - name: Check storage adapter syntax
+        run: node --check js/storage.js
+      - name: Check review service syntax
+        run: node --check js/review-service.js
+      - name: Check island controller syntax
+        run: node --check js/island-controller.js
+      - name: Check audio service syntax
+        run: node --check js/audio-service.js
+      - name: Check progress repository syntax
+        run: node --check js/progress-repository.js
+      - name: Check application runtime syntax
+        run: node --check js/app.js
+      - name: Test island controller behavior
+        run: node --test tests/island-controller.test.js
+      - name: Test review service behavior
+        run: node --test tests/review-service.test.js
+      - name: Test progress repository behavior
+        run: node --test tests/progress-repository.test.js
