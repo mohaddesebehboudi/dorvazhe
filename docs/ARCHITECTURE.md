@@ -11,7 +11,7 @@ The first safe boundary has been established: the 744 KB application script was 
 - `index.html`: document structure, screens, controls, and style declarations. It should not accumulate application logic.
 - `js/utils.js`: pure data helpers exposed through the small `window.DPUtils` namespace. Keep this module free of DOM, browser storage, and application-state access.
 - `js/storage.js`: browser persistence adapter exposed through `window.DPStorage`. It owns low-level JSON read/write/removal and error handling; it does not know the application data schema or mutate island state.
-- `js/progress-repository.js`: progress repository factory exposed through `window.DPProgress`. The app creates one repository for the primary progress key and uses it to load, save, and remove that record. It also owns shared operations for marking failed exercises, recording/resolving review mistakes, and awarding stage pearls. It delegates serialization and browser storage to `DPStorage`; it does not own schema normalization or island-specific completion flows.
+- `js/progress-repository.js`: progress repository factory exposed through `window.DPProgress`. The app creates one repository for the primary progress key and uses it to load, save, and remove that record. It also owns shared operations for recording attempts, correct/incorrect answers and streaks, marking failed exercises, recording/resolving review mistakes, and awarding stage pearls. It delegates serialization and browser storage to `DPStorage`; it does not own schema normalization or island-specific completion flows.
 - `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore orchestration, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
 - `games/knowledge/`: standalone knowledge mini-games. They should communicate with the host only through an explicitly documented launch/result contract; they must not reach into host implementation details.
 - `audio/`: static audio assets. Playback orchestration belongs in a dedicated audio service when extracted.
@@ -32,7 +32,7 @@ The first safe boundary has been established: the 744 KB application script was 
 
 - `js/app.js` remains a large legacy runtime with shared lexical state and tightly coupled island handlers.
 - The low-level browser persistence adapter and the primary progress repository boundary are isolated, but the application data schema, migration/normalization, scoring, review, sound, and UI responsibilities are not yet independently testable modules.
-- Island handlers and other application functions still read and mutate parts of the shared `data` object directly (including counters, completion maps, and some island-specific scores). The repository now centralizes persistence plus selected cross-island mistake/failure/pearl operations; it is not yet the exclusive API for all progress mutations or island state transitions.
+- Island handlers and other application functions still read and mutate parts of the shared `data` object directly (including counters, completion maps, and some island-specific scores). The repository now centralizes persistence, global answer statistics/streaks, and selected cross-island mistake/failure/pearl operations; it is not yet the exclusive API for all progress mutations or island state transitions.
 - Some application flows still coordinate through shared mutable state and direct DOM access.
 - The teacher-mode flag is stored in browser local storage; it is a convenience gate, not server-enforced authentication.
 - A full module split requires staged extraction with explicit interfaces and regression tests. Moving large groups of functions mechanically would risk breaking closures, event handlers, and shared state.
@@ -43,11 +43,11 @@ The first safe boundary has been established: the 744 KB application script was 
 2. Add automated syntax validation for the extracted runtime.
 3. Extract pure data/normalization utilities first (partially complete: backup merge/validation helpers now live in `js/utils.js`).
 4. Introduce a browser storage adapter (complete for the primary progress record: `js/storage.js` handles JSON read/write/removal; application schema normalization remains in `app.js`).
-5. Introduce a progress repository API (initial boundary complete: `js/progress-repository.js` owns primary progress load/save/remove and shared mistake/failure/pearl operations; `tests/progress-repository.test.js` covers these contracts).
-6. Move remaining progress mutations behind explicit repository operations incrementally; island handlers still mutate counters, completion maps, and some island-specific scores directly.
+5. Introduce a progress repository API (complete for persistence, global answer statistics/streaks, and shared mistake/failure/pearl operations; covered by `tests/progress-repository.test.js`).
+6. Move remaining progress mutations behind explicit repository operations incrementally; island handlers still own completion maps and some island-specific scores directly (in progress).
 7. Extract review orchestration to consume repository APIs only.
 8. Extract audio orchestration behind a small public interface.
-9. Extract island controllers one at a time; each controller receives dependencies instead of reading unrelated globals.
+9. Extract island controllers in cohesive groups; each controller receives dependencies instead of reading unrelated globals.
 10. Add browser-level end-to-end coverage before removing legacy compatibility paths.
 
 Each extraction should be a separate reviewable change with tests. Do not mark the architecture modular until the remaining shared-state and direct-DOM dependencies have been removed or explicitly justified.
