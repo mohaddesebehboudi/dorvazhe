@@ -20,3 +20,5 @@ jobs:
         run: node --check js/progress-repository.js
       - name: Check application runtime syntax
         run: node --check js/app.js
+      - name: Test progress repository behavior
+        run: node --test tests/progress-repository.test.js
