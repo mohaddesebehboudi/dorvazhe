@@ -70,3 +70,19 @@ test('repository marks pearl failures and prevents duplicate or failed awards', 
   assert.equal(repository.awardStagePearl(progress, 'word_2', awards, 2), false);
   assert.equal(progress.pearls, 1);
 });
+
+test('repository centralizes attempts, correct answers, wrong answers, and streaks', () => {
+  const repository = DPProgress.create(createMemoryStorage(), 'progress', () => ({}));
+  const progress = { stats: { attempts: 0, correct: 0, wrong: 0 }, streak: 0, maxStreak: 0 };
+
+  repository.recordAttempt(progress);
+  repository.recordCorrect(progress);
+  repository.recordAttempt(progress);
+  repository.recordCorrect(progress);
+  repository.recordAttempt(progress);
+  repository.recordWrong(progress);
+
+  assert.deepEqual(progress.stats, { attempts: 3, correct: 2, wrong: 1 });
+  assert.equal(progress.streak, 0);
+  assert.equal(progress.maxStreak, 2);
+});
