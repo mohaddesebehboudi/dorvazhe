@@ -1,4 +1,4 @@
-/* Progress repository: application-level persistence boundary. */
+/* Progress repository: persistence and shared progress operations. */
 (function (global) {
   'use strict';
 
@@ -23,6 +23,33 @@
       },
       remove() {
         return storage.remove(key);
+      },
+      markPearlFailure(progress, exerciseKey) {
+        if (!progress.pearlFailed || typeof progress.pearlFailed !== 'object') {
+          progress.pearlFailed = {};
+        }
+        progress.pearlFailed[exerciseKey] = true;
+      },
+      recordMistake(progress, exerciseKey, timestamp = Date.now()) {
+        if (!progress.mistakes || typeof progress.mistakes !== 'object') {
+          progress.mistakes = {};
+        }
+        const item = progress.mistakes[exerciseKey] ||
+          (progress.mistakes[exerciseKey] = { count: 0, reviewCorrect: 0 });
+        item.count = Math.max(0, Number(item.count) || 0) + 1;
+        item.last = timestamp;
+      },
+      resolveMistake(progress, exerciseKey) {
+        const item = progress.mistakes && progress.mistakes[exerciseKey];
+        if (!item) return;
+        item.reviewCorrect = Math.max(0, Number(item.reviewCorrect) || 0) + 1;
+        if (item.reviewCorrect >= 2) delete progress.mistakes[exerciseKey];
+      },
+      awardStagePearl(progress, exerciseKey, awards, index) {
+        if (progress.pearlFailed[exerciseKey] || awards[index]) return false;
+        awards[index] = true;
+        progress.pearls++;
+        return true;
       }
     });
   }
