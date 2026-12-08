@@ -162,10 +162,10 @@ data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
 function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);if(!progressRepository.save(data))toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.');updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
-function markPearlFailure(key){data.pearlFailed[key]=true;playIslandEffect('wrong');}
-function recordReviewMistake(key){const item=data.mistakes[key]||(data.mistakes[key]={count:0,reviewCorrect:0});item.count=Math.max(0,Number(item.count)||0)+1;item.last=Date.now();}
-function resolveReviewMistake(key){const item=data.mistakes[key];if(!item)return;item.reviewCorrect=Math.max(0,Number(item.reviewCorrect)||0)+1;if(item.reviewCorrect>=2)delete data.mistakes[key];}
-function awardStagePearl(key,awards,index){if(data.pearlFailed[key]||awards[index])return false;awards[index]=true;data.pearls++;return true;}
+function markPearlFailure(key){progressRepository.markPearlFailure(data,key);playIslandEffect('wrong');}
+function recordReviewMistake(key){progressRepository.recordMistake(data,key);}
+function resolveReviewMistake(key){progressRepository.resolveMistake(data,key);}
+function awardStagePearl(key,awards,index){return progressRepository.awardStagePearl(data,key,awards,index);}
 
 function closeProfileMenu(){$('profileMenu').classList.remove('open');$('profileToggle').setAttribute('aria-expanded','false')}
 let deferredInstallPrompt=null;
