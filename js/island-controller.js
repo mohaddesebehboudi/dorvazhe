@@ -1,0 +1,5 @@
+(function(g){'use strict';
+const DEFAULT_RULES=Object.freeze({knowledge:null,combinations:{key:'knowledgeCompleted',label:'جزیره دانایی'},active:{key:'combinationCompleted',label:'جزیره ترکیب‌ها'},sentences:{key:'completed',label:'جزیره واژه‌سازی'},soon:{key:'sentenceCompleted',label:'جزیره جمله‌سازی'}});
+function create(d){const rules=d.rules||DEFAULT_RULES,renderers=d.renderers||{};function completedStages(key){const p=d.getProgress(key);return p&&typeof p==='object'?Object.values(p).filter(Boolean).length:0;}function isUnlocked(island){const rule=rules[island];return !!d.isTeacher()||!rule||!rule.key||completedStages(rule.key)>=10;}function open(island){const rule=rules[island];if(!isUnlocked(island)){d.toast('اول باید ۱۰ مرحله از «'+rule.label+'» رو کامل کنی تا این جزیره باز بشه!');return false;}d.playAudio?.(island);const render=renderers[island];if(typeof render!=='function')return false;render();return true;}function bind(elements){Array.from(elements||[]).forEach(button=>{button.onclick=()=>open(button.dataset.island);});}return Object.freeze({bind,open,isUnlocked,completedStages,rules});}
+g.DPIslands=Object.freeze({create,DEFAULT_RULES});
+})(window);
