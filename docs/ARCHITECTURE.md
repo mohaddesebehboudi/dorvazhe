@@ -11,7 +11,8 @@ The first safe boundary has been established: the 744 KB application script was 
 - `index.html`: document structure, screens, controls, and style declarations. It should not accumulate application logic.
 - `js/utils.js`: pure data helpers exposed through the small `window.DPUtils` namespace. Keep this module free of DOM, browser storage, and application-state access.
 - `js/storage.js`: browser persistence adapter exposed through `window.DPStorage`. It owns low-level JSON read/write/removal and error handling; it does not know the application data schema or mutate island state.
-- `js/review-service.js`: pure mistake indexing, testable shuffle, and queue consumption through `window.DPReview`. Review screens, island launch handlers, and random-review UI remain in `app.js` because they depend on legacy lexical state and the DOM.
+- `js/island-controller.js`: injected island navigation, unlock policy, and renderer dispatch via `window.DPIslands`; no direct dependency on application data or DOM globals.
+- `js/review-service.js`: mistake indexing, review-tab/list rendering, random-review queue lifecycle, and routing through injected callbacks via `window.DPReview`. Exercise-specific startup remains injected from the host.
 - `js/audio-service.js`: Web Audio synthesis, sound preference persistence, shared effects, and ambient lifecycle through `window.DPAudio`. DOM controls and the embedded knowledge sound-game bridge remain in `app.js`.
 - `js/progress-repository.js`: progress repository factory exposed through `window.DPProgress`. The app creates one repository for the primary progress key and uses it to load, save, and remove that record. It also owns shared operations for recording attempts, correct/incorrect answers and streaks, marking failed exercises, recording/resolving review mistakes, and awarding stage pearls. It delegates serialization and browser storage to `DPStorage`; it does not own schema normalization or island-specific completion flows.
 - `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore orchestration, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
@@ -47,9 +48,9 @@ The first safe boundary has been established: the 744 KB application script was 
 4. Introduce a browser storage adapter (complete for the primary progress record: `js/storage.js` handles JSON read/write/removal; application schema normalization remains in `app.js`).
 5. Introduce a progress repository API (complete for persistence, global answer statistics/streaks, and shared mistake/failure/pearl operations; covered by `tests/progress-repository.test.js`).
 6. Move remaining progress mutations behind explicit repository operations incrementally; island handlers still own completion maps and some island-specific scores directly (in progress).
-7. Extract pure review data/queue operations behind `DPReview` (complete); DOM/island orchestration remains legacy-bound and is not claimed as fully extracted.
+7. Extract review UI, queue lifecycle, and routing behind `DPReview` (complete); exercise-specific startup remains injected from the host.
 8. Extract island audio synthesis and preference/lifecycle management behind `DPAudio` (complete); the embedded knowledge sound-game UI bridge remains in the host.
-9. Extract island controllers in cohesive groups; each controller receives dependencies instead of reading unrelated globals.
+9. Extract island navigation/unlock controller behind `DPIslands` (navigation complete); island-specific exercise state and rendering remain to be decomposed into further controllers.
 10. Add browser-level end-to-end coverage before removing legacy compatibility paths.
 
 Each extraction should be a separate reviewable change with tests. Do not mark the architecture modular until the remaining shared-state and direct-DOM dependencies have been removed or explicitly justified.
