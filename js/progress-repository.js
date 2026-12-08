@@ -32,6 +32,7 @@
         if (!progress.stats || typeof progress.stats !== 'object') progress.stats = {};
         progress.stats.correct = Math.max(0, Number(progress.stats.correct) || 0) + 1;
         progress.streak = Math.max(0, Number(progress.streak) || 0) + 1;
+        progress.maxStreak = Math.max(Number(progress.maxStreak) || 0, progress.streak);
       },
       recordWrong(progress) {
         if (!progress.stats || typeof progress.stats !== 'object') progress.stats = {};
