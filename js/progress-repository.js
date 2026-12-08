@@ -24,6 +24,20 @@
       remove() {
         return storage.remove(key);
       },
+      recordAttempt(progress) {
+        if (!progress.stats || typeof progress.stats !== 'object') progress.stats = {};
+        progress.stats.attempts = Math.max(0, Number(progress.stats.attempts) || 0) + 1;
+      },
+      recordCorrect(progress) {
+        if (!progress.stats || typeof progress.stats !== 'object') progress.stats = {};
+        progress.stats.correct = Math.max(0, Number(progress.stats.correct) || 0) + 1;
+        progress.streak = Math.max(0, Number(progress.streak) || 0) + 1;
+      },
+      recordWrong(progress) {
+        if (!progress.stats || typeof progress.stats !== 'object') progress.stats = {};
+        progress.stats.wrong = Math.max(0, Number(progress.stats.wrong) || 0) + 1;
+        progress.streak = 0;
+      },
       markPearlFailure(progress, exerciseKey) {
         if (!progress.pearlFailed || typeof progress.pearlFailed !== 'object') {
           progress.pearlFailed = {};
