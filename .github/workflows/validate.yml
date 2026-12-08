@@ -16,5 +16,7 @@ jobs:
         run: node --check js/utils.js
       - name: Check storage adapter syntax
         run: node --check js/storage.js
+      - name: Check progress repository syntax
+        run: node --check js/progress-repository.js
       - name: Check application runtime syntax
         run: node --check js/app.js
