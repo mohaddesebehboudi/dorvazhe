@@ -61,7 +61,7 @@
         if (item.reviewCorrect >= 2) delete progress.mistakes[exerciseKey];
       },
       awardStagePearl(progress, exerciseKey, awards, index) {
-        if (progress.pearlFailed[exerciseKey] || awards[index]) return false;
+        if (!awards || typeof awards !== 'object' || progress.pearlFailed?.[exerciseKey] || awards[index]) return false;
         awards[index] = true;
         progress.pearls++;
         return true;
