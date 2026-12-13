@@ -1,4 +1,4 @@
-const CACHE_NAME='daryaye-parsi-pwa-v20';
+const CACHE_NAME='daryaye-parsi-pwa-v21';
 const APP_SHELL=[
  './',
  './index.html',
