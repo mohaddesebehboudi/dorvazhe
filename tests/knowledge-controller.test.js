@@ -11,7 +11,7 @@ const elements=new Map();
 global.window=global;
 global.location={origin:'https://example.test'};
 global.addEventListener=()=>{};
-global.document={body:new Element(),getElementById(id){if(!elements.has(id))elements.set(id,new Element());return elements.get(id);},querySelectorAll(){return [];}};
+global.document={body:new Element(),addEventListener(){},getElementById(id){if(!elements.has(id))elements.set(id,new Element());return elements.get(id);},querySelectorAll(){return [];}};
 require('../js/knowledge-controller.js');
 
 function setup(){
