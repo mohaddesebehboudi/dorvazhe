@@ -6,7 +6,7 @@ const $=d.$,document=d.document,fa=d.fa,esc=d.esc,toast=d.toast,show=d.show,save
 const progressRepository=d.progressRepository,markPearlFailure=d.markPearlFailure;
 const recordReviewMistake=d.recordReviewMistake,resolveReviewMistake=d.resolveReviewMistake;
 const awardStagePearl=d.awardStagePearl,rainReward=d.rainReward,playIslandEffect=d.playIslandEffect;
-const renderReview=d.renderReview,reviewController=d.reviewController;
+const renderReview=d.renderReview,getReviewController=()=>d.getReviewController?d.getReviewController():d.reviewController;
 
 let combinationIndex=0,combinationReviewMode=false;
 let combinationChosen=new Set();
@@ -377,7 +377,7 @@ $('combinationCheck').onclick=checkCombination;
 
 $('combinationNext').onclick=nextCombinationStage;
 
-$('backCombinationStages').onclick=()=>{if(d.getRandomReviewMode()){d.setRandomReviewMode(false);d.setBonusReviewActive(false);reviewController.cancelRandom();document.body.classList.remove('random-review-active');renderReview();show('review');}else if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
+$('backCombinationStages').onclick=()=>{if(d.getRandomReviewMode()){d.setRandomReviewMode(false);d.setBonusReviewActive(false);getReviewController().cancelRandom();document.body.classList.remove('random-review-active');renderReview();show('review');}else if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
       // ===============================
 
 function prepareBonusReview(){combinationReviewMode=true;combinationSolved=false;combinationAttempts=0;}
