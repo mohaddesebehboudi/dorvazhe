@@ -45,6 +45,16 @@ The first safe boundary has been established: the 744 KB application script was 
 - The teacher-mode flag is stored in browser local storage; it is a convenience gate, not server-enforced authentication.
 - A full module split requires staged extraction with explicit interfaces and regression tests. Moving large groups of functions mechanically would risk breaking closures, event handlers, and shared state.
 
+## Integration validation
+
+The CI workflow runs syntax checks for every runtime module, unit tests for the island controllers and shared repositories/services, and integration-contract tests that verify:
+- every local JavaScript script referenced by the HTML shell exists and is included in the Service Worker app-shell cache;
+- dependency scripts load before the application composition root;
+- the composition root instantiates each extracted controller/service API;
+- the Service Worker uses a versioned cache key.
+
+These checks validate static wiring and module contracts. They do not replace a real-browser end-to-end pass across touch, drag-and-drop, audio, offline installation/update, and the full student/teacher journeys. That browser acceptance pass remains a pre-release check.
+
 ## Safe extraction sequence
 
 1. Establish the HTML/runtime boundary (this change).
