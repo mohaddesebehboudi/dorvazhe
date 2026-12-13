@@ -369,7 +369,7 @@ const combinationController=window.DPCombination.create({
  $:id=>$(id),document,fa,esc,toast,show,save,
  isTeacher:()=>teacherMode,progressRepository,markPearlFailure,
  recordReviewMistake,resolveReviewMistake,awardStagePearl,rainReward,playIslandEffect,
- renderReview,reviewController,
+ renderReview,getReviewController:()=>reviewController,
  getBonusReviewActive:()=>bonusReviewActive,setBonusReviewActive:value=>{bonusReviewActive=value;},
  getRandomReviewMode:()=>randomReviewMode,setRandomReviewMode:value=>{randomReviewMode=value;}
 });
