@@ -38,6 +38,7 @@ jobs:
             page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
             page.on('requestfailed', r => errors.push('REQUEST FAILED: ' + r.url() + ' ' + r.failure()?.errorText));
             try {
+              await page.addInitScript(() => localStorage.setItem('daryayeParsi_progress', JSON.stringify({name:'Browser test'})));
               await page.goto('http://127.0.0.1:8765/index.html', {waitUntil:'networkidle'});
               await page.waitForTimeout(1000);
               console.log('Initial screen:', await page.locator('.screen.active').first().getAttribute('id'));
@@ -53,7 +54,7 @@ jobs:
                 soon:'spellingStages'
               })) {
                 await page.locator('#home').evaluate(el => el.classList.add('active'));
-                await page.locator('[data-island="' + island + '"]').evaluate(b => b.click());
+                await page.locator('[data-island="' + island + '"]').click();
                 await page.waitForTimeout(100);
                 const active = await page.locator('.screen.active').first().getAttribute('id');
                 console.log('CLICK', island, '=>', active, 'expected', expected);
