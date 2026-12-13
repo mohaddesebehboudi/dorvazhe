@@ -235,9 +235,8 @@ $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn
 // جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
 const spellingWords=['آب'];
 // شناسهٔ واژهٔ املایی ثابت می‌ماند؛ برای درج در میانه فقط این ترتیب را تغییر بده.
-const spellingStageOrder=Array.from({length:spellingWords.length},(_,i)=>i);
-function spellingStageDisplayIndex(stageId){return spellingStageOrder.indexOf(stageId);}
-let spellingIndex=0,spellingSolved=false,spellingAttempts=0,spellingReviewMode=false;
+const spellingController=window.DPSpelling.create({words:spellingWords,getCompleted:()=>data.spellingCompleted||{},isTeacher:()=>teacherMode});
+const spellingStageOrder=spellingController.stageOrder();
 function renderSpellingStages(){
   $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${(teacherMode||displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]))?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
   document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
@@ -245,7 +244,7 @@ function renderSpellingStages(){
 const spellingAudio=new Audio('audio/ab.mp3');
 spellingAudio.preload='auto';
 function speakSpellingWord(){
-  if(spellingIndex!==0)return;
+  if(spellingController.current()!==0)return;
   spellingAudio.pause();
   spellingAudio.currentTime=0;
   $('spellingFeedback').textContent='';
@@ -256,7 +255,7 @@ function speakSpellingWord(){
   });
 }
 function updateSpellingIslandProgress(){
-  const displayIndex=spellingStageDisplayIndex(spellingIndex);
+  const displayIndex=spellingController.displayIndex(spellingController.current());
   const percent=Math.round((spellingStageOrder.length?(displayIndex+1)/spellingStageOrder.length:0)*100);
   $('spellingProgressBar').style.width=percent+'%';
   $('spellingProgressBar').setAttribute('aria-valuenow',String(percent));
@@ -264,34 +263,32 @@ function updateSpellingIslandProgress(){
   $('spellingProgressBar').setAttribute('aria-valuemax','100');
 }
 function startSpelling(i,review=false){
-  const displayIndex=spellingStageDisplayIndex(i);
-  const unlocked=displayIndex===0||(displayIndex>0&&spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]));
-  if(!unlocked&&!review&&!teacherMode){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
-  spellingIndex=i;spellingReviewMode=review;spellingSolved=false;spellingAttempts=0;
+  const displayIndex=spellingController.displayIndex(i);
+  if(!spellingController.start(i,review)){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
   $('spellingStageLabel').textContent='مرحله '+fa(displayIndex+1);
   $('spellingPearls').textContent=fa(data.pearls);
   updateSpellingIslandProgress();
   $('spellingAnswer').value='';
-  $('spellingAnswer').disabled=spellingSolved;
-  $('spellingFeedback').textContent=spellingSolved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
-  $('spellingFeedback').className='feedback'+(spellingSolved?' good':'');
-  $('spellingActions').classList.toggle('hidden',spellingSolved);
-  $('spellingSuccessActions').classList.toggle('hidden',!spellingSolved);
-  $('spellingBackDone').textContent=spellingReviewMode?'بازگشت به مرور اشتباهات':'بازگشت به مرحله‌ها';
+  $('spellingAnswer').disabled=spellingController.isSolved();
+  $('spellingFeedback').textContent=spellingController.isSolved()?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
+  $('spellingFeedback').className='feedback'+(spellingController.isSolved()?' good':'');
+  $('spellingActions').classList.toggle('hidden',spellingController.isSolved());
+  $('spellingSuccessActions').classList.toggle('hidden',!spellingController.isSolved());
+  $('spellingBackDone').textContent=spellingController.isReviewMode()?'بازگشت به مرور اشتباهات':'بازگشت به مرحله‌ها';
   show('spellingGame');
-  $('spellingFeedback').textContent=spellingSolved?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
+  $('spellingFeedback').textContent=spellingController.isSolved()?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
 }
 function checkSpelling(){
-  if(spellingSolved)return;
+  if(spellingController.isSolved())return;
   const typed=normalizeWord($('spellingAnswer').value);
   if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
   progressRepository.recordAttempt(data);
-  if(typed===normalizeWord(spellingWords[spellingIndex])){
-    spellingSolved=true;progressRepository.recordCorrect(data);
-    if(spellingReviewMode){resolveReviewMistake('spelling_'+spellingIndex);}
-    else if(!data.spellingCompleted[spellingIndex]){
-      data.spellingCompleted[spellingIndex]=true;
-      if(!data.spellingAwarded[spellingIndex]){data.spellingAwarded[spellingIndex]=true;data.pearls++;}
+  if(typed===normalizeWord(spellingWords[spellingController.current()])){
+    spellingController.markSolved();progressRepository.recordCorrect(data);
+    if(spellingController.isReviewMode()){resolveReviewMistake('spelling_'+spellingController.current());}
+    else if(!data.spellingCompleted[spellingController.current()]){
+      data.spellingCompleted[spellingController.current()]=true;
+      if(!data.spellingAwarded[spellingController.current()]){data.spellingAwarded[spellingController.current()]=true;data.pearls++;}
     }
     save();$('spellingPearls').textContent=fa(data.pearls);
     $('spellingAnswer').disabled=true;
@@ -300,7 +297,7 @@ function checkSpelling(){
     $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
     rainReward();renderSpellingStages();
   }else{
-    markPearlFailure('spelling_'+spellingIndex);progressRepository.recordWrong(data);if(spellingReviewMode||spellingAttempts===0)recordReviewMistake('spelling_'+spellingIndex);spellingAttempts++;save();
+    markPearlFailure('spelling_'+spellingController.current());progressRepository.recordWrong(data);if(spellingController.isReviewMode()||spellingController.attempts()===0)recordReviewMistake('spelling_'+spellingController.current());spellingController.recordAttempt();save();
     $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
     $('spellingFeedback').className='feedback soft';
   }
@@ -309,8 +306,8 @@ $('spellingListen').onclick=speakSpellingWord;
 $('spellingCheck').onclick=checkSpelling;
 $('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
 $('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
-$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
-$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingReviewMode){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellingController.isReviewMode()){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
+$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingController.isReviewMode()){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
 $('spellingRepeat').onclick=speakSpellingWord;
 
 const wordStageOrder=Array.from({length:stages.length},(_,i)=>i);
