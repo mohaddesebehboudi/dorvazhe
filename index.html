@@ -697,6 +697,113 @@ button,input{touch-action:manipulation}
  .game-actions .action{padding:10px 12px}
  .knowledge-choice-grid{gap:7px}
 }
+
+/* ارتقای گرافیکی جزیره املا؛ هویت کتابخانه جادویی حفظ می‌شود */
+body.spelling-library-world{
+  background:
+    radial-gradient(ellipse at 50% 0%,#66518d 0,transparent 42%),
+    radial-gradient(ellipse at 8% 78%,#123c59 0,transparent 42%),
+    linear-gradient(155deg,#11152f 0%,#252044 48%,#102d40 100%);
+  background-attachment:fixed;
+}
+body.spelling-library-world .main{position:relative;isolation:isolate}
+body.spelling-library-world .main:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.38;
+  background-image:radial-gradient(2px 2px at 12% 18%,#fff5c8 98%,transparent),radial-gradient(3px 3px at 78% 28%,#a8f3ff 98%,transparent),radial-gradient(2px 2px at 42% 72%,#f6d5ff 98%,transparent),radial-gradient(2px 2px at 91% 84%,#ffe8a6 98%,transparent);
+  background-size:190px 170px;animation:spellStardust 18s linear infinite alternate;
+}
+@keyframes spellStardust{to{transform:translate3d(0,-12px,0);opacity:.65}}
+body.spelling-library-world #spellingStages .card,
+body.spelling-library-world #spellingGame .spelling-card{
+  border:1px solid #f3d48b99;border-radius:30px;
+  background:linear-gradient(145deg,#30264ff5,#172b43f5 72%,#1d2341f5);
+  box-shadow:0 18px 42px #050817a8,inset 0 2px 0 #ffffff20,inset 0 -8px 18px #080d2538;
+}
+body.spelling-library-world .library-banner{
+  min-height:132px;border:1px solid #f5d995;
+  border-radius:25px;
+  background:radial-gradient(ellipse at 12% 0%,#8c6ab655,transparent 45%),linear-gradient(120deg,#594078,#24475b 72%,#3c2b54);
+  box-shadow:0 8px 0 #17152e,0 14px 28px #080b2580,inset 0 2px 0 #ffffff35;
+}
+body.spelling-library-world .library-banner:after{
+  content:"✦  ✧  ✦";position:absolute;left:18px;bottom:9px;color:#ffe7a4;
+  letter-spacing:12px;font-size:17px;text-shadow:0 0 12px #ffd879;
+}
+body.spelling-library-world .library-arch{
+  min-height:205px;border:2px solid #f0cf87;border-radius:28px;
+  background:radial-gradient(ellipse at 50% 25%,#8d71b0 0,#44365f 42%,#172c45 100%);
+  box-shadow:0 8px 0 #11162d,0 15px 28px #05091d99,inset 0 2px 0 #fff6d955,inset 0 -15px 25px #0a102c88;
+}
+body.spelling-library-world .library-arch:before{
+  border-width:11px;border-color:#e4bd70;
+  box-shadow:inset 0 0 0 3px #fff0bd66,0 0 28px #f4d18466,0 0 0 5px #34264d;
+}
+body.spelling-library-world .library-orb{font-size:38px;color:#fff0a8;text-shadow:0 0 10px #fff,0 0 28px #ffd66d}
+body.spelling-library-world .library-book{font-size:88px;filter:drop-shadow(0 8px 5px #080b28) drop-shadow(0 0 18px #f6d47c);animation:spellBookFloat 3s ease-in-out infinite}
+@keyframes spellBookFloat{50%{transform:translateY(-8px) rotate(-3deg)}}
+body.spelling-library-world .library-caption{font-size:16px;padding:5px 18px;border:1px solid #f2d18a88;border-radius:20px;background:#1a2039bb;box-shadow:0 3px 10px #05091d77}
+body.spelling-library-world #spellingStages .stage{
+  position:relative;min-height:94px;border:1px solid #f4d48e;border-radius:22px;
+  color:#fff2c9;background:linear-gradient(145deg,#7560a0 0%,#43345f 48%,#1d4056 100%);
+  box-shadow:0 7px 0 #14162e,0 11px 18px #05091f88,inset 0 2px 0 #ffffff55,inset 0 -5px 9px #0c183b88;
+  text-shadow:0 2px 4px #17132f;transition:transform .18s,filter .18s,box-shadow .18s;
+}
+body.spelling-library-world #spellingStages .stage:before{
+  content:"✧";display:block;color:#ffe8a0;font-size:19px;line-height:1.2;text-shadow:0 0 10px #ffe08a;
+}
+body.spelling-library-world #spellingStages .stage:not(:disabled):hover{transform:translateY(-4px);filter:brightness(1.13);box-shadow:0 10px 0 #14162e,0 16px 22px #05091f99,inset 0 2px 0 #ffffff66}
+body.spelling-library-world #spellingStages .stage.done{
+  background:linear-gradient(145deg,#3b9b86,#17665f 65%,#174653);
+  border-color:#a7f2ce;box-shadow:0 7px 0 #123b43,0 10px 18px #05091f88,inset 0 2px 0 #ffffff66;
+}
+body.spelling-library-world #spellingStages .stage:disabled{filter:saturate(.65) brightness(.78)}
+body.spelling-library-world #spellingGame .subhead{color:#ffe9b0}
+body.spelling-library-world #spellingGame .progressline{height:15px;border:1px solid #f5d99566;border-radius:30px;background:#0d1832;box-shadow:inset 0 3px 6px #05091d}
+body.spelling-library-world #spellingGame .progressline>i{border-radius:30px;background:linear-gradient(90deg,#6fe0c5,#a8e8f4,#ffe18b);box-shadow:0 0 14px #9df4e6}
+body.spelling-library-world #spellingGame .prompt{font-size:clamp(18px,3vw,23px);line-height:1.8;color:#fff0c8}
+body.spelling-library-world .spell-listen{
+  position:relative;overflow:hidden;min-height:126px;border:2px solid #ffe6a1;border-radius:28px;
+  color:#fff4ce;background:radial-gradient(circle at 50% 12%,#a88bd0 0,#68528e 38%,#30284f 78%);
+  box-shadow:0 8px 0 #17152f,0 13px 25px #05091f99,inset 0 2px 0 #ffffff66,inset 0 -8px 15px #16132f88;
+  transition:transform .16s,filter .16s;
+}
+body.spelling-library-world .spell-listen:before{
+  content:"";position:absolute;inset:7px;border:1px solid #fff0c566;border-radius:21px;pointer-events:none;
+}
+body.spelling-library-world .spell-listen:after{
+  content:"";position:absolute;width:125px;height:125px;border-radius:50%;top:-75px;left:-32px;
+  background:#ffffff20;filter:blur(2px);pointer-events:none;
+}
+body.spelling-library-world .spell-listen span{font-size:38px;filter:drop-shadow(0 4px 3px #17132f);text-shadow:0 0 14px #fff0a0}
+body.spelling-library-world .spell-listen b{font-size:20px;text-shadow:0 2px 4px #21163d}
+body.spelling-library-world .spell-listen small{color:#f3e5ff}
+body.spelling-library-world .spell-listen:hover{transform:translateY(-3px);filter:brightness(1.12)}
+body.spelling-library-world .spell-listen:active{transform:translateY(3px);box-shadow:0 4px 0 #17152f,0 8px 15px #05091f99}
+body.spelling-library-world .spell-label{color:#ffe9b5;font-size:16px}
+body.spelling-library-world .spelling-input{
+  width:min(100%,500px);min-height:62px;border:2px solid #f0cf87;border-radius:19px;
+  color:#3e2d50;background:linear-gradient(180deg,#fff9e8,#f2dfb8);
+  box-shadow:inset 0 3px 7px #8a653333,0 6px 0 #17162f,0 10px 18px #05091f66;
+  font-size:clamp(23px,5vw,30px);letter-spacing:1px;transition:box-shadow .18s,border-color .18s;
+}
+body.spelling-library-world .spelling-input:focus{outline:none;border-color:#fff0a9;box-shadow:0 0 0 4px #f8d98b33,inset 0 3px 7px #8a653333,0 6px 0 #17162f,0 0 22px #f4d18466}
+body.spelling-library-world #spellingGame .action{
+  min-height:48px;border-radius:17px;transition:transform .16s,filter .16s;
+}
+body.spelling-library-world #spellingGame .action:hover{transform:translateY(-2px);filter:brightness(1.1)}
+body.spelling-library-world #spellingGame .action.primary{background:linear-gradient(145deg,#fff1b8,#e6b95e);box-shadow:0 5px 0 #81562d,0 8px 16px #05091f77,inset 0 2px 0 #fff9d8}
+body.spelling-library-world #spellingGame .feedback{min-height:42px;font-size:17px;text-shadow:0 1px 5px #11132f}
+@media(max-width:600px){
+ body.spelling-library-world #spellingStages .stage{min-height:82px;border-radius:18px}
+ body.spelling-library-world .library-arch{min-height:174px}
+ body.spelling-library-world .library-book{font-size:72px}
+ body.spelling-library-world .spell-listen{min-height:116px}
+ body.spelling-library-world .spelling-input{min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ body.spelling-library-world .library-book,body.spelling-library-world .main:before{animation:none}
+}
+
 </style>
 </head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body>
