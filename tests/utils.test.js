@@ -25,3 +25,8 @@ test('backup validation accepts supported envelopes and rejects invalid payloads
  assert.equal(DPUtils.isValidBackup({app:'DaryayeParsi',schema:99,data:{stats:{attempts:1}}}),false);
  assert.equal(DPUtils.isValidBackup({app:'DaryayeParsi',schema:2,data:{}}),false);
 });
+
+test('word normalization preserves Persian canonical letters and removes diacritics and spacing',()=>{
+ assert.equal(DPUtils.normalizeWord(' كِتاب  ي '),'کتاب ی');
+ assert.equal(DPUtils.normalizeWord('می‌خواهم'),'میخواهم');
+});
