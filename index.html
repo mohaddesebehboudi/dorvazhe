@@ -665,6 +665,20 @@ body.alchemy-world .progressline{background:#ffffff1c}body.alchemy-world .progre
 
 /* مرور تصادفی فقط تمرین‌های مستقل را نمایش می‌دهد. */
 body.random-review-active #knowledgeGame .progressline,body.random-review-active #combinationGame .progressline{display:none!important;}
+
+/* Fix: make map island hit areas reliably tappable on touch devices */
+#mapWorld > .island {
+  position: absolute;
+  z-index: 30;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#mapWorld > .island:focus-visible {
+  outline: 4px solid #ffcf54;
+  outline-offset: 3px;
+}
+
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
