@@ -213,7 +213,7 @@ $('teacherModeBtn').onclick=()=>{
     $('teacherModeBtn').textContent='🔓 خروج از حالت معلم';
     toast('حالت معلم فعال شد؛ ورود برای دفعات بعد در همین مرورگر حفظ می‌شود.');
   }
-  renderStages();renderSentenceStages();renderCombinationStages();renderKnowledgeStages();renderSpellingStages();
+  renderStages();renderSentenceStages();renderCombinationStages();renderKnowledgeStages();spellingController.renderStages();
 };
 
 // Island navigation is delegated to the injected island-controller module.
@@ -227,7 +227,7 @@ const islandController=window.DPIslands.create({
   sentences:()=>{renderSentenceStages();show('sentenceStages');},
   combinations:()=>{renderCombinationStages();show('combinationStages');},
   knowledge:()=>{renderKnowledgeStages();show('knowledgeStages');},
-  soon:()=>{renderSpellingStages();show('spellingStages');}
+  soon:()=>{spellingController.renderStages();show('spellingStages');}
  }
 });
 islandController.bind(document.querySelectorAll('[data-island]'));
@@ -1418,7 +1418,7 @@ function startMistakeReviewItem(key){
  if(key.startsWith('sentence_'))startSentence(i,true);
  else if(key.startsWith('combination_'))startCombinationStage(i,true);
  else if(key.startsWith('knowledge_'))startKnowledgeStage(Math.max(0,knowledgeStageOrder.indexOf(i)),true,i);
- else if(key.startsWith('spelling_'))startSpelling(i,true);
+ else if(key.startsWith('spelling_'))spellingController.start(i,true);
  else startStage(i,true);
 }
 function startReviewItem(key){reviewController.startItem(key);}
