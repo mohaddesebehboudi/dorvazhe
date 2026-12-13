@@ -107,7 +107,6 @@ function create(deps){
  $('knowledgeNext').onclick=next;
  $('knowledgeRetry').onclick=retry;
  $('backKnowledgeStages').onclick=back;
- doc.addEventListener('message',()=>{});
  g.addEventListener('message',event=>{
   const frame=$('knowledgeExternalFrame');
   if(event.origin!==g.location.origin||!frame||event.source!==frame.contentWindow||!event.data||locked)return;
