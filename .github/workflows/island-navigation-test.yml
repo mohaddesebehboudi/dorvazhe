@@ -68,7 +68,7 @@ jobs:
             } finally { await browser.close(); }
           })();
           EOF
-          node /tmp/island-test.cjs
+          NODE_PATH="$GITHUB_WORKSPACE/node_modules" node /tmp/island-test.cjs
       - name: Upload failure screenshot
         if: failure()
         uses: actions/upload-artifact@v4
