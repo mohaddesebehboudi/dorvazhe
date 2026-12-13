@@ -221,5 +221,13 @@ $('nextBtn').onclick = () => {
 
 $('backStages').onclick = () => {if(reviewMode){renderReview();show('review');}else{renderStages();show('stages');}};
       
+function renderStages(){
+ $('stageList').innerHTML=wordStageOrder.map((stageId,displayIndex)=>{
+  const done=!!data.completed[stageId];
+  const unlocked=d.isTeacher()||displayIndex===0||wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
+  return `<button class="stage ${done?'done':''}" data-stage="${stageId}" ${unlocked?'':'disabled'}>${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(displayIndex+1)}</button>`;
+ }).join('');
+ document.querySelectorAll('[data-stage]:not(:disabled)').forEach(button=>{button.onclick=()=>startStage(Number(button.dataset.stage));});
+}
 return Object.freeze({renderStages,startStage,stageIndex:()=>current,isReviewMode:()=>reviewMode,isSolved:()=>success,attempts:()=>attempts});
 }g.DPWordBuilding=Object.freeze({create});})(window);
