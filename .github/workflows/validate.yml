@@ -20,6 +20,8 @@ jobs:
         run: node --check js/review-service.js
       - name: Check island controller syntax
         run: node --check js/island-controller.js
+      - name: Check spelling controller syntax
+        run: node --check js/spelling-controller.js
       - name: Check audio service syntax
         run: node --check js/audio-service.js
       - name: Check progress repository syntax
@@ -28,6 +30,8 @@ jobs:
         run: node --check js/app.js
       - name: Test island controller behavior
         run: node --test tests/island-controller.test.js
+      - name: Test spelling controller behavior
+        run: node --test tests/spelling-controller.test.js
       - name: Test review service behavior
         run: node --test tests/review-service.test.js
       - name: Test progress repository behavior
