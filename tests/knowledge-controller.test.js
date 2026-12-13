@@ -43,7 +43,8 @@ test('knowledge stages render and unlock sequentially',()=>{
 });
 
 test('starting a stage initializes state and dispatches its exercise renderer',()=>{
- const {controller,calls}=setup();
+ const {controller,calls,data}=setup();
+ data.knowledgeCompleted[0]=true;
  assert.equal(controller.startStage(1),true);
  assert.equal(controller.currentStage(),1);
  assert.equal(controller.displayIndex(),1);
