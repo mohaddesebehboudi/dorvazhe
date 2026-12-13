@@ -25,7 +25,7 @@ function normalizeWord(s){
   .replace(/\\u0640/g, '')
   .replace(/[\\u064B-\\u065F\\u0670]/g, '')
   .replace(/[\\u200C\\u200D]/g, '')
-  .replace(/\\s+/g, '')
+  .replace(/\s+/g, '')
   .replace(/[يى]/g, 'ی')
   .replace(/ك/g, 'ک');
 }
