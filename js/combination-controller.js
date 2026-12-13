@@ -44,7 +44,7 @@ function renderCombinationStages(){
   $('combinationStageList').innerHTML=combinationStageOrder.map((stageId,displayIndex)=>{
     const round=combinationRounds[stageId];
     let done=!!data.combinationCompleted[stageId];
-    let unlocked=teacherMode||displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
+    let unlocked=d.isTeacher()||displayIndex===0||combinationStageOrder.slice(0,displayIndex).every(id=>!!data.combinationCompleted[id]);
     return `<button class="stage ${done?'done':''}" data-combination-stage="${stageId}" ${unlocked?'':'disabled'}>
       ${done?'🦪':unlocked?'🧪':'🔒'} آزمایش ${fa(displayIndex+1)}
     </button>`;
@@ -382,9 +382,6 @@ $('backCombinationStages').onclick=()=>{if(d.getRandomReviewMode()){d.setRandomR
       // ===============================
 
 function prepareBonusReview(){combinationReviewMode=true;combinationSolved=false;combinationAttempts=0;}
-$('combinationCheck').onclick=checkCombination;
-$('combinationNext').onclick=nextCombinationStage;
-$('backCombinationStages').onclick=()=>{if(d.getRandomReviewMode()){d.setRandomReviewMode(false);d.setBonusReviewActive(false);reviewController.cancelRandom();document.body.classList.remove('random-review-active');renderReview();show('review');}else if(combinationReviewMode){renderReview();show('review');}else{renderCombinationStages();show('combinationStages');}};
 return Object.freeze({
  renderStages:renderCombinationStages,startStage:startCombinationStage,
  check:checkCombination,next:nextCombinationStage,prepareBonusReview,
