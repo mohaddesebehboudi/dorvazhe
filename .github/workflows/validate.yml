@@ -44,6 +44,8 @@ jobs:
         run: node --test tests/knowledge-controller.test.js
       - name: Test combination controller behavior
         run: node --test tests/combination-controller.test.js
+      - name: Test word and sentence building controllers
+        run: node --test tests/building-controllers.test.js
       - name: Test review service behavior
         run: node --test tests/review-service.test.js
       - name: Test progress repository behavior
