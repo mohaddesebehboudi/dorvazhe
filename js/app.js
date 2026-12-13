@@ -65,6 +65,7 @@ const stages = [
  {tiles:['سـ','یـ','ر'],answers:['سیر']}
 ];
 const $=id=>document.getElementById(id);const fa=n=>String(n).replace(/[0-9]/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const normalizeWord=DPUtils.normalizeWord;
 if(teacherMode)$('teacherModeBtn').textContent='🔓 خروج از حالت معلم';
 // UI bridge to the isolated island audio engine.
 const islandAudio=window.DPAudio.create();let knowledgeSoundStageActive=false;const islandSoundThemes=islandAudio.themes;
