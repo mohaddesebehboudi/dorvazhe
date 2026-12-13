@@ -33,8 +33,6 @@ function shuffleCombination(array){
 
 
 // شناسهٔ آزمایش از جایگاه نمایشش جداست؛ دادهٔ جدید را به انتهای combinationRounds اضافه کن.
-const combinationStageOrder=[0,1,22,...Array.from({length:19},(_,i)=>i+2),21,...Array.from({length:9},(_,i)=>i+23),32,33];
-function d.stageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 function updateCombinationStageProgress(stageId){
  const index=d.stageDisplayIndex(stageId),lastIndex=combinationStageOrder.length-1;
  const progress=lastIndex>0&&index>=0?(index/lastIndex)*100:0;
