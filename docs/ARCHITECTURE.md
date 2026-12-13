@@ -13,10 +13,11 @@ The first safe boundary has been established: the 744 KB application script was 
 - `js/storage.js`: browser persistence adapter exposed through `window.DPStorage`. It owns low-level JSON read/write/removal and error handling; it does not know the application data schema or mutate island state.
 - `js/island-controller.js`: injected island navigation, unlock policy, and renderer dispatch via `window.DPIslands`; no direct dependency on application data or DOM globals.
 - `js/spelling-controller.js`: complete spelling-island controller via `window.DPSpelling`; owns stage ordering/unlock policy, audio playback, stage/game rendering, answer validation, attempt and solved state, completion/pearl updates, review-mistake routing, and all spelling-screen event bindings. Shared application services and side effects are injected through `create()`.
+- `js/knowledge-controller.js`: knowledge-island progression controller via `window.DPKnowledge`; owns stage-list rendering and unlock policy, active-stage/review state, exercise lifecycle, score and attempt accounting, completion/pearl updates, timer cleanup, external-game message validation, and next/retry/back navigation. Exercise-specific renderers and the large question/art datasets remain injected/host-owned to avoid coupling the controller to content definitions.
 - `js/review-service.js`: mistake indexing, review-tab/list rendering, random-review queue lifecycle, and routing through injected callbacks via `window.DPReview`. Exercise-specific startup remains injected from the host.
 - `js/audio-service.js`: Web Audio synthesis, sound preference persistence, shared effects, and ambient lifecycle through `window.DPAudio`. DOM controls and the embedded knowledge sound-game bridge remain in `app.js`.
 - `js/progress-repository.js`: progress repository factory exposed through `window.DPProgress`. The app creates one repository for the primary progress key and uses it to load, save, and remove that record. It also owns shared operations for recording attempts, correct/incorrect answers and streaks, marking failed exercises, recording/resolving review mistakes, and awarding stage pearls. It delegates serialization and browser storage to `DPStorage`; it does not own schema normalization or island-specific completion flows.
-- `js/app.js`: current legacy application runtime. It still owns application state, island flows, progress, review, audio orchestration, profile, backup/restore orchestration, and map interactions. This is an extraction boundary, **not yet a fully decomposed module architecture**.
+- `js/app.js`: application composition root and remaining legacy runtime. It owns shared data/schema migration, exercise content/renderers, review integration, profile, backup/restore orchestration, and map interactions. Island progression state machines are extracted behind controller interfaces; the app injects DOM/content renderers and shared services.
 - `games/knowledge/`: standalone knowledge mini-games. They should communicate with the host only through an explicitly documented launch/result contract; they must not reach into host implementation details.
 - `audio/`: static audio assets. Playback orchestration belongs in a dedicated audio service when extracted.
 - `database/`: optional server-side persistence/worker integration. Client-side islands must not depend directly on database implementation details.
@@ -52,8 +53,9 @@ The first safe boundary has been established: the 744 KB application script was 
 7. Extract review UI, queue lifecycle, and routing behind `DPReview` (complete); exercise-specific startup remains injected from the host.
 8. Extract island audio synthesis and preference/lifecycle management behind `DPAudio` (complete); the embedded knowledge sound-game UI bridge remains in the host.
 9. Extract island navigation/unlock controller behind `DPIslands` (navigation complete).
-10. Extract the complete spelling-island controller behind `DPSpelling` (stage ordering, unlock policy, audio, DOM rendering, answer validation, completion/pearl effects, review routing, and event bindings; complete at the controller boundary).
-11. Continue extracting other island state machines and exercise-specific rendering behind injected interfaces.
-12. Add browser-level end-to-end coverage before removing legacy compatibility paths.
+10. Extract the complete spelling-island controller behind `DPSpelling` (complete at the controller boundary).
+11. Extract the knowledge-island progression controller behind `DPKnowledge` (stage rendering/unlock policy, active/review state, lifecycle, scoring, completion/pearl effects, timer cleanup, external-game messaging, and navigation; exercise content/renderers remain injected).
+12. Continue extracting remaining island state machines and exercise-specific rendering behind injected interfaces.
+13. Add browser-level end-to-end coverage before removing legacy compatibility paths.
 
 Each extraction should be a separate reviewable change with tests. Do not mark the architecture modular until the remaining shared-state and direct-DOM dependencies have been removed or explicitly justified.
