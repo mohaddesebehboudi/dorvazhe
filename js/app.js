@@ -547,6 +547,8 @@ if((data.combinationStageVersion||0)<3){
  data.combinationStageVersion=3;save();
 }
 
+const combinationStageOrder=[0,1,22,...Array.from({length:19},(_,i)=>i+2),21,...Array.from({length:9},(_,i)=>i+23),32,33];
+function combinationStageDisplayIndex(stageId){return combinationStageOrder.indexOf(stageId);}
 const combinationPictureTargets=['با','بَ‍','با','با','با','بَ‍','با','بَ‍','با','با'];
 const combinationPictureQuestions=[
  {word:'بادام',pic:'🌰',options:[['بادام','🌰',1],['سیب','🍎',0],['گل','🌷',0],['ماهی','🐟',0]]},
