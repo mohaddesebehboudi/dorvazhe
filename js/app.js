@@ -232,84 +232,24 @@ const islandController=window.DPIslands.create({
 });
 islandController.bind(document.querySelectorAll('[data-island]'));
 $('adventureBtn').onclick=()=>{renderAdventure();show('adventure')};$('reviewBtn').onclick=()=>{renderReview();show('review')};
-// جزیره املا: نسخه‌ی آزمایشی با یک واژه‌ی شنیداری
+// جزیره املا از طریق کنترل‌کننده‌ی مستقل DPSpelling اجرا می‌شود.
 const spellingWords=['آب'];
-// شناسهٔ واژهٔ املایی ثابت می‌ماند؛ برای درج در میانه فقط این ترتیب را تغییر بده.
-const spellingController=window.DPSpelling.create({words:spellingWords,getCompleted:()=>data.spellingCompleted||{},isTeacher:()=>teacherMode});
-const spellingStageOrder=spellingController.stageOrder();
-function renderSpellingStages(){
-  $('spellingStageList').innerHTML=spellingStageOrder.map((stageId,displayIndex)=>`<button class="stage ${data.spellingCompleted?.[stageId]?'done':''}" data-spelling-stage="${stageId}" ${(teacherMode||displayIndex===0||spellingStageOrder.slice(0,displayIndex).every(id=>!!data.spellingCompleted?.[id]))?'':'disabled'}>${data.spellingCompleted?.[stageId]?'🦪':'📜'} مرحله ${fa(displayIndex+1)}</button>`).join('');
-  document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(b=>b.onclick=()=>startSpelling(+b.dataset.spellingStage));
-}
-const spellingAudio=new Audio('audio/ab.mp3');
-spellingAudio.preload='auto';
-function speakSpellingWord(){
-  if(spellingController.current()!==0)return;
-  spellingAudio.pause();
-  spellingAudio.currentTime=0;
-  $('spellingFeedback').textContent='';
-  $('spellingFeedback').className='feedback';
-  spellingAudio.play().catch(()=>{
-    $('spellingFeedback').textContent='پخش صدا انجام نشد. فایل صوتی را بررسی کن.';
-    $('spellingFeedback').className='feedback soft';
-  });
-}
-function updateSpellingIslandProgress(){
-  const displayIndex=spellingController.displayIndex(spellingController.current());
-  const percent=Math.round((spellingStageOrder.length?(displayIndex+1)/spellingStageOrder.length:0)*100);
-  $('spellingProgressBar').style.width=percent+'%';
-  $('spellingProgressBar').setAttribute('aria-valuenow',String(percent));
-  $('spellingProgressBar').setAttribute('aria-valuemin','0');
-  $('spellingProgressBar').setAttribute('aria-valuemax','100');
-}
-function startSpelling(i,review=false){
-  const displayIndex=spellingController.displayIndex(i);
-  if(!spellingController.start(i,review)){toast('برای باز شدن این مرحله، اول مرحله‌های قبلی را کامل کن.');return;}
-  $('spellingStageLabel').textContent='مرحله '+fa(displayIndex+1);
-  $('spellingPearls').textContent=fa(data.pearls);
-  updateSpellingIslandProgress();
-  $('spellingAnswer').value='';
-  $('spellingAnswer').disabled=spellingController.isSolved();
-  $('spellingFeedback').textContent=spellingController.isSolved()?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
-  $('spellingFeedback').className='feedback'+(spellingController.isSolved()?' good':'');
-  $('spellingActions').classList.toggle('hidden',spellingController.isSolved());
-  $('spellingSuccessActions').classList.toggle('hidden',!spellingController.isSolved());
-  $('spellingBackDone').textContent=spellingController.isReviewMode()?'بازگشت به مرور اشتباهات':'بازگشت به مرحله‌ها';
-  show('spellingGame');
-  $('spellingFeedback').textContent=spellingController.isSolved()?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
-}
-function checkSpelling(){
-  if(spellingController.isSolved())return;
-  const typed=normalizeWord($('spellingAnswer').value);
-  if(!typed){$('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';$('spellingFeedback').className='feedback soft';return;}
-  progressRepository.recordAttempt(data);
-  if(typed===normalizeWord(spellingWords[spellingController.current()])){
-    spellingController.markSolved();progressRepository.recordCorrect(data);
-    if(spellingController.isReviewMode()){resolveReviewMistake('spelling_'+spellingController.current());}
-    else if(!data.spellingCompleted[spellingController.current()]){
-      data.spellingCompleted[spellingController.current()]=true;
-      if(!data.spellingAwarded[spellingController.current()]){data.spellingAwarded[spellingController.current()]=true;data.pearls++;}
-    }
-    save();$('spellingPearls').textContent=fa(data.pearls);
-    $('spellingAnswer').disabled=true;
-    $('spellingFeedback').textContent='آفرین! واژه را درست نوشتی. ✨';
-    $('spellingFeedback').className='feedback good';
-    $('spellingActions').classList.add('hidden');$('spellingSuccessActions').classList.remove('hidden');
-    rainReward();renderSpellingStages();
-  }else{
-    markPearlFailure('spelling_'+spellingController.current());progressRepository.recordWrong(data);if(spellingController.isReviewMode()||spellingController.attempts()===0)recordReviewMistake('spelling_'+spellingController.current());spellingController.recordAttempt();save();
-    $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
-    $('spellingFeedback').className='feedback soft';
-  }
-}
-$('spellingListen').onclick=speakSpellingWord;
-$('spellingCheck').onclick=checkSpelling;
-$('spellingClear').onclick=()=>{$('spellingAnswer').value='';$('spellingAnswer').focus();};
-$('spellingAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkSpelling();});
-$('backSpellingStages').onclick=()=>{window.speechSynthesis?.cancel();if(spellingController.isReviewMode()){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
-$('spellingBackDone').onclick=()=>{window.speechSynthesis?.cancel();if(spellingController.isReviewMode()){renderReview();show('review');}else{renderSpellingStages();show('spellingStages');}};
-$('spellingRepeat').onclick=speakSpellingWord;
-
+const spellingController=window.DPSpelling.create({
+  words:spellingWords,
+  getData:()=>data,
+  isTeacher:()=>teacherMode,
+  normalizeWord,
+  fa,
+  show,
+  toast,
+  save,
+  progressRepository,
+  markPearlFailure,
+  recordReviewMistake,
+  resolveReviewMistake,
+  rainReward,
+  renderReview
+});
 const wordStageOrder=Array.from({length:stages.length},(_,i)=>i);
 function wordStageDisplayIndex(stageId){return wordStageOrder.indexOf(stageId);}
 function renderStages(){
