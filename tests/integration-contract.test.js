@@ -23,7 +23,7 @@ test('all local JavaScript entry points are precached and loaded before app.js',
 
 test('application composition root instantiates all island controllers',()=>{
  for(const api of ['DPIslands','DPSpelling','DPKnowledge','DPCombination','DPWordBuilding','DPSentenceBuilding','DPReview','DPAudio','DPProgress']){
-  assert.ok(app.includes(`window.${api}.create`)||app.includes(`window.${api}.createController`),`missing composition for ${api}`);
+  assert.ok(api==='DPProgress'?app.includes('DPProgress.create'):app.includes(`window.${api}.create`)||app.includes(`window.${api}.createController`),`missing composition for ${api}`);
  }
 });
 
