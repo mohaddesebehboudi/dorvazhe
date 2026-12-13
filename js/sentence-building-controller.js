@@ -1,5 +1,5 @@
 (function(g){'use strict';function create(d){
-const data=d.data,sentences=d.sentences,sentenceStageOrder=d.stageOrder,sentenceStageDisplayIndex=d.stageDisplayIndex;
+const data=d.data;
 const $=d.$,document=d.document,fa=d.fa,esc=d.esc,toast=d.toast,show=d.show,save=d.save;
 const playIslandEffect=d.playIslandEffect,progressRepository=d.progressRepository,awardStagePearl=d.awardStagePearl;
 const resolveReviewMistake=d.resolveReviewMistake,rainReward=d.rainReward,markPearlFailure=d.markPearlFailure;
@@ -441,5 +441,5 @@ $('sentenceRepeat').onclick = () => {
 // بازگشت به فهرست
 $('backSentenceStages').onclick = () => {if(sentenceReviewMode){renderReview();show('review');}else{renderSentenceStages();show('sentenceStages');}};
 
-return Object.freeze({renderStages:renderSentenceStages,startSentence,stageIndex:()=>sentenceIndex,isReviewMode:()=>sentenceReviewMode,isSolved:()=>sentenceDone,attempts:()=>sentenceAttempts});
+return Object.freeze({renderStages:renderSentenceStages,startSentence,stageIndex:()=>sentenceIndex,isReviewMode:()=>sentenceReviewMode,isSolved:()=>sentenceDone,attempts:()=>sentenceAttempts,sentences:()=>sentences.slice(),stageOrder:()=>sentenceStageOrder.slice()});
 }g.DPSentenceBuilding=Object.freeze({create});})(window);
