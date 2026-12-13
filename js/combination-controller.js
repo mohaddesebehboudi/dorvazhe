@@ -1,6 +1,7 @@
 (function(g){'use strict';
 function create(d){
 const data=d.data,combinationRounds=d.rounds,combinationStageOrder=d.stageOrder;
+const combinationPictureTargets=d.pictureTargets,combinationPictureQuestions=d.pictureQuestions,combinationBalloonWords=d.balloonWords;
 const $=d.$,document=d.document,fa=d.fa,esc=d.esc,toast=d.toast,show=d.show,save=d.save;
 const progressRepository=d.progressRepository,markPearlFailure=d.markPearlFailure;
 const recordReviewMistake=d.recordReviewMistake,resolveReviewMistake=d.resolveReviewMistake;
