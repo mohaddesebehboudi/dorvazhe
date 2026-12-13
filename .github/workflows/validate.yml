@@ -50,3 +50,7 @@ jobs:
         run: node --test tests/review-service.test.js
       - name: Test progress repository behavior
         run: node --test tests/progress-repository.test.js
+      - name: Test shared utility behavior
+        run: node --test tests/utils.test.js
+      - name: Test application integration contracts
+        run: node --test tests/integration-contract.test.js
