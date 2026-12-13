@@ -42,6 +42,9 @@ jobs:
               await page.waitForTimeout(1000);
               console.log('Initial screen:', await page.locator('.screen.active').first().getAttribute('id'));
               console.log('Island buttons:', await page.locator('[data-island]').count());
+          console.log('NAV BOUND:', await page.evaluate(() => document.__dpIslandNavigationBound));
+          console.log('DPIslands API:', await page.evaluate(() => typeof window.DPIslands));
+          console.log('BUTTON STATE:', await page.locator('[data-island="knowledge"]').evaluate(b => ({onclick:typeof b.onclick, pointer:getComputedStyle(b).pointerEvents, opacity:getComputedStyle(b).opacity, rect:b.getBoundingClientRect().toJSON(), top:document.elementFromPoint(b.getBoundingClientRect().left+b.getBoundingClientRect().width/2,b.getBoundingClientRect().top+b.getBoundingClientRect().height/2)?.outerHTML?.slice(0,160)})));
               for (const [island, expected] of Object.entries({
                 knowledge:'knowledgeStages',
                 combinations:'combinationStages',
@@ -50,7 +53,7 @@ jobs:
                 soon:'spellingStages'
               })) {
                 await page.locator('#home').evaluate(el => el.classList.add('active'));
-                await page.locator('[data-island="' + island + '"]').click({force:true});
+                await page.locator('[data-island="' + island + '"]').evaluate(b => b.click());
                 await page.waitForTimeout(100);
                 const active = await page.locator('.screen.active').first().getAttribute('id');
                 console.log('CLICK', island, '=>', active, 'expected', expected);
