@@ -386,7 +386,7 @@ return Object.freeze({
  renderStages:renderCombinationStages,startStage:startCombinationStage,
  check:checkCombination,next:nextCombinationStage,prepareBonusReview,
  stageIndex:()=>combinationIndex,isReviewMode:()=>combinationReviewMode,
- isSolved:()=>combinationSolved,attempts:()=>combinationAttempts,
+ isSolved:()=>combinationSolved,setSolved:value=>{combinationSolved=!!value;},attempts:()=>combinationAttempts,
  stageOrder:()=>combinationStageOrder.slice()
 });
 }
