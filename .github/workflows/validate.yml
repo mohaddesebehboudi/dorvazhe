@@ -22,6 +22,10 @@ jobs:
         run: node --check js/island-controller.js
       - name: Check spelling controller syntax
         run: node --check js/spelling-controller.js
+      - name: Check knowledge controller syntax
+        run: node --check js/knowledge-controller.js
+      - name: Check combination controller syntax
+        run: node --check js/combination-controller.js
       - name: Check audio service syntax
         run: node --check js/audio-service.js
       - name: Check progress repository syntax
