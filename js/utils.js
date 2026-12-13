@@ -19,6 +19,17 @@ function mergeMistakeMaps(current,backup){
  return merged;
 }
 
+function normalizeWord(s){
+ return String(s)
+  .normalize('NFC')
+  .replace(/\\u0640/g, '')
+  .replace(/[\\u064B-\\u065F\\u0670]/g, '')
+  .replace(/[\\u200C\\u200D]/g, '')
+  .replace(/\\s+/g, '')
+  .replace(/[يى]/g, 'ی')
+  .replace(/ك/g, 'ک');
+}
+
 function isValidBackup(payload){
  if(!payload||typeof payload!=='object'||Array.isArray(payload))return false;
  if(payload.app&&payload.app!=='DaryayeParsi')return false;
@@ -27,5 +38,5 @@ function isValidBackup(payload){
  return !!(d&&typeof d==='object'&&!Array.isArray(d)&&d.stats&&typeof d.stats==='object'&&['attempts','correct','wrong'].some(k=>Number.isFinite(Number(d.stats[k]))));
 }
 
-  global.DPUtils = Object.freeze({ mergeBooleanMap, mergeMistakeMaps, isValidBackup });
+  global.DPUtils = Object.freeze({ mergeBooleanMap, mergeMistakeMaps, isValidBackup, normalizeWord });
 })(window);
