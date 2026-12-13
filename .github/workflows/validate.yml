@@ -1,0 +1,56 @@
+name: Validate application JavaScript
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check utility JavaScript syntax
+        run: node --check js/utils.js
+      - name: Check storage adapter syntax
+        run: node --check js/storage.js
+      - name: Check review service syntax
+        run: node --check js/review-service.js
+      - name: Check island controller syntax
+        run: node --check js/island-controller.js
+      - name: Check spelling controller syntax
+        run: node --check js/spelling-controller.js
+      - name: Check knowledge controller syntax
+        run: node --check js/knowledge-controller.js
+      - name: Check combination controller syntax
+        run: node --check js/combination-controller.js
+      - name: Check word-building controller syntax
+        run: node --check js/word-building-controller.js
+      - name: Check sentence-building controller syntax
+        run: node --check js/sentence-building-controller.js
+      - name: Check audio service syntax
+        run: node --check js/audio-service.js
+      - name: Check progress repository syntax
+        run: node --check js/progress-repository.js
+      - name: Check application runtime syntax
+        run: node --check js/app.js
+      - name: Test island controller behavior
+        run: node --test tests/island-controller.test.js
+      - name: Test spelling controller behavior
+        run: node --test tests/spelling-controller.test.js
+      - name: Test knowledge controller behavior
+        run: node --test tests/knowledge-controller.test.js
+      - name: Test combination controller behavior
+        run: node --test tests/combination-controller.test.js
+      - name: Test word and sentence building controllers
+        run: node --test tests/building-controllers.test.js
+      - name: Test review service behavior
+        run: node --test tests/review-service.test.js
+      - name: Test progress repository behavior
+        run: node --test tests/progress-repository.test.js
+      - name: Test shared utility behavior
+        run: node --test tests/utils.test.js
+      - name: Test application integration contracts
+        run: node --test tests/integration-contract.test.js

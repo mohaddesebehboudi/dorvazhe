@@ -1,7 +1,19 @@
-const CACHE_NAME='daryaye-parsi-pwa-v6';
+const CACHE_NAME='daryaye-parsi-pwa-v17';
 const APP_SHELL=[
  './',
  './index.html',
+ './js/storage.js',
+ './js/progress-repository.js',
+ './js/review-service.js',
+ './js/island-controller.js',
+ './js/spelling-controller.js',
+ './js/knowledge-controller.js',
+ './js/word-building-controller.js',
+ './js/sentence-building-controller.js',
+ './js/combination-controller.js',
+ './js/audio-service.js',
+    './js/utils.js',
+    './js/app.js',
  './manifest.json',
  './icons/app-icon.svg',
  './map.png',
