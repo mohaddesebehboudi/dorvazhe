@@ -252,19 +252,6 @@ const spellingController=window.DPSpelling.create({
 });
 const wordStageOrder=Array.from({length:stages.length},(_,i)=>i);
 function wordStageDisplayIndex(stageId){return wordStageOrder.indexOf(stageId);}
-function renderStages(){
-    $('stageList').innerHTML = wordStageOrder.map((stageId,displayIndex)=>{
-        let done = !!data.completed[stageId];
-        let unlocked = teacherMode || displayIndex === 0 || wordStageOrder.slice(0,displayIndex).every(id=>!!data.completed[id]);
-        return `<button class="stage ${done?'done':''}" data-stage="${stageId}" ${unlocked?'':'disabled'}>
-            ${done?'🦪':unlocked?'🐚':'🔒'} مرحله ${fa(displayIndex+1)}
-        </button>`;
-    }).join('');
-
-    document.querySelectorAll('[data-stage]:not(:disabled)').forEach(b=>{
-        b.onclick=()=>startStage(+b.dataset.stage);
-    });
-}
 function shuffle(a){
     let x = [...a];
 
