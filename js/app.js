@@ -279,6 +279,7 @@ function shuffle(a){
     }
 
     return x;
+}
 const wordBuildingController=window.DPWordBuilding.create({
  data,stages,stageOrder:wordStageOrder,stageDisplayIndex:wordStageDisplayIndex,
  $:id=>$(id),document,shuffle,fa,esc,toast,save,show,
