@@ -575,6 +575,7 @@ const combinationBalloonWords=[
 ];
 const combinationController=window.DPCombination.create({
  data,rounds:combinationRounds,stageOrder:combinationStageOrder,
+ pictureTargets:combinationPictureTargets,pictureQuestions:combinationPictureQuestions,balloonWords:combinationBalloonWords,
  stageDisplayIndex:combinationStageDisplayIndex,
  $:id=>$(id),document,fa,esc,toast,show,save,
  isTeacher:()=>teacherMode,progressRepository,markPearlFailure,
