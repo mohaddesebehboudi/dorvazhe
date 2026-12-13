@@ -1,0 +1,77 @@
+name: Island navigation browser test
+on:
+  push:
+    paths:
+      - 'index.html'
+      - 'js/**'
+      - 'sw.js'
+      - '.github/workflows/island-navigation-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Start local web server
+        run: |
+          python3 -m http.server 8765 > /tmp/dorvazhe-http.log 2>&1 &
+          echo $! > /tmp/dorvazhe-http.pid
+      - name: Test island navigation and collect runtime errors
+        run: |
+          cat > /tmp/island-test.cjs <<'EOF'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage();
+            const errors = [];
+            page.on('pageerror', e => errors.push('PAGEERROR: ' + e.stack));
+            page.on('console', m => { if (m.type() === 'error') errors.push('CONSOLE: ' + m.text()); });
+            page.on('requestfailed', r => errors.push('REQUEST FAILED: ' + r.url() + ' ' + r.failure()?.errorText));
+            try {
+              await page.goto('http://127.0.0.1:8765/index.html', {waitUntil:'networkidle'});
+              await page.waitForTimeout(1000);
+              console.log('Initial screen:', await page.locator('.screen.active').first().getAttribute('id'));
+              console.log('Island buttons:', await page.locator('[data-island]').count());
+              for (const [island, expected] of Object.entries({
+                knowledge:'knowledgeStages',
+                combinations:'combinationStages',
+                active:'stages',
+                sentences:'sentenceStages',
+                soon:'spellingStages'
+              })) {
+                await page.locator('#home').evaluate(el => el.classList.add('active'));
+                await page.locator('[data-island="' + island + '"]').click({force:true});
+                await page.waitForTimeout(100);
+                const active = await page.locator('.screen.active').first().getAttribute('id');
+                console.log('CLICK', island, '=>', active, 'expected', expected);
+                if (active !== expected) throw new Error('Island ' + island + ' did not open expected screen; active=' + active);
+                const back = page.locator('.screen.active [data-home]').first();
+                if (await back.count()) await back.click({force:true});
+              }
+              if (errors.length) console.log('BROWSER ERRORS:\n' + errors.join('\n---\n'));
+              else console.log('No browser runtime errors.');
+            } catch (e) {
+              console.error('ISLAND TEST FAILED:', e.stack);
+              console.error('BROWSER ERRORS:\n' + errors.join('\n---\n'));
+              await page.screenshot({path:'/tmp/island-failure.png',fullPage:true}).catch(()=>{});
+              process.exitCode = 1;
+            } finally { await browser.close(); }
+          })();
+          EOF
+          node /tmp/island-test.cjs
+      - name: Upload failure screenshot
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: island-navigation-failure
+          path: /tmp/island-failure.png
