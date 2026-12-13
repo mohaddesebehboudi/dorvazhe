@@ -11,7 +11,7 @@ function mergeBooleanMap(current,backup){
 function mergeMistakeMaps(current,backup){
  const merged={};
  for(const [rawKey,value] of Object.entries(backup||{}).concat(Object.entries(current||{}))){
-  let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\\d+$/.test(key))key='word_'+key;
+  let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\d+$/.test(key))key='word_'+key;
   const item=value&&typeof value==='object'?value:{};
   const prior=merged[key]||{count:0,reviewCorrect:0,last:0};
   merged[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};
