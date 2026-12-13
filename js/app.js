@@ -1,6 +1,7 @@
 
 (()=>{'use strict';
 const KEY='daryayeParsi_progress';
+const PROFILE_KEY='daryayeParsi_profile';
 const TEACHER_ACCESS_KEY='daryayeParsi_teacher_access';
 let teacherMode=localStorage.getItem(TEACHER_ACCESS_KEY)==='enabled'; // ورود معلم پس از تأیید، روی همین مرورگر حفظ می‌شود.
 // پس از Deploy کردن database/worker.js، آدرس Worker را اینجا قرار بده.
@@ -140,6 +141,10 @@ const fresh=()=>({
   maxStreak:0
 });
       const progressRepository=DPProgress.create(DPStorage,KEY,fresh);let data=progressRepository.load();data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})}};
+// Keep the learner's identity separately from game progress so progress migrations or resets cannot erase it.
+const savedProfile=DPStorage.readJSON(PROFILE_KEY,{});
+if(savedProfile&&typeof savedProfile.name==='string'&&savedProfile.name.trim())data.name=savedProfile.name.trim();
+else if(typeof data.name==='string'&&data.name.trim())DPStorage.writeJSON(PROFILE_KEY,{name:data.name.trim()});
 ['completed','sentenceCompleted','combinationCompleted','knowledgeCompleted','knowledgeAwarded','spellingCompleted','spellingAwarded','sentenceAwarded','pearlFailed','awarded','combinationAwarded','mistakes'].forEach(k=>{if(!data[k]||typeof data[k]!=='object'||Array.isArray(data[k]))data[k]={};});
 ['attempts','correct','wrong'].forEach(k=>{data.stats[k]=Math.max(0,Number(data.stats[k])||0)});
 data.pearls=Math.max(0,Number(data.pearls)||0);data.streak=Math.max(0,Number(data.streak)||0);data.maxStreak=Math.max(0,Number(data.maxStreak)||0);data.session=null;
@@ -149,7 +154,7 @@ if(data.avatar==='🐴')data.avatar='';delete data.gold;delete data.goldEarned;
 const normalizedMistakes={};Object.entries(data.mistakes||{}).forEach(([rawKey,rawItem])=>{let key=String(rawKey);while(key.startsWith('word_word_'))key=key.slice(5);if(/^\d+$/.test(key))key='word_'+key;const item=rawItem&&typeof rawItem==='object'?rawItem:{};const prior=normalizedMistakes[key]||{count:0,reviewCorrect:0,last:0};normalizedMistakes[key]={count:Math.max(Number(prior.count)||0,Number(item.count)||0),reviewCorrect:Math.max(Number(prior.reviewCorrect)||0,Number(item.reviewCorrect)||0),last:Math.max(Number(prior.last)||0,Number(item.last)||0)};data.pearlFailed[key]=true;});data.mistakes=normalizedMistakes;
 Object.keys(data.sentenceCompleted||{}).forEach(k=>{if(data.sentenceCompleted[k])data.sentenceAwarded[k]=true;});
 data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);
-function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);if(!progressRepository.save(data))toast('فضای ذخیره‌سازی مرورگر کافی نیست. از پشتیبان‌گیری استفاده کن.');updateHeader();queuePlayerLog()}
+function save(){data.maxStreak=Math.max(Number(data.maxStreak)||0,Number(data.streak)||0);const progressSaved=progressRepository.save(data);const profileSaved=DPStorage.writeJSON(PROFILE_KEY,{name:String(data.name||'').trim()});if(!progressSaved||!profileSaved)toast('ذخیره‌سازی کامل انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کن.');updateHeader();queuePlayerLog()}
 function avatarMarkup(value){if(!value)return '👤';return value.startsWith('data:image/')?'<img src="'+esc(value)+'" alt="تصویر پروفایل">':esc(value)}
 function updateHeader(){const face=$('profileAvatarFace');face.innerHTML=avatarMarkup(data.avatar);$('profileMenuName').textContent=data.name||'مهمان';$('pearls').textContent=fa(data.pearls);$('gamePearls').textContent=fa(data.pearls)}
 function markPearlFailure(key){progressRepository.markPearlFailure(data,key);playIslandEffect('wrong');}
@@ -177,7 +182,7 @@ function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');
 function modal(html){$('modal').innerHTML=html;$('modalBack').classList.add('show')}function closeModal(){$('modalBack').classList.remove('show')}
 if(!data.name){modal(`<h2>به دریای پارسی خوش آمدی! 🌊</h2><p>برای شروع، یک نام کاربری انتخاب کن.</p><input class="field" id="firstName" maxlength="24" placeholder="نام کاربری..."/><p><button class="action primary" id="saveFirst">شروع ماجراجویی</button></p>`);$('saveFirst').onclick=async()=>{let n=$('firstName').value.trim();if(!n)return toast('اول نام کاربری را بنویس.');if(PLAYER_LOG_API){const previous=data.name;data.name=n;const result=await sendPlayerLog('register');if(!result.ok){data.name=previous;return toast(result.error||'ثبت نام کاربری انجام نشد.')}}data.name=n;save();closeModal()}}else if(PLAYER_LOG_API){(async()=>{let result=await sendPlayerLog('login');if(result.status===404){result=await sendPlayerLog('register')}if(!result.ok)console.warn('Player login log failed:',result.error||result.status)})()}
 $('resetProgressBtn').onclick=()=>{modal(`<h2>بازنشانی پیشرفت</h2><p>مطمئنی می‌خواهی پیشرفت بازی را صفر کنی؟ تمام امتیازها، مرواریدها، مراحل تکمیل‌شده و فهرست مرور پاک می‌شوند؛ نام و آواتارت باقی می‌مانند.</p><p><button class="action primary" id="confirmResetProgress">بله، بازنشانی کن</button> <button class="action" id="cancelResetProgress">انصراف</button></p>`);$('cancelResetProgress').onclick=closeModal;$('confirmResetProgress').onclick=()=>{const playerName=data.name,playerAvatar=data.avatar;data=fresh();data.name=playerName;data.avatar=playerAvatar;save();closeModal();location.reload();};};
-$('deleteAccountBtn').onclick=()=>{modal(`<h2>حذف حساب کاربری</h2><p>نام کاربری، آواتار، مرواریدها، همه‌ی پیشرفت‌ها و تمرین‌های مرور از این مرورگر پاک می‌شوند.</p><p class="notice">این بازی فعلاً حساب سروری ندارد؛ حذف حساب فقط اطلاعات ذخیره‌شده در همین مرورگر و همین دستگاه را پاک می‌کند.</p><p><button class="action danger" id="confirmDeleteAccount">حذف کامل اطلاعات</button> <button class="action" id="cancelDeleteAccount">انصراف</button></p>`);$('cancelDeleteAccount').onclick=closeModal;$('confirmDeleteAccount').onclick=()=>{progressRepository.remove();localStorage.removeItem('daryayeParsiSound');closeModal();location.reload();};};
+$('deleteAccountBtn').onclick=()=>{modal(`<h2>حذف حساب کاربری</h2><p>نام کاربری، آواتار، مرواریدها، همه‌ی پیشرفت‌ها و تمرین‌های مرور از این مرورگر پاک می‌شوند.</p><p class="notice">این بازی فعلاً حساب سروری ندارد؛ حذف حساب فقط اطلاعات ذخیره‌شده در همین مرورگر و همین دستگاه را پاک می‌کند.</p><p><button class="action danger" id="confirmDeleteAccount">حذف کامل اطلاعات</button> <button class="action" id="cancelDeleteAccount">انصراف</button></p>`);$('cancelDeleteAccount').onclick=closeModal;$('confirmDeleteAccount').onclick=()=>{progressRepository.remove();DPStorage.remove(PROFILE_KEY);localStorage.removeItem('daryayeParsiSound');closeModal();location.reload();};};
 function openProfileInfo(){
  const avatarChoices=[['🏴‍☠️','دزد دریایی'],['🧜‍♀️','پری دریایی'],['🪼','عروس دریایی'],['🐬','دلفین']];
  modal(`<h2>اطلاعات کاربری</h2><p class="notice">نام و تصویر ماجراجوی دریای پارسی را انتخاب کن.</p>
