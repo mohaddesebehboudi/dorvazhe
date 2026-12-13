@@ -1,4 +1,4 @@
-const CACHE_NAME='daryaye-parsi-pwa-v16';
+const CACHE_NAME='daryaye-parsi-pwa-v17';
 const APP_SHELL=[
  './',
  './index.html',
@@ -8,6 +8,8 @@ const APP_SHELL=[
  './js/island-controller.js',
  './js/spelling-controller.js',
  './js/knowledge-controller.js',
+ './js/word-building-controller.js',
+ './js/sentence-building-controller.js',
  './js/combination-controller.js',
  './js/audio-service.js',
     './js/utils.js',
