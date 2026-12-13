@@ -382,11 +382,14 @@ const combinationController=window.DPCombination.create({
 const renderCombinationStages=()=>combinationController.renderStages();
 const startCombinationStage=(...args)=>combinationController.startStage(...args);
 const sentenceBuildingController=window.DPSentenceBuilding.create({
- data,sentences,stageOrder:sentenceStageOrder,stageDisplayIndex:sentenceStageDisplayIndex,
+ data,
  $:id=>$(id),document,fa,esc,toast,show,save,isTeacher:()=>teacherMode,
  playIslandEffect,progressRepository,awardStagePearl,resolveReviewMistake,rainReward,
  markPearlFailure,recordReviewMistake,renderReview:()=>renderReview(),startReviewItem:key=>startReviewItem(key)
 });
+const sentences=sentenceBuildingController.sentences();
+const sentenceStageOrder=sentenceBuildingController.stageOrder();
+const sentenceStageDisplayIndex=id=>sentenceStageOrder.indexOf(id);
 const renderSentenceStages=()=>sentenceBuildingController.renderStages();
 const startSentence=(...args)=>sentenceBuildingController.startSentence(...args);
 // Review UI, independent random queue lifecycle and routing are handled by DPReview.
