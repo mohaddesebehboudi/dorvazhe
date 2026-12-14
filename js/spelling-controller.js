@@ -21,14 +21,14 @@ function create(deps){
     current=stageId;reviewMode=!!review;solved=false;attempts=0;
     renderGame();
     deps.show('spellingGame');
-    $('spellingFeedback').textContent=solved?'':'برای شنیدن واژه، دکمه‌ی پخش را بزن.';
+    $('spellingFeedback').textContent='';
     return true;
   }
   function renderStages(){
     const data=deps.getData();
     $('spellingStageList').innerHTML=order.map((stageId,index)=>{
       const done=!!data.spellingCompleted?.[stageId],unlocked=isUnlocked(stageId);
-      return '<button class="stage '+(done?'done':'')+'" data-spelling-stage="'+stageId+'" '+(unlocked?'':'disabled')+'>'+(done?'🦪':'📜')+' مرحله '+deps.fa(index+1)+'</button>';
+      return '<button class="stage '+(done?'done':'')+'" data-spelling-stage="'+stageId+'" aria-label="مرحله '+deps.fa(index+1)+'" '+(unlocked?'':'disabled')+'>'+(done?'🦪⭐':'📜✨')+'</button>';
     }).join('');
     document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(button=>{
       button.onclick=()=>start(Number(button.dataset.spellingStage));
@@ -49,7 +49,7 @@ function create(deps){
     updateProgress();
     $('spellingAnswer').value='';
     $('spellingAnswer').disabled=solved;
-    $('spellingFeedback').textContent=solved?'این مرحله را قبلاً با موفقیت گذرانده‌ای. می‌توانی دوباره واژه را بشنوی.':'';
+    $('spellingFeedback').textContent=solved?'⭐':'';
     $('spellingFeedback').className='feedback'+(solved?' good':'');
     $('spellingActions').classList.toggle('hidden',solved);
     $('spellingSuccessActions').classList.toggle('hidden',!solved);
@@ -69,7 +69,7 @@ function create(deps){
     if(solved)return;
     const typed=deps.normalizeWord($('spellingAnswer').value);
     if(!typed){
-      $('spellingFeedback').textContent='اول واژه‌ای را که شنیدی بنویس.';
+      $('spellingFeedback').textContent='✏️';
       $('spellingFeedback').className='feedback soft';return;
     }
     const data=deps.getData();
@@ -84,7 +84,7 @@ function create(deps){
       deps.save();
       $('spellingPearls').textContent=deps.fa(data.pearls);
       $('spellingAnswer').disabled=true;
-      $('spellingFeedback').textContent='آفرین! واژه را درست نوشتی. ✨';
+      $('spellingFeedback').textContent='🌟🎉💖';
       $('spellingFeedback').className='feedback good';
       $('spellingActions').classList.add('hidden');
       $('spellingSuccessActions').classList.remove('hidden');
@@ -94,7 +94,7 @@ function create(deps){
       deps.progressRepository.recordWrong(data);
       if(reviewMode||attempts===0)deps.recordReviewMistake('spelling_'+current);
       attempts++;deps.save();
-      $('spellingFeedback').textContent='یک بار دیگر گوش کن و دوباره تلاش کن.';
+      $('spellingFeedback').textContent='💗🔁';
       $('spellingFeedback').className='feedback soft';
     }
   }
