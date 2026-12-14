@@ -1,7 +1,8 @@
-const CACHE_NAME='daryaye-parsi-pwa-v23';
+const CACHE_NAME='daryaye-parsi-pwa-v24';
 const APP_SHELL=[
  './',
  './index.html',
+ './assets/fonts/BalooBhaijaan2[wght].ttf',
  './js/storage.js',
  './js/progress-repository.js',
  './js/review-service.js',
