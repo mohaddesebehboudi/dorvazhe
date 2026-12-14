@@ -679,6 +679,83 @@ body.random-review-active #knowledgeGame .progressline,body.random-review-active
   outline-offset: 3px;
 }
 
+
+/* بازطراحی کودکانه و روشن جزیره املا؛ راهنمای متنی با نشانه‌های دیداری جایگزین شده است */
+body.spelling-library-world{
+ color:#56356f!important;
+ background:
+  radial-gradient(circle at 8% 12%,#fff5a8 0 5%,transparent 5.5%),
+  radial-gradient(circle at 92% 18%,#ffd1e9 0 7%,transparent 7.5%),
+  radial-gradient(circle at 12% 78%,#b9f4e7 0 8%,transparent 8.5%),
+  linear-gradient(160deg,#ffe0f1 0%,#e9dcff 48%,#c9efff 100%)!important;
+ background-attachment:fixed!important;
+}
+body.spelling-library-world::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ffb7d9 3px,transparent 4px),radial-gradient(#9be8dd 2px,transparent 3px);background-size:74px 83px,113px 127px,151px 139px;background-position:0 0,32px 44px,67px 19px}
+body.spelling-library-world .app{position:relative;z-index:1}
+body.spelling-library-world .topbar{background:linear-gradient(100deg,#a65bd1,#f18dbd 55%,#69cce5)!important;box-shadow:0 5px 0 #ffffffa8,0 8px 20px #8554a333!important}
+body.spelling-library-world .brand{color:#fff;text-shadow:0 3px 0 #8952ad!important}
+body.spelling-library-world .pill{color:#784b91;background:#fff!important;box-shadow:0 4px 0 #d9b8e9!important}
+body.spelling-library-world .iconbtn{background:#ffffffb8!important;color:#75458d!important;border-color:#fff!important}
+body.spelling-library-world .title{color:#8649a7!important;text-shadow:0 2px #fff}
+body.spelling-library-world .card,
+body.spelling-library-world #spellingStages .card,
+body.spelling-library-world #spellingGame .spelling-card{
+ color:#603b79!important;background:linear-gradient(145deg,#fffdfd,#fff0fa 55%,#edfaff)!important;
+ border:4px solid #fff!important;border-radius:30px!important;
+ box-shadow:0 8px 0 #d6b5e7,0 15px 28px #8755a333,inset 0 2px #fff!important;
+}
+body.spelling-library-world .library-banner{
+ min-height:116px!important;justify-content:space-around!important;gap:8px!important;
+ border:3px solid #fff!important;border-radius:25px!important;
+ background:linear-gradient(120deg,#ffb9d8,#d9c2ff 52%,#aeeaff)!important;
+ box-shadow:0 7px 0 #c59cda,0 12px 20px #9b65b833!important;
+}
+.spelling-world-art span{font-size:clamp(28px,7vw,54px);filter:drop-shadow(0 5px 2px #80509a33);animation:spellFloat 2.8s ease-in-out infinite}
+.spelling-world-art span:nth-child(even){animation-delay:-1.3s}
+@keyframes spellFloat{50%{transform:translateY(-9px) rotate(8deg)}}
+body.spelling-library-world .stage{
+ color:#70417f!important;background:linear-gradient(145deg,#fff,#ffe0ef 55%,#e6dcff)!important;
+ border:3px solid #fff!important;border-radius:23px!important;min-height:88px!important;
+ box-shadow:0 6px 0 #d4a9df,0 9px 14px #80509a22!important;
+}
+body.spelling-library-world .stage.done{background:linear-gradient(145deg,#e1fff1,#a9f0d7)!important;border-color:#fff!important;box-shadow:0 6px 0 #79cbaa!important}
+body.spelling-library-world .stage:disabled{filter:grayscale(.25);opacity:.65}
+body.spelling-library-world .progressline{height:17px!important;background:#f1ddf5!important;border:3px solid #fff;box-shadow:inset 0 2px 4px #a56ab322}
+body.spelling-library-world .progressline>i{background:linear-gradient(90deg,#ff8fbd,#aa8af4,#62d4dc)!important}
+body.spelling-library-world .library-arch{
+ min-height:175px!important;border:4px solid #fff!important;border-radius:28px!important;
+ background:radial-gradient(circle at 50% 20%,#fff9bd,#ffcde5 50%,#c9eaff)!important;
+ box-shadow:0 7px 0 #d7b1e6,0 13px 22px #80509a22!important;
+}
+body.spelling-library-world .library-arch:before{display:none!important}
+.spelling-play-art span{position:absolute;filter:drop-shadow(0 5px 3px #8c5c9b33)}
+.spell-creature{font-size:78px;left:calc(50% - 39px);top:25px;animation:spellFloat 2.5s ease-in-out infinite}
+.spell-book{font-size:62px;left:calc(50% - 105px);bottom:12px;transform:rotate(-12deg)}
+.spell-flower{font-size:46px;right:calc(50% - 108px);bottom:20px}
+.spell-spark{font-size:32px;left:18%;top:18px}.spell-heart{font-size:34px;right:17%;top:24px}
+body.spelling-library-world .spell-listen{
+ position:relative;overflow:hidden;width:132px!important;height:112px!important;min-height:112px!important;
+ border:4px solid #fff!important;border-radius:30px!important;color:#fff!important;
+ background:linear-gradient(145deg,#58d8e9,#378edc)!important;
+ box-shadow:0 7px 0 #2672bd,0 12px 20px #377ac044!important;
+}
+body.spelling-library-world .spell-listen span{font-size:48px!important;z-index:2;text-shadow:0 3px 0 #2672bd}
+.sound-rings{position:absolute;inset:13px;border:3px solid #ffffff88;border-radius:22px;pointer-events:none}
+body.spelling-library-world .spell-label{height:0;margin:0!important;overflow:hidden}
+body.spelling-library-world .spelling-input{
+ max-width:440px!important;min-height:64px;border:4px solid #fff!important;border-radius:22px!important;
+ color:#70417f!important;background:linear-gradient(white,#fff4fb)!important;
+ box-shadow:0 6px 0 #d7b1e6!important;font-size:30px!important;
+}
+body.spelling-library-world .spell-icon-action{min-width:66px;min-height:58px;border:3px solid #fff!important;border-radius:20px!important;font-size:28px!important;box-shadow:0 5px 0 #c9a5dc!important}
+body.spelling-library-world .action.primary{color:#fff!important;background:linear-gradient(135deg,#ff91bd,#b27de8)!important;box-shadow:0 5px 0 #9560bd!important}
+body.spelling-library-world .action:not(.primary){color:#784b91!important;background:linear-gradient(135deg,#fff,#e7f8ff)!important}
+body.spelling-library-world .feedback{color:#70417f!important;font-size:30px!important;min-height:36px}
+body.spelling-library-world .feedback.good{color:#20a978!important}
+body.spelling-library-world .feedback.soft{color:#d77b36!important}
+body.spelling-library-world .footer{color:#805a9b!important}
+@media(max-width:600px){.spelling-world-art span{font-size:30px}.spell-creature{font-size:67px}.spell-book{font-size:52px}.spell-flower{font-size:38px}}
+
 </style>
 <link rel="manifest" href="./manifest.json">
 <meta name="mobile-web-app-capable" content="yes">
@@ -976,23 +1053,23 @@ body.spelling-library-world #spellingGame .feedback{min-height:42px;font-size:17
 <section id="spellingStages" class="screen">
   <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" data-home>نقشه اصلی</button></div>
   <div class="card">
-    <div class="world-banner library-banner"><div><div class="world-banner-title">📚 کتابخانه‌ی جادویی واژه‌ها</div><p>در سکوت تالار، به صدای واژه‌ها گوش کن و آن‌ها را در دفتر جادویی بنویس.</p></div><div class="world-banner-icon">🔮</div></div>
+    <div class="world-banner library-banner spelling-world-art" aria-hidden="true"><span>🌈</span><span>🦋</span><span>📚</span><span>🫧</span><span>⭐</span><span>🌸</span><span>🪄</span></div>
     <div class="stage-list" id="spellingStageList"></div>
   </div>
 </section>
 <section id="spellingGame" class="screen">
   <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" id="backSpellingStages">فهرست مرحله‌ها</button></div>
   <div class="card game-card spelling-card">
-    <div class="library-arch"><div class="library-orb">✦</div><div class="library-book">📖</div><div class="library-caption">تالار واژه‌های پنهان</div></div>
+    <div class="library-arch spelling-play-art" aria-hidden="true"><span class="spell-spark">✨</span><span class="spell-creature">🦉</span><span class="spell-book">📖</span><span class="spell-flower">🌼</span><span class="spell-heart">💗</span></div>
     <div class="subhead"><b id="spellingStageLabel">مرحله ۱</b><span>🦪 <b id="spellingPearls">۰</b></span></div>
     <div class="progressline"><i id="spellingProgressBar" style="width:0%"></i></div>
-    <p class="prompt">به صدای واژه گوش کن و آن را بنویس.</p>
-    <button class="spell-listen" id="spellingListen" type="button"><span>🔊</span><b>پخش واژه</b><small>می‌توانی چند بار گوش کنی</small></button>
-    <label class="spell-label" for="spellingAnswer">واژه‌ی شنیده‌شده را اینجا بنویس:</label>
+    <p class="prompt spelling-prompt" aria-hidden="true"></p>
+    <button class="spell-listen" id="spellingListen" type="button" aria-label="پخش واژه"><span>🔊</span><i class="sound-rings" aria-hidden="true"></i></button>
+    <label class="spell-label" for="spellingAnswer" aria-label="جای نوشتن واژه"></label>
     <input class="field spelling-input" id="spellingAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="پاسخ املای شنیداری">
     <div class="feedback" id="spellingFeedback" aria-live="polite"></div>
-    <div class="game-actions" id="spellingActions"><button class="action primary" id="spellingCheck">بررسی پاسخ</button><button class="action" id="spellingClear">پاک کردن</button></div>
-    <div class="game-actions hidden" id="spellingSuccessActions"><button class="action primary" id="spellingRepeat">شنیدن دوباره</button><button class="action" id="spellingBackDone">بازگشت به مرحله‌ها</button></div>
+    <div class="game-actions" id="spellingActions"><button class="action primary spell-icon-action" id="spellingCheck" aria-label="بررسی پاسخ">✓</button><button class="action spell-icon-action" id="spellingClear" aria-label="پاک کردن">↶</button></div>
+    <div class="game-actions hidden" id="spellingSuccessActions"><button class="action primary spell-icon-action" id="spellingRepeat" aria-label="شنیدن دوباره">🔊</button><button class="action spell-icon-action" id="spellingBackDone" aria-label="بازگشت به مرحله‌ها">🏝️</button></div>
   </div>
 </section>
 <section id="review" class="screen"><div class="subhead"><div class="title">🔁 مرور آموخته‌ها</div><button class="action" data-home>نقشه اصلی</button></div><div class="adventure-tabs review-tabs" style="direction:rtl"><button class="action primary" id="randomReviewTab" type="button">🎲 مرور تصادفی</button><button class="action" id="mistakesReviewTab" type="button">🎯 مرور اشتباهات</button></div><div class="card review-section" id="mistakesReviewPanel"><p class="notice">مرحله‌هایی که در آن‌ها پاسخ اشتباه داده‌ای اینجا جمع می‌شوند. هرکدام را خواستی دوباره بازی کن.</p><div id="reviewList"></div></div><div class="card review-section" id="randomReviewPanel" hidden><button class="action primary" id="startRandomReview" type="button">شروع مرور تصادفی</button><p class="notice" id="randomReviewInfo"></p></div></section>
