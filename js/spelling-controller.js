@@ -49,7 +49,7 @@ function create(deps){
     updateProgress();
     $('spellingAnswer').value='';
     $('spellingAnswer').disabled=solved;
-    $('spellingFeedback').textContent=solved?'⭐':'';
+    $('spellingFeedback').textContent='';
     $('spellingFeedback').className='feedback'+(solved?' good':'');
     $('spellingActions').classList.toggle('hidden',solved);
     $('spellingSuccessActions').classList.toggle('hidden',!solved);
@@ -69,7 +69,7 @@ function create(deps){
     if(solved)return;
     const typed=deps.normalizeWord($('spellingAnswer').value);
     if(!typed){
-      $('spellingFeedback').textContent='✏️';
+      $('spellingFeedback').textContent='';
       $('spellingFeedback').className='feedback soft';return;
     }
     const data=deps.getData();
@@ -84,7 +84,7 @@ function create(deps){
       deps.save();
       $('spellingPearls').textContent=deps.fa(data.pearls);
       $('spellingAnswer').disabled=true;
-      $('spellingFeedback').textContent='🌟🎉💖';
+      $('spellingFeedback').textContent='';
       $('spellingFeedback').className='feedback good';
       $('spellingActions').classList.add('hidden');
       $('spellingSuccessActions').classList.remove('hidden');
@@ -94,7 +94,7 @@ function create(deps){
       deps.progressRepository.recordWrong(data);
       if(reviewMode||attempts===0)deps.recordReviewMistake('spelling_'+current);
       attempts++;deps.save();
-      $('spellingFeedback').textContent='💗🔁';
+      $('spellingFeedback').textContent='';
       $('spellingFeedback').className='feedback soft';
     }
   }
