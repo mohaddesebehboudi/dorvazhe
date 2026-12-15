@@ -901,6 +901,39 @@ body.spelling-library-world #spellingGame .feedback{min-height:42px;font-size:17
 }
 
 </style>
+<style id="spelling-3dicons-assets">
+/* 3Dicons CC0 clay assets — spelling island only */
+body.spelling-library-world .spelling-world-art{align-items:center}
+body.spelling-library-world .spelling-world-art img{
+  display:block;width:clamp(54px,9vw,88px);height:clamp(54px,9vw,88px);
+  object-fit:contain;filter:drop-shadow(0 7px 5px #60447a30);
+  animation:spellFloat 3s ease-in-out infinite;
+}
+body.spelling-library-world .spelling-world-art img:nth-child(even){animation-delay:-1.4s}
+body.spelling-library-world .spelling-play-art img{
+  position:absolute;object-fit:contain;filter:drop-shadow(0 7px 5px #60447a35);
+}
+body.spelling-library-world .spelling-play-art .spell-spark{width:48px;height:48px;left:18%;top:14px;animation:spellFloat 2.8s ease-in-out infinite}
+body.spelling-library-world .spelling-play-art .spell-creature{
+  width:clamp(100px,20vw,154px);height:clamp(100px,20vw,154px);
+  left:calc(50% - clamp(50px,10vw,77px));top:12px;
+  animation:spellFloat 3.2s ease-in-out infinite;
+}
+body.spelling-library-world .spelling-play-art .spell-book{width:76px;height:76px;left:calc(50% - 112px);bottom:5px;transform:rotate(-12deg)}
+body.spelling-library-world .spelling-play-art .spell-flower{width:58px;height:58px;right:calc(50% - 112px);bottom:12px}
+body.spelling-library-world .spelling-play-art .spell-heart{width:42px;height:42px;right:17%;top:22px}
+body.spelling-library-world .spell-listen img{
+  position:relative;z-index:2;width:76px;height:76px;object-fit:contain;
+  filter:drop-shadow(0 5px 3px #145a9a44);
+}
+@media(max-width:600px){
+ body.spelling-library-world .spelling-world-art img{width:48px;height:48px}
+ body.spelling-library-world .spelling-play-art .spell-creature{width:112px;height:112px;left:calc(50% - 56px)}
+ body.spelling-library-world .spelling-play-art .spell-book{width:58px;height:58px;left:calc(50% - 88px)}
+ body.spelling-library-world .spelling-play-art .spell-flower{width:48px;height:48px;right:calc(50% - 88px)}
+ body.spelling-library-world .spell-listen img{width:66px;height:66px}
+}
+</style>
 </head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body>
 <div class="app">
@@ -1058,18 +1091,31 @@ body.spelling-library-world #spellingGame .feedback{min-height:42px;font-size:17
 <section id="spellingStages" class="screen">
   <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" data-home>نقشه اصلی</button></div>
   <div class="card">
-    <div class="world-banner library-banner spelling-world-art" aria-hidden="true"><span>🌈</span><span>🦋</span><span>📚</span><span>🫧</span><span>⭐</span><span>🌸</span><span>🪄</span></div>
+    <div class="world-banner library-banner spelling-world-art" aria-hidden="true">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/notebook-dynamic-clay.png" alt="" loading="lazy">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/pencil-dynamic-clay.png" alt="" loading="lazy">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/star-dynamic-clay.png" alt="" loading="lazy">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/bulb-dynamic-clay.png" alt="" loading="lazy">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/heart-dynamic-clay.png" alt="" loading="lazy">
+      <img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/magic-trick-dynamic-clay.png" alt="" loading="lazy">
+    </div>
     <div class="stage-list" id="spellingStageList"></div>
   </div>
 </section>
 <section id="spellingGame" class="screen">
   <div class="subhead"><div class="title">📜 جزیره املا</div><button class="action" id="backSpellingStages">فهرست مرحله‌ها</button></div>
   <div class="card game-card spelling-card">
-    <div class="library-arch spelling-play-art" aria-hidden="true"><span class="spell-spark">✨</span><span class="spell-creature">🦉</span><span class="spell-book">📖</span><span class="spell-flower">🌼</span><span class="spell-heart">💗</span></div>
+    <div class="library-arch spelling-play-art" aria-hidden="true">
+      <img class="spell-spark" src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/star-dynamic-clay.png" alt="">
+      <img class="spell-creature" src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/girl-dynamic-clay.png" alt="">
+      <img class="spell-book" src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/notebook-dynamic-clay.png" alt="">
+      <img class="spell-flower" src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/pencil-dynamic-clay.png" alt="">
+      <img class="spell-heart" src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/heart-dynamic-clay.png" alt="">
+    </div>
     <div class="subhead"><b id="spellingStageLabel">مرحله ۱</b><span>🦪 <b id="spellingPearls">۰</b></span></div>
     <div class="progressline"><i id="spellingProgressBar" style="width:0%"></i></div>
     <p class="prompt spelling-prompt" aria-hidden="true"></p>
-    <button class="spell-listen" id="spellingListen" type="button" aria-label="پخش واژه"><span>🔊</span><i class="sound-rings" aria-hidden="true"></i></button>
+    <button class="spell-listen" id="spellingListen" type="button" aria-label="پخش واژه"><img src="https://3dicons.sgp1.cdn.digitaloceanspaces.com/v1/dynamic/clay/megaphone-dynamic-clay.png" alt=""><i class="sound-rings" aria-hidden="true"></i></button>
     <label class="spell-label" for="spellingAnswer" aria-label="جای نوشتن واژه"></label>
     <input class="field spelling-input" id="spellingAnswer" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="پاسخ املای شنیداری">
     <div class="feedback" id="spellingFeedback" aria-live="polite"></div>
