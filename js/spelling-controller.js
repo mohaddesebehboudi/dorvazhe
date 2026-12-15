@@ -28,7 +28,7 @@ function create(deps){
     const data=deps.getData();
     $('spellingStageList').innerHTML=order.map((stageId,index)=>{
       const done=!!data.spellingCompleted?.[stageId],unlocked=isUnlocked(stageId);
-      return '<button class="stage '+(done?'done':'')+'" data-spelling-stage="'+stageId+'" aria-label="مرحله '+deps.fa(index+1)+'" '+(unlocked?'':'disabled')+'>'+(done?'🦪⭐':'📜✨')+'</button>';
+      return '<button class="stage spelling-map-node '+(done?'done':'')+'" data-spelling-stage="'+stageId+'" aria-label="مرحله '+deps.fa(index+1)+'" '+(unlocked?'':'disabled')+'><span class="map-node-number">'+deps.fa(index+1)+'</span><span class="map-node-label">'+(done?'انجام‌شده':'مرحله '+deps.fa(index+1))+'</span></button>';
     }).join('');
     document.querySelectorAll('[data-spelling-stage]:not(:disabled)').forEach(button=>{
       button.onclick=()=>start(Number(button.dataset.spellingStage));
