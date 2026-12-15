@@ -1,7 +1,8 @@
-const CACHE_NAME='daryaye-parsi-pwa-v25';
+const CACHE_NAME='daryaye-parsi-pwa-v26';
 const APP_SHELL=[
  './',
  './index.html',
+ './assets/fonts/koodak.woff2',
   './js/storage.js',
  './js/progress-repository.js',
  './js/review-service.js',
