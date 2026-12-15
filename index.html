@@ -934,6 +934,98 @@ body.spelling-library-world .spell-listen img{
  body.spelling-library-world .spell-listen img{width:66px;height:66px}
 }
 </style>
+
+<style id="spelling-storybook-world">
+/* A complete illustrated environment, scoped exclusively to the spelling island. */
+body.spelling-library-world #spellingStages,
+body.spelling-library-world #spellingGame{--world-ink:#31566b;--world-green:#63b982;--world-deep:#368b70}
+body.spelling-library-world #spellingStages>.subhead,
+body.spelling-library-world #spellingGame>.subhead{margin:0 auto 14px;max-width:1100px}
+body.spelling-library-world #spellingStages>.subhead .title,
+body.spelling-library-world #spellingGame>.subhead .title{font-size:clamp(22px,3vw,30px)!important;color:#fff!important;text-shadow:0 3px 0 #347d83,0 5px 12px #245a6b88!important}
+body.spelling-library-world #spellingStages>.card,
+body.spelling-library-world #spellingGame>.spelling-card{
+ position:relative;overflow:hidden!important;padding:clamp(12px,2.4vw,26px)!important;
+ border:4px solid #fff!important;border-radius:34px!important;
+ background:linear-gradient(180deg,#d9f5ff 0%,#f2fcff 43%,#e6f7d8 44%,#d1efbd 100%)!important;
+ box-shadow:0 9px 0 #9ac9aa,0 18px 34px #2c68752b!important;
+}
+body.spelling-library-world #spellingStages>.card:before,
+body.spelling-library-world #spellingGame>.spelling-card:before{
+ content:"";position:absolute;z-index:0;pointer-events:none;left:-7%;right:-7%;bottom:-70px;height:190px;
+ border-radius:50% 50% 0 0/45% 45% 0 0;
+ background:linear-gradient(180deg,#a8df91 0%,#6fc58a 65%,#4fae7d 100%);
+ box-shadow:0 -22px 0 #c6eaaa,0 -42px 0 #e0f5c7;
+}
+body.spelling-library-world #spellingStages>.card:after,
+body.spelling-library-world #spellingGame>.spelling-card:after{
+ content:"";position:absolute;z-index:0;pointer-events:none;width:clamp(64px,9vw,108px);height:clamp(64px,9vw,108px);
+ top:24px;right:8%;border-radius:50%;background:#ffe48b;
+ box-shadow:0 0 0 13px #fff3ad66,0 0 45px #ffe48b88;
+}
+body.spelling-library-world #spellingStages>.card>*,
+body.spelling-library-world #spellingGame>.spelling-card>*{position:relative;z-index:1}
+body.spelling-library-world #spellingStages .library-banner{
+ min-height:clamp(230px,30vw,340px)!important;margin:0 0 24px!important;
+ position:relative!important;isolation:isolate;overflow:hidden!important;
+ display:block!important;border:0!important;border-radius:28px!important;
+ background:linear-gradient(180deg,#78cce9 0%,#b5e8f4 63%,#d9f4d0 64%,#a7d98e 100%)!important;
+ box-shadow:inset 0 -8px 0 #6dbb83,0 8px 0 #70b887,0 14px 25px #347b8033!important;
+}
+body.spelling-library-world #spellingStages .library-banner:before{
+ content:"";position:absolute;z-index:-1;left:-6%;right:-6%;bottom:-62px;height:155px;border-radius:50% 50% 0 0/45% 45% 0 0;
+ background:linear-gradient(180deg,#8bd18a,#4eaf79);box-shadow:0 -22px 0 #b6e59b,0 -40px 0 #d9f1b3;
+}
+body.spelling-library-world #spellingStages .library-banner:after{
+ content:"";position:absolute;z-index:-1;left:8%;top:30px;width:112px;height:42px;border-radius:40px;
+ background:#ffffffb8;box-shadow:24px 12px 0 -5px #ffffffa8,48px 0 0 -8px #ffffffb8,390px 28px 0 -5px #ffffffa8,415px 12px 0 -8px #ffffffb8;
+}
+body.spelling-library-world .spelling-world-art img{
+ position:absolute!important;object-fit:contain!important;filter:drop-shadow(0 12px 7px #315d5944)!important;
+ animation:spellWorldBob 4s ease-in-out infinite;
+}
+body.spelling-library-world .spelling-world-art img:nth-child(1){width:clamp(112px,17vw,174px)!important;height:auto!important;left:12%;bottom:18px;transform:rotate(-9deg)}
+body.spelling-library-world .spelling-world-art img:nth-child(2){width:clamp(86px,12vw,126px)!important;height:auto!important;left:34%;bottom:30px;animation-delay:-1.1s}
+body.spelling-library-world .spelling-world-art img:nth-child(3){width:clamp(56px,8vw,86px)!important;height:auto!important;right:28%;top:28px;animation-delay:-2s}
+body.spelling-library-world .spelling-world-art img:nth-child(4){width:clamp(76px,11vw,112px)!important;height:auto!important;right:12%;bottom:22px;animation-delay:-.6s}
+body.spelling-library-world .spelling-world-art img:nth-child(5){width:clamp(52px,7vw,74px)!important;height:auto!important;left:7%;top:25px;animation-delay:-2.6s}
+body.spelling-library-world .spelling-world-art img:nth-child(6){width:clamp(68px,9vw,94px)!important;height:auto!important;right:47%;bottom:8px;animation-delay:-1.7s}
+body.spelling-library-world #spellingStages .stage-list{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:18px!important;padding:12px 2px 24px!important}
+body.spelling-library-world #spellingStages .stage{
+ min-height:112px!important;position:relative!important;overflow:hidden!important;
+ border:3px solid #fff!important;border-radius:23px!important;
+ background:linear-gradient(145deg,#fffefa 0%,#effaff 58%,#e8f8e6 100%)!important;
+ box-shadow:0 7px 0 #a9d6c0,0 12px 18px #3e7d7622!important;
+ transition:transform .18s ease,box-shadow .18s ease!important;
+}
+body.spelling-library-world #spellingStages .stage:not(:disabled):hover{transform:translateY(-4px)!important;box-shadow:0 10px 0 #91c9ac,0 16px 22px #3e7d7628!important}
+body.spelling-library-world #spellingStages .stage:after{content:"";position:absolute;width:82px;height:82px;right:-22px;bottom:-34px;border-radius:50%;background:#c9edb5aa;pointer-events:none}
+body.spelling-library-world #spellingGame .spelling-play-art{
+ min-height:clamp(230px,28vw,310px)!important;position:relative!important;isolation:isolate;overflow:hidden!important;
+ margin-bottom:18px;border:0!important;border-radius:28px!important;
+ background:linear-gradient(180deg,#78cce9 0%,#c9eff5 68%,#d9f2c4 69%,#a4d88e 100%)!important;
+ box-shadow:inset 0 -8px 0 #6fbd83,0 8px 0 #70b887,0 14px 25px #347b8033!important;
+}
+body.spelling-library-world #spellingGame .spelling-play-art:before{content:"";position:absolute;z-index:-1;right:11%;top:22px;width:84px;height:84px;border-radius:50%;background:#ffe58e;box-shadow:0 0 0 12px #fff3a044}
+body.spelling-library-world #spellingGame .spelling-play-art:after{content:"";position:absolute;z-index:-1;left:-5%;right:-5%;bottom:-65px;height:135px;border-radius:50%;background:#70c487;box-shadow:0 -20px 0 #b8e49b}
+body.spelling-library-world .spelling-play-art img{position:absolute!important;object-fit:contain!important;filter:drop-shadow(0 11px 7px #315d5944)!important}
+body.spelling-library-world .spelling-play-art .spell-creature{width:clamp(130px,19vw,184px)!important;height:auto!important;left:calc(50% - clamp(65px,9.5vw,92px))!important;top:24px!important;animation:spellWorldBob 3.5s ease-in-out infinite}
+body.spelling-library-world .spelling-play-art .spell-book{width:clamp(72px,9vw,100px)!important;height:auto!important;left:calc(50% - 155px)!important;bottom:12px!important}
+body.spelling-library-world .spelling-play-art .spell-flower{width:clamp(62px,8vw,86px)!important;height:auto!important;right:calc(50% - 155px)!important;bottom:15px!important}
+body.spelling-library-world .spelling-play-art .spell-spark{width:54px!important;height:auto!important;left:17%!important;top:26px!important}
+body.spelling-library-world .spelling-play-art .spell-heart{width:48px!important;height:auto!important;right:18%!important;top:34px!important}
+body.spelling-library-world .spell-listen{border:4px solid #fff!important;border-radius:28px!important;box-shadow:0 8px 0 #2672bd,0 14px 22px #377ac044!important}
+@keyframes spellWorldBob{0%,100%{translate:0 0}50%{translate:0 -11px}}
+@media(max-width:600px){
+ body.spelling-library-world #spellingStages .library-banner{min-height:205px!important}
+ body.spelling-library-world #spellingStages .stage-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important}
+ body.spelling-library-world #spellingStages .stage{min-height:100px!important}
+ body.spelling-library-world #spellingGame .spelling-play-art{min-height:210px!important}
+ body.spelling-library-world .spelling-play-art .spell-book{left:calc(50% - 112px)!important;width:68px!important}
+ body.spelling-library-world .spelling-play-art .spell-flower{right:calc(50% - 112px)!important;width:58px!important}
+}
+@media(prefers-reduced-motion:reduce){body.spelling-library-world .spelling-world-art img,body.spelling-library-world .spelling-play-art .spell-creature{animation:none!important}}
+</style>
 </head>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
     <body>
 <div class="app">
